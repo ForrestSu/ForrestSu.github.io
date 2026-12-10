@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <link rel="alternate" type="application/rss+xml" href="https://forrestsu.github.io/tags/lua/index.xml" title="程序员的冷浪漫" />
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
@@ -140,38 +141,7 @@
             <h2 id="缘起">缘起</h2>
 <p>我们知道 一般网路中 以太网的帧长度不超过 1500字节(MTU)，所以单个 tcp segment 最大为1460；
 如果我们业务报文超过 1420 字节(tcp payload)，就会被分成多个 segment。</p>
-<p>那么如何在 编写 wireshark 插件时，拿到一个完整的业务报文呢？</p>
-<h2 id="解决办法">解决办法</h2>
-<p>通过goolge，发现解决办法非常简单，只需要为<code>pinfo.desegment_len</code> 还需要的字节长度即可。</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
-</span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-lua" data-lang="lua"><span style="display:flex;"><span><span style="color:#75715e">-- 在入口处</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">slicer</span>.<span style="color:#a6e22e">dissector</span>(tvb, pinfo, tree)
-</span></span><span style="display:flex;"><span>    ...
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">local</span> pdu_length <span style="color:#f92672">=</span> get_pdu_length(...)
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> pdu_length <span style="color:#f92672">&gt;</span> tvb:len() <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>        pinfo.desegment_len <span style="color:#f92672">=</span> pdu_length <span style="color:#f92672">-</span> tvb:len()
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">else</span>
-</span></span><span style="display:flex;"><span>        do_dissection(tvb, pifo, tree)
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">end</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">end</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>如果不知道明确的长度，那我们也可以:</p>……
+<p>那么如何在 编写 wireshark 插件时，拿到一个完整的业务报文呢？</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/network/wireshark-lua-tcp-desegment/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -206,21 +176,7 @@
 于是经过一顿debug，最后将字节码写入文件，对比 lua-protobuf 中的字节码和 tvb 中的字节码，发现不一致。</p>
 <h2 id="解决办法">解决办法</h2>
 <p>通过 goolge 找到了如下一篇文章，<a href="https://stackoverflow.com/questions/35221316/wireshark-lua-stringbyte-error/35249289">wireshark-lua-stringbyte-error</a>
-不应该使用 <code>tvb_range:string()</code> 这个方法默认是带字符集转换的，要想将原始的bytes转为 lua string，需要使用<code>raw</code>方法。</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-lua" data-lang="lua"><span style="display:flex;"><span><span style="color:#75715e">-- local lua_str = tvb_range:string()</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">local</span> lua_str <span style="color:#f92672">=</span> tvb_range:raw(tvb_range:offset(), tvb_range:len())
-</span></span></code></pre></td></tr></table>
-</div>
-</div><h2 id="总结">总结</h2>
-<p>这个问题，本质还是没有仔细阅读 wireshark lua 插件关于 tvb 的API文档导致的。<br>
-有时候遇到问题，我们可以先通过 google 快速解决问题；<br>
-然后，有时间可以多看看官方的文档，可以获得更深的理解。</p>……
+不应该使用 <code>tvb_range:string()</code> 这个方法默认是带字符集转换的，要想将原始的bytes转为 lua string，需要使用<code>raw</code>方法。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/network/wireshark-lua-trap/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -253,18 +209,7 @@
             <h2 id="缘起">缘起</h2>
 <p>最近工作中，接触的内部协议比较多(项目历史原因)，于是想编写 wireshark plugin，来辅助分析业务报文，
 从中寻找包含特定请求的报文。</p>
-<p>遇到一个问题，如何对请求和应答进行关联，我知道 wireshark 解析 ping 协议，是支持ping-pong相互跳转的。</p>
-<p>
-        <a data-fancybox="gallery" href="/images/wireshark/wireshark_ping.png">
-            <img class="mx-auto" alt="ping" src="/images/wireshark/wireshark_ping.png" />
-        </a>
-    </p>
-<p>于是想自己写的协议插件，也具有这种功能，于是开始google。 在 wireshark 社区找到了<code>sindy</code>大神的这段回答，很受启发。原文如下:</p>
-<blockquote>
-<p>The dissector code has no access to pinfo of any other packet than the one currently dissected.</p>
-<p>If some transaction ID exists in modbus which allows you to match requests and responses, you may use two global tables indexed by this transaction ID and store the frame.number of the currently dissected packet to the appropriate table (request{transactionId} or response{transactionId}) during the first pass of the dissector (after loading the file, all packets are dissected in sequence). Whenever you click a packet in the packet list, it is dissected again so that the dissectoon tree could be displayed in the dissection pane; whenever you change the display filter, the packets are dissected in sequence again to be able to match the dissected fields to the filter conditions. So while dissecting a response, you may check whether a matching request exists in the capture by looking to request{transactionId}, and vice versa.</p>
-<p>Have a look here to see how to render that information into the dissection tree nicely.</p>
-</blockquote>……
+<p>遇到一个问题，如何对请求和应答进行关联，我知道 wireshark 解析 ping 协议，是支持ping-pong相互跳转的。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/network/wireshark-lua-relink/" target="_blank">阅读全文</a></p>
         </div>
     </article>

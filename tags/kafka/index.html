@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <link rel="alternate" type="application/rss+xml" href="https://forrestsu.github.io/tags/kafka/index.xml" title="程序员的冷浪漫" />
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
@@ -150,22 +151,7 @@
 <li>分布式队列(其实zookeeper并不适合作为分布式队列，性能不高只不过在特定场合可以)</li>
 <li>两阶段提交</li>
 </ul>
-<p>Zookeeper工作方式</p>
-<ul>
-<li>Zookeeper集群包含一个1个Leader，多个Follower</li>
-<li>所有的Follower都可提供读服务</li>
-<li>所有的写操作都会被forward到Leader</li>
-<li>Client与Server通过NIO通信</li>
-<li>全局串行化所有的写操作</li>
-<li>保证同一客户端的指令被FIFO执行</li>
-<li>保证消息通知的FIFO</li>
-</ul>
-<p>
-        <a data-fancybox="gallery" href="/images/kafka-zookeeper-cluster.png">
-            <img class="mx-auto" alt="kafka-zookeeper-cluster" src="/images/kafka-zookeeper-cluster.png" />
-        </a>
-    </p>
-<p>与Kafka读写操作不一样，Kafka只有Leader提供读写操作。</p>……
+<p>Zookeeper工作方式</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/architecture/highavailable/zookeeper-kafka-cluster-deployment-plan/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -207,9 +193,7 @@ bin/zkServer.sh start</p>
 <pre tabindex="0"><code>dataDir=/home/hadoop/zk  #因为zookeeper变更为zk,所以需要在这里修改一下
 </code></pre><p>启动zookeeper</p>
 <pre tabindex="0"><code>bin/zookeeper-server-start.sh config/zk.properties
-</code></pre><p>启动kafka服务器（broker）</p>
-<pre tabindex="0"><code>启动kafka服务器（broker）
-</code></pre>……
+</code></pre><p>启动kafka服务器（broker）</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/library/kafka%E5%AE%89%E8%A3%85/" target="_blank">阅读全文</a></p>
         </div>
     </article>

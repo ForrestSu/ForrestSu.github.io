@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <link rel="alternate" type="application/rss+xml" href="https://forrestsu.github.io/tags/%E6%89%94%E9%B8%A1%E8%9B%8B%E9%97%AE%E9%A2%98/index.xml" title="程序员的冷浪漫" />
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
@@ -139,21 +140,7 @@
         <div class="post-content">
             <h2 id="1-问题描述">1 问题描述</h2>
 <p>有 T 层楼，n个鸡蛋，鸡蛋是相同的，临界楼层是指从某个楼层之上抛下来，都会碎，但从这个楼层之下抛下来，都不会碎。没有碎的鸡蛋可以重复使用。试假设能找到这个临界楼层需要抛投的最少次数。</p>
-<p>T层，n个鸡蛋, 总是先要任选一层k, 扔下一个鸡蛋；扔下之后有两个结果：</p>
-<ul>
-<li>没碎: 则需要在高层求解 F(T-k, n)</li>
-<li>碎了: 则在k层以下求解 F(k-1, n-1)</li>
-</ul>
-<p>假设我们在第 k 层扔下第一个鸡蛋，最坏的情况下，我们需要扔多少次：</p>
-<blockquote>
-<p>cost(k, T, n) = max{F(T-k, n),  F(k-1, n-1)} + 1</p>
-</blockquote>
-<p>我们把每一层，遍历一下最坏情况下所有方案的，最少扔鸡蛋的次数：</p>
-<blockquote>
-<p>F(T, n) = min{cost(1, T, n), cost(2, T, n), &hellip;, cost(k, T, n), &hellip;, cost(T, T, n)}</p>
-</blockquote>
-<h2 id="2-实现">2 实现</h2>
-<p>简单一点，我们直接采用递归求解。</p>……
+<p>T层，n个鸡蛋, 总是先要任选一层k, 扔下一个鸡蛋；扔下之后有两个结果：</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/algorithm/throwing-eggs-in-building/" target="_blank">阅读全文</a></p>
         </div>
     </article>

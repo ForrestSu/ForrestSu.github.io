@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <link rel="alternate" type="application/rss+xml" href="https://forrestsu.github.io/tags/cs/index.xml" title="程序员的冷浪漫" />
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
@@ -179,9 +180,7 @@
     </p>
 <h2 id="1-what-is-mcts">1 What is MCTS?</h2>
 <p>　蒙特卡罗搜索树是 一个在人工智能(AI)问题中做出优化决策的方法，通常在组合游戏中移动规划。它将随机模拟的一般性与树搜索的精度相结合。
-　由于 AlphaGo 卓越的表现，并潜在应用于一些其他难题上，人们对MCTS的研究兴趣急剧上升。其应用范围超越了游戏，理论上 MCTS 可以应用于能用 {state，action} 来描述的任何领域，以及预测结果的 模拟。</p>
-<h2 id="2-basic-algorithm">2 Basic Algorithm</h2>
-<p>　基本的MCTS算法很简单：根据模拟当前状态的结果，逐个节点构建搜索树。该过程可以分为以下4个步骤：</p>……
+　由于 AlphaGo 卓越的表现，并潜在应用于一些其他难题上，人们对MCTS的研究兴趣急剧上升。其应用范围超越了游戏，理论上 MCTS 可以应用于能用 {state，action} 来描述的任何领域，以及预测结果的 模拟。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/cs/%E8%92%99%E7%89%B9%E5%8D%A1%E7%BD%97%E6%90%9C%E7%B4%A2%E6%A0%91%E8%AF%91/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -213,31 +212,7 @@
         <div class="post-content">
             <h2 id="1-preface">1 Preface</h2>
 <p> 　　最近拿到一篇论文，老板需要按照论文的思路，通过提取股票行情的特征，从而预测未来几分钟内股票的价格变动。在这之前已经用python 的 scikit 库实现过了。计算完全市场3000只股票大概需要1小时(<code>10 thread</code>)。Boss想能不能1min能就算完全市场的？所以 CTO 就建议使用GPU来加速计算。
-　　下面我们就来讲讲怎么搭建GPU的环境。(如有不正确的地方，请不吝指正)</p>
-<h3 id="11-首先确认配置的-nvidia-显卡型号">1.1 首先确认配置的 Nvidia 显卡型号</h3>
-<p>
-        <a data-fancybox="gallery" href="/images/nvida-gpu.png">
-            <img class="mx-auto" alt="nvida-gpu" src="/images/nvida-gpu.png" />
-        </a>
-    </p>
-<p>官网查看CUDA兼容的GPU型号<a href="https://developer.nvidia.com/cuda-gpus">cuda-gpu</a> <code>(20170612)</code>
-
-        <a data-fancybox="gallery" href="/images/nvida-gpu-platform.png">
-            <img class="mx-auto" alt="nvida-gpu-platform" src="/images/nvida-gpu-platform.png" />
-        </a>
-    </p>
-<blockquote>
-<p>CUDA Toolkit on x86_32 is unsupported</p>
-</blockquote>
-<h2 id="2-cuda-环境搭建">2 CUDA 环境搭建</h2>
-<h3 id="21-download">2.1 Download</h3>
-<p>nvidia <a href="https://developer.nvidia.com/cuda-toolkit">cuda-toolkit</a>
-下载对应的开发包，安装的时候选择自定义安装，然后下一步、下一步即可。
-
-        <a data-fancybox="gallery" href="/images/cuda-toolkit-sdk.png">
-            <img class="mx-auto" alt="cuda-toolkit-sdk" src="/images/cuda-toolkit-sdk.png" />
-        </a>
-    </p>……
+　　下面我们就来讲讲怎么搭建GPU的环境。(如有不正确的地方，请不吝指正)</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/cs/%E6%90%AD%E5%BB%BAcuda-%E7%8E%AF%E5%A2%83gpu/" target="_blank">阅读全文</a></p>
         </div>
     </article>

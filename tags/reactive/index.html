@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <link rel="alternate" type="application/rss+xml" href="https://forrestsu.github.io/tags/reactive/index.xml" title="程序员的冷浪漫" />
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
@@ -143,15 +144,7 @@
 <h2 id="1-preface">1 Preface</h2>
 <p>Seastar (f-p-c) 属于Reactive编程的一个子集。<br>
 Seastar的性能源自 sharded，cooperative，non-blocking的微任务调度设计，
-而 f-p-c 是将 task 送入调度程序的一种更友好的方式。</p>
-<p>Seastar 引入了 <a href="https://en.wikipedia.org/wiki/Futures_and_promises">future/promise</a>, 把面向 callback 编程变成了面向future/promise编程，
-将以前的回调代码包装在 lambda_task 中，然后交给future调度。</p>
-<ul>
-<li>future 是一个 value ；</li>
-<li>promise 是一个函数，本质是返回 value 的异步函数;</li>
-<li>promise 写入 value 的过程又称为<em>解决、履行或绑定它</em>。</li>
-</ul>
-<p>具体来说，当区分用法时，future 是变量的只读占位符视图，而 promise 是可写的单一赋值设置未来 value 的容器。</p>……
+而 f-p-c 是将 task 送入调度程序的一种更友好的方式。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/architecture/archi-seastar/seastar-future-promise/" target="_blank">阅读全文</a></p>
         </div>
     </article>

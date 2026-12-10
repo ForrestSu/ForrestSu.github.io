@@ -32,14 +32,14 @@
 				<link>https://forrestsu.github.io/posts/developerguide/architecture/archi-seastar/seastar-future-promise/</link>
 				<pubDate>Thu, 26 Mar 2020 23:11:26 +0800</pubDate>
 				<guid>https://forrestsu.github.io/posts/developerguide/architecture/archi-seastar/seastar-future-promise/</guid>
-				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;The future is the value, the promise is the function that sets the value – essentially the return value (future) of an asynchronous function (promise). Setting the value of a future is also called resolving, fulfilling, or binding it.     —— from Wikipedia&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;1-preface&#34;&gt;1 Preface&lt;/h2&gt;&#xA;&lt;p&gt;Seastar (f-p-c) 属于Reactive编程的一个子集。&lt;br&gt;&#xA;Seastar的性能源自 sharded，cooperative，non-blocking的微任务调度设计，&#xA;而 f-p-c 是将 task 送入调度程序的一种更友好的方式。&lt;/p&gt;&#xA;&lt;p&gt;Seastar 引入了 &lt;a href=&#34;https://en.wikipedia.org/wiki/Futures_and_promises&#34;&gt;future/promise&lt;/a&gt;, 把面向 callback 编程变成了面向future/promise编程，&#xA;将以前的回调代码包装在 lambda_task 中，然后交给future调度。&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;future 是一个 value ；&lt;/li&gt;&#xA;&lt;li&gt;promise 是一个函数，本质是返回 value 的异步函数;&lt;/li&gt;&#xA;&lt;li&gt;promise 写入 value 的过程又称为&lt;em&gt;解决、履行或绑定它&lt;/em&gt;。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;具体来说，当区分用法时，future 是变量的只读占位符视图，而 promise 是可写的单一赋值设置未来 value 的容器。&lt;/p&gt;</description>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;The future is the value, the promise is the function that sets the value – essentially the return value (future) of an asynchronous function (promise). Setting the value of a future is also called resolving, fulfilling, or binding it.     —— from Wikipedia&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;1-preface&#34;&gt;1 Preface&lt;/h2&gt;&#xA;&lt;p&gt;Seastar (f-p-c) 属于Reactive编程的一个子集。&lt;br&gt;&#xA;Seastar的性能源自 sharded，cooperative，non-blocking的微任务调度设计，&#xA;而 f-p-c 是将 task 送入调度程序的一种更友好的方式。&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Seastar 入门</title>
 				<link>https://forrestsu.github.io/posts/developerguide/architecture/archi-seastar/seastar-started/</link>
 				<pubDate>Tue, 27 Feb 2018 14:00:04 +0800</pubDate>
 				<guid>https://forrestsu.github.io/posts/developerguide/architecture/archi-seastar/seastar-started/</guid>
-				<description>&lt;h2 id=&#34;1-what-is-seastar&#34;&gt;1 what is Seastar&lt;/h2&gt;&#xA;&lt;p&gt;这篇文章将介绍一下 Seastar : 一个在现在多核机器上编写高效复杂的服务器应用程序的 C++ 库。&lt;/p&gt;&#xA;&lt;p&gt;有些框架非常高效，但只允许构建简单的应用程序（eg: DPDK 允许单独处理数据包的应用程序）, 而其他框架则允许构建极其复杂的应用程序，代价是运行时效率。Seastar 是我们尝试获得两全其美的方法：创建一个允许构建高度复杂的服务器应用程序并实现最佳性能的库。&lt;/p&gt;&#xA;&lt;h2 id=&#34;2-起源&#34;&gt;2 起源&lt;/h2&gt;&#xA;&lt;p&gt;Seastar 的灵感和首例使用案例是ScyllaDB，重写了Apache Cassandra，Cassandra 是一个分厂复杂的应用，同时通过 Seastar，我们能够重新实现吞吐量提高10倍，以及显着降低和更一致的延迟。&#xA;Seastar提供了一个完整的异步编程框架，它使用两个概念 - 期货和延续 - 统一表示和处理每种类型的异步事件，包括网络I/O，磁盘 I/O 以及其他事件的复杂组合。&lt;/p&gt;</description>
+				<description>&lt;h2 id=&#34;1-what-is-seastar&#34;&gt;1 what is Seastar&lt;/h2&gt;&#xA;&lt;p&gt;这篇文章将介绍一下 Seastar : 一个在现在多核机器上编写高效复杂的服务器应用程序的 C++ 库。&lt;/p&gt;&#xA;&lt;p&gt;有些框架非常高效，但只允许构建简单的应用程序（eg: DPDK 允许单独处理数据包的应用程序）, 而其他框架则允许构建极其复杂的应用程序，代价是运行时效率。Seastar 是我们尝试获得两全其美的方法：创建一个允许构建高度复杂的服务器应用程序并实现最佳性能的库。&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

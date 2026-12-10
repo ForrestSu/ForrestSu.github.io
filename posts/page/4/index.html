@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <link rel="alternate" type="application/rss+xml" href="https://forrestsu.github.io/posts/index.xml" title="程序员的冷浪漫" />
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
@@ -172,12 +173,7 @@
 <blockquote>
 <p>鲁迅:-）人们发明一种方法解决一个问题，而几乎总是会引入另一个问题。</p>
 </blockquote>
-<p>那么可能会问：Cache 要加在哪里，要缓存多久，才会更有效? 下面就拿一个例子，来展开看看。</p>
-<h2 id="2-分析">2 分析</h2>
-<p>一般而言，需要对执行频率高，耗时占比大的逻辑，优先增加Cache。
-但是要注意：增加 Cache 不能影响到业务的正确性。</p>
-<p>适用场景：数据变化不频繁，因为一旦数据发生变化，Cache可能产生不一致。
-对于不一致，还需要设计一个合理的失效时间，在业务可接受的误差之内增加cache。</p>……
+<p>那么可能会问：Cache 要加在哪里，要缓存多久，才会更有效? 下面就拿一个例子，来展开看看。</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/architecture/cache/caching-feasibility/" target="_blank">阅读全文</a></p>
     </article>
@@ -214,20 +210,7 @@
 为了方便验证重构逻辑，想在在海量的请求中，快速找到某一类业务请求包。</p>
 <h2 id="2-思考">2 思考</h2>
 <p>一般来说简单的协议使用 lua 实现即可，但是遇到 pb/thrift 等 tlv 类型的协议就比较麻烦了；
-比较友好的是，目前有 <a href="https://github.com/starwing/lua-protobuf">lua-protobuf</a> 这样的库，可以在lua中解析PB协议, 只需要提供proto即可；</p>
-<p>但是对于内部的 tlv 协议，由于本人不太会使用lua去封装c库；</p>
-<p>突然萌生了一个想法，能不能用 golang 来开发 wireshark 插件？ 是否可以让 lua5.2 直接调用cgo？</p>
-<h2 id="3-定制目标okr">3 定制目标（okr）</h2>
-<p>定位: 本地的报文分析工具</p>
-<ul>
-<li>1 当业务遇到一种业务的字节协议时，可快速在 wireshark 中解析，展示；</li>
-<li>2 支持使用 go 实现包解析；</li>
-<li>3 对解析性能要求(1000条/s即可)，准确解析；</li>
-</ul>
-<h2 id="4-思考方案">4 思考方案</h2>
-<p>采用lua可快速实现一个简单的 wireshark 插件，快捷高效，官方文档也比较完善。
-调试验证脚本也比较方便，重新加载即可生效，无需编译。
-但是在工作中，有各种各样的 tlv 类型协议接口(历史原因)，lua在tlv类型的协议解析上就显得有点吃力。</p>……
+比较友好的是，目前有 <a href="https://github.com/starwing/lua-protobuf">lua-protobuf</a> 这样的库，可以在lua中解析PB协议, 只需要提供proto即可；</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/network/wireshark-go-plugin/" target="_blank">阅读全文</a></p>
     </article>
@@ -262,38 +245,7 @@
             <h2 id="缘起">缘起</h2>
 <p>我们知道 一般网路中 以太网的帧长度不超过 1500字节(MTU)，所以单个 tcp segment 最大为1460；
 如果我们业务报文超过 1420 字节(tcp payload)，就会被分成多个 segment。</p>
-<p>那么如何在 编写 wireshark 插件时，拿到一个完整的业务报文呢？</p>
-<h2 id="解决办法">解决办法</h2>
-<p>通过goolge，发现解决办法非常简单，只需要为<code>pinfo.desegment_len</code> 还需要的字节长度即可。</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
-</span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-lua" data-lang="lua"><span style="display:flex;"><span><span style="color:#75715e">-- 在入口处</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">slicer</span>.<span style="color:#a6e22e">dissector</span>(tvb, pinfo, tree)
-</span></span><span style="display:flex;"><span>    ...
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">local</span> pdu_length <span style="color:#f92672">=</span> get_pdu_length(...)
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> pdu_length <span style="color:#f92672">&gt;</span> tvb:len() <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>        pinfo.desegment_len <span style="color:#f92672">=</span> pdu_length <span style="color:#f92672">-</span> tvb:len()
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">else</span>
-</span></span><span style="display:flex;"><span>        do_dissection(tvb, pifo, tree)
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">end</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">end</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>如果不知道明确的长度，那我们也可以:</p>……
+<p>那么如何在 编写 wireshark 插件时，拿到一个完整的业务报文呢？</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/network/wireshark-lua-tcp-desegment/" target="_blank">阅读全文</a></p>
     </article>
@@ -330,21 +282,7 @@
 于是经过一顿debug，最后将字节码写入文件，对比 lua-protobuf 中的字节码和 tvb 中的字节码，发现不一致。</p>
 <h2 id="解决办法">解决办法</h2>
 <p>通过 goolge 找到了如下一篇文章，<a href="https://stackoverflow.com/questions/35221316/wireshark-lua-stringbyte-error/35249289">wireshark-lua-stringbyte-error</a>
-不应该使用 <code>tvb_range:string()</code> 这个方法默认是带字符集转换的，要想将原始的bytes转为 lua string，需要使用<code>raw</code>方法。</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-lua" data-lang="lua"><span style="display:flex;"><span><span style="color:#75715e">-- local lua_str = tvb_range:string()</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">local</span> lua_str <span style="color:#f92672">=</span> tvb_range:raw(tvb_range:offset(), tvb_range:len())
-</span></span></code></pre></td></tr></table>
-</div>
-</div><h2 id="总结">总结</h2>
-<p>这个问题，本质还是没有仔细阅读 wireshark lua 插件关于 tvb 的API文档导致的。<br>
-有时候遇到问题，我们可以先通过 google 快速解决问题；<br>
-然后，有时间可以多看看官方的文档，可以获得更深的理解。</p>……
+不应该使用 <code>tvb_range:string()</code> 这个方法默认是带字符集转换的，要想将原始的bytes转为 lua string，需要使用<code>raw</code>方法。</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/network/wireshark-lua-trap/" target="_blank">阅读全文</a></p>
     </article>
@@ -379,18 +317,7 @@
             <h2 id="缘起">缘起</h2>
 <p>最近工作中，接触的内部协议比较多(项目历史原因)，于是想编写 wireshark plugin，来辅助分析业务报文，
 从中寻找包含特定请求的报文。</p>
-<p>遇到一个问题，如何对请求和应答进行关联，我知道 wireshark 解析 ping 协议，是支持ping-pong相互跳转的。</p>
-<p>
-        <a data-fancybox="gallery" href="/images/wireshark/wireshark_ping.png">
-            <img class="mx-auto" alt="ping" src="/images/wireshark/wireshark_ping.png" />
-        </a>
-    </p>
-<p>于是想自己写的协议插件，也具有这种功能，于是开始google。 在 wireshark 社区找到了<code>sindy</code>大神的这段回答，很受启发。原文如下:</p>
-<blockquote>
-<p>The dissector code has no access to pinfo of any other packet than the one currently dissected.</p>
-<p>If some transaction ID exists in modbus which allows you to match requests and responses, you may use two global tables indexed by this transaction ID and store the frame.number of the currently dissected packet to the appropriate table (request{transactionId} or response{transactionId}) during the first pass of the dissector (after loading the file, all packets are dissected in sequence). Whenever you click a packet in the packet list, it is dissected again so that the dissectoon tree could be displayed in the dissection pane; whenever you change the display filter, the packets are dissected in sequence again to be able to match the dissected fields to the filter conditions. So while dissecting a response, you may check whether a matching request exists in the capture by looking to request{transactionId}, and vice versa.</p>
-<p>Have a look here to see how to render that information into the dissection tree nicely.</p>
-</blockquote>……
+<p>遇到一个问题，如何对请求和应答进行关联，我知道 wireshark 解析 ping 协议，是支持ping-pong相互跳转的。</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/network/wireshark-lua-relink/" target="_blank">阅读全文</a></p>
     </article>
@@ -442,60 +369,7 @@
 </ul>
 <blockquote>
 <p>go install github.com/kylelemons/godebug</p>
-</blockquote>
-<ul>
-<li>3 GoMock</li>
-</ul>
-<h2 id="2-调试工具">2 调试工具</h2>
-<ul>
-<li><a href="https://github.com/go-delve/delve">Delve</a> 源码调试工具
-安装：</li>
-</ul>
-<blockquote>
-<p>go install github.com/go-delve/delve/cmd/dlv@latest</p>
-</blockquote>
-<p>快速上手：</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
-</span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>$ dlv debug main.go
-</span></span><span style="display:flex;"><span>$ &gt; break main.main
-</span></span><span style="display:flex;"><span>$ &gt; <span style="color:#66d9ef">continue</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><h2 id="3-常用开发库">3 常用开发库</h2>
-<ul>
-<li>
-<p>1 <a href="https://github.com/julienschmidt/httprouter">http-router</a></p>
-<p>高性能、可扩展的HTTP路由</p>
-</li>
-<li>
-<p>2 <a href="https://github.com/mailru/easyjson">easyjson</a></p>
-<p>高性能的Json Marshaler, 适用于有schema的Json数据</p>
-</li>
-<li>
-<p>3 <a href="https://github.com/scylladb/go-set">set</a></p>
-<p>set集合数据结构，基于原生 map 实现</p>
-</li>
-</ul>
-<h2 id="4-测试框架">4 测试框架</h2>
-<ul>
-<li>
-<p>1 <a href="https://github.com/smartystreets/goconvey">goconvey</a></p>
-<p>简单易用的go测试框架，包含webUI</p>
-</li>
-<li>
-<p>2 <a href="https://github.com/stretchr/testify">testify</a></p>
-<p>在 go 中使用断言 assert</p>
-</li>
-<li>
-<p>wip&hellip;</p>
-</li>
-</ul>……
+</blockquote>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/go/golang-recommend-pkgs/" target="_blank">阅读全文</a></p>
     </article>
@@ -529,18 +403,7 @@
         <div class="post-content">
             <p>包含各种使用场景的Go第三方列表。</p>
 <p>随着时间的推移，Go语言爱好者已经创建并共享了许多Go框架和库。这些库有不同的功能，从微服务开发到构建web应用程序!</p>
-<p>备注：在Go语言中我们都称第三方库为package（包）。</p>
-<h2 id="配置文件处理库">配置文件处理库</h2>
-<p>配置文件通常以各种格式编写，如JSON和YAML。Go有一个非常有用的包，它使读取和写入各种格式的配置文件成为小菜一碟。</p>
-<ul>
-<li>1、Viper：这是一个关于Go应用程序配置处理的完整解决方案，包括12-Factor应用程序。它作用在应用程序中，可以处理所有类型的配置文件和格式。
-可以读取JSON, TOML, YAML, HCL, .env, and Java properties等格式的配置文件。
-实时监控和重新加载配置文件
-读取环境变量
-地址：https://github.com/spf13/viper</li>
-</ul>
-<h2 id="命令行接口">命令行接口</h2>
-<p>对于构建命令行应用程序，Go有一个很棒的库，使其变得轻而易举。</p>……
+<p>备注：在Go语言中我们都称第三方库为package（包）。</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/go/go-must-knowns-18-pkgs/" target="_blank">阅读全文</a></p>
     </article>
@@ -574,39 +437,22 @@
         <div class="post-content">
             <h2 id="preface">Preface</h2>
 <p>最近在使用 go 重构C++旧项目, 发现一个旧代码的bug，很有意思；下面展示一下简化的代码:</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>    <span style="color:#66d9ef">int64_t</span> ip <span style="color:#f92672">=</span> <span style="color:#ae81ff">12345678</span>;
-</span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>string str;
-</span></span><span style="display:flex;"><span>    str <span style="color:#f92672">=</span> ip;
-</span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>cout <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#34;str = &#34;</span> <span style="color:#f92672">&lt;&lt;</span> str <span style="color:#f92672">&lt;&lt;</span> std<span style="color:#f92672">::</span>endl; <span style="color:#75715e">// str = N
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl">    <span class="kt">int64_t</span> <span class="n">ip</span> <span class="o">=</span> <span class="mi">12345678</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">std</span><span class="o">::</span><span class="n">string</span> <span class="n">str</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">str</span> <span class="o">=</span> <span class="n">ip</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&#34;str = &#34;</span> <span class="o">&lt;&lt;</span> <span class="n">str</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span> <span class="c1">// str = N
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>我的第一感觉是: 第三行应该编译报错吧，于是写了个hello world，然后<code>g++ -Wall ...</code>，
-竟然编译过了还能正常运行, 神奇吧。</p>
-<p>于是探其究竟，原来string重载了赋值符号<code>=</code>, 支持单个字符 char 的赋值，int64在这里发生了窄转换。
-源码如下：</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
-</span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>basic_string<span style="color:#f92672">&amp;</span> <span style="color:#66d9ef">operator</span><span style="color:#f92672">=</span>(_CharT __c) {
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">this</span><span style="color:#f92672">-&gt;</span>assign(<span style="color:#ae81ff">1</span>, __c);
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#f92672">*</span><span style="color:#66d9ef">this</span>;
-</span></span><span style="display:flex;"><span>}
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>这就解释了为啥输出字符&quot;N&quot;， int64转换成 char，仅保留了最低的一个字节 Dec(78), 正好对应ASCII的 &lsquo;N&rsquo;。</p>……
+竟然编译过了还能正常运行, 神奇吧。</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/cpp/narrow-cast-no-warnning/" target="_blank">阅读全文</a></p>
     </article>

@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
     
@@ -204,139 +205,139 @@
 <p>安装完成后，检查是否成功安装。<br>
 (1) cmd 中输入 <code>nvcc -V</code>, 查看 nvcc 版本。<br>
 (2) 执行 <strong>deviceQuery.exe</strong> 可以查看显卡设备:</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">29
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">30
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">31
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">32
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">33
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">34
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">35
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">36
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">37
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">38
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span><span class="lnt">32
+</span><span class="lnt">33
+</span><span class="lnt">34
+</span><span class="lnt">35
+</span><span class="lnt">36
+</span><span class="lnt">37
+</span><span class="lnt">38
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">λ</span> deviceQuery
-</span></span><span style="display:flex;"><span>deviceQuery Starting...
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span> CUDA Device Query (Runtime API) version (CUDART <span style="color:#66d9ef">static</span> linking)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Detected <span style="color:#ae81ff">1</span> CUDA Capable device(s)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Device <span style="color:#ae81ff">0</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;NVS 510&#34;</span>
-</span></span><span style="display:flex;"><span>  CUDA Driver Version <span style="color:#f92672">/</span> Runtime Version          <span style="color:#ae81ff">8.0</span> <span style="color:#f92672">/</span> <span style="color:#ae81ff">8.0</span>
-</span></span><span style="display:flex;"><span>  CUDA Capability Major<span style="color:#f92672">/</span>Minor version number:    <span style="color:#ae81ff">3.0</span>
-</span></span><span style="display:flex;"><span>  Total amount of global memory:                 <span style="color:#ae81ff">2048</span> MBytes (<span style="color:#ae81ff">2147483648</span> bytes)
-</span></span><span style="display:flex;"><span>  ( <span style="color:#ae81ff">1</span>) Multiprocessors, (<span style="color:#ae81ff">192</span>) CUDA Cores<span style="color:#f92672">/</span>MP:     <span style="color:#ae81ff">192</span> CUDA Cores
-</span></span><span style="display:flex;"><span>  GPU Max Clock rate:                            <span style="color:#ae81ff">797</span> MHz (<span style="color:#ae81ff">0.80</span> GHz)
-</span></span><span style="display:flex;"><span>  Memory Clock rate:                             <span style="color:#ae81ff">891</span> Mhz
-</span></span><span style="display:flex;"><span>  Memory Bus Width:                              <span style="color:#ae81ff">128</span><span style="color:#f92672">-</span>bit
-</span></span><span style="display:flex;"><span>  L2 Cache Size:                                 <span style="color:#ae81ff">262144</span> bytes
-</span></span><span style="display:flex;"><span>  Maximum Texture Dimension Size (x,y,z)         <span style="color:#ae81ff">1</span>D<span style="color:#f92672">=</span>(<span style="color:#ae81ff">65536</span>), <span style="color:#ae81ff">2</span>D<span style="color:#f92672">=</span>(<span style="color:#ae81ff">65536</span>, <span style="color:#ae81ff">65536</span>), <span style="color:#ae81ff">3</span>D<span style="color:#f92672">=</span>(<span style="color:#ae81ff">4096</span>, <span style="color:#ae81ff">4096</span>, <span style="color:#ae81ff">4096</span>)
-</span></span><span style="display:flex;"><span>  Maximum Layered <span style="color:#ae81ff">1</span>D Texture Size, (num) layers  <span style="color:#ae81ff">1</span>D<span style="color:#f92672">=</span>(<span style="color:#ae81ff">16384</span>), <span style="color:#ae81ff">2048</span> layers
-</span></span><span style="display:flex;"><span>  Maximum Layered <span style="color:#ae81ff">2</span>D Texture Size, (num) layers  <span style="color:#ae81ff">2</span>D<span style="color:#f92672">=</span>(<span style="color:#ae81ff">16384</span>, <span style="color:#ae81ff">16384</span>), <span style="color:#ae81ff">2048</span> layers
-</span></span><span style="display:flex;"><span>  Total amount of constant memory:               <span style="color:#ae81ff">65536</span> bytes
-</span></span><span style="display:flex;"><span>  Total amount of shared memory per block:       <span style="color:#ae81ff">49152</span> bytes
-</span></span><span style="display:flex;"><span>  Total number of registers available per block: <span style="color:#ae81ff">65536</span>
-</span></span><span style="display:flex;"><span>  Warp size:                                     <span style="color:#ae81ff">32</span>
-</span></span><span style="display:flex;"><span>  Maximum number of threads per multiprocessor:  <span style="color:#ae81ff">2048</span>
-</span></span><span style="display:flex;"><span>  Maximum number of threads per block:           <span style="color:#ae81ff">1024</span>
-</span></span><span style="display:flex;"><span>  Max dimension size of a <span style="color:#66d9ef">thread</span> block (x,y,z)<span style="color:#f92672">:</span> (<span style="color:#ae81ff">1024</span>, <span style="color:#ae81ff">1024</span>, <span style="color:#ae81ff">64</span>)
-</span></span><span style="display:flex;"><span>  Max dimension size of a grid size    (x,y,z)<span style="color:#f92672">:</span> (<span style="color:#ae81ff">2147483647</span>, <span style="color:#ae81ff">65535</span>, <span style="color:#ae81ff">65535</span>)
-</span></span><span style="display:flex;"><span>  Maximum memory pitch:                          <span style="color:#ae81ff">2147483647</span> bytes
-</span></span><span style="display:flex;"><span>  Texture alignment:                             <span style="color:#ae81ff">512</span> bytes
-</span></span><span style="display:flex;"><span>  Concurrent copy and kernel execution:          Yes with <span style="color:#ae81ff">1</span> copy engine(s)
-</span></span><span style="display:flex;"><span>  Run time limit on kernels:                     Yes
-</span></span><span style="display:flex;"><span>  Integrated GPU sharing Host Memory:            No
-</span></span><span style="display:flex;"><span>  Support host page<span style="color:#f92672">-</span>locked memory mapping:       Yes
-</span></span><span style="display:flex;"><span>  Alignment requirement <span style="color:#66d9ef">for</span> Surfaces:            Yes
-</span></span><span style="display:flex;"><span>  Device has ECC support:                        Disabled
-</span></span><span style="display:flex;"><span>  CUDA Device Driver Mode (TCC or WDDM)<span style="color:#f92672">:</span>         WDDM (Windows Display Driver Model)
-</span></span><span style="display:flex;"><span>  Device supports Unified Addressing (UVA)<span style="color:#f92672">:</span>      Yes
-</span></span><span style="display:flex;"><span>  Device PCI Domain ID <span style="color:#f92672">/</span> Bus ID <span style="color:#f92672">/</span> location ID:   <span style="color:#ae81ff">0</span> <span style="color:#f92672">/</span> <span style="color:#ae81ff">3</span> <span style="color:#f92672">/</span> <span style="color:#ae81ff">0</span>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="err">λ</span> <span class="n">deviceQuery</span>
+</span></span><span class="line"><span class="cl"><span class="n">deviceQuery</span> <span class="n">Starting</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"> <span class="n">CUDA</span> <span class="n">Device</span> <span class="n">Query</span> <span class="p">(</span><span class="n">Runtime</span> <span class="n">API</span><span class="p">)</span> <span class="n">version</span> <span class="p">(</span><span class="n">CUDART</span> <span class="k">static</span> <span class="n">linking</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">Detected</span> <span class="mi">1</span> <span class="n">CUDA</span> <span class="n">Capable</span> <span class="n">device</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">Device</span> <span class="mi">0</span><span class="o">:</span> <span class="s">&#34;NVS 510&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="n">CUDA</span> <span class="n">Driver</span> <span class="n">Version</span> <span class="o">/</span> <span class="n">Runtime</span> <span class="n">Version</span>          <span class="mf">8.0</span> <span class="o">/</span> <span class="mf">8.0</span>
+</span></span><span class="line"><span class="cl">  <span class="n">CUDA</span> <span class="n">Capability</span> <span class="n">Major</span><span class="o">/</span><span class="n">Minor</span> <span class="n">version</span> <span class="nl">number</span><span class="p">:</span>    <span class="mf">3.0</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Total</span> <span class="n">amount</span> <span class="n">of</span> <span class="n">global</span> <span class="nl">memory</span><span class="p">:</span>                 <span class="mi">2048</span> <span class="n">MBytes</span> <span class="p">(</span><span class="mi">2147483648</span> <span class="n">bytes</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">  <span class="p">(</span> <span class="mi">1</span><span class="p">)</span> <span class="n">Multiprocessors</span><span class="p">,</span> <span class="p">(</span><span class="mi">192</span><span class="p">)</span> <span class="n">CUDA</span> <span class="n">Cores</span><span class="o">/</span><span class="nl">MP</span><span class="p">:</span>     <span class="mi">192</span> <span class="n">CUDA</span> <span class="n">Cores</span>
+</span></span><span class="line"><span class="cl">  <span class="n">GPU</span> <span class="n">Max</span> <span class="n">Clock</span> <span class="nl">rate</span><span class="p">:</span>                            <span class="mi">797</span> <span class="n">MHz</span> <span class="p">(</span><span class="mf">0.80</span> <span class="n">GHz</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Memory</span> <span class="n">Clock</span> <span class="nl">rate</span><span class="p">:</span>                             <span class="mi">891</span> <span class="n">Mhz</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Memory</span> <span class="n">Bus</span> <span class="nl">Width</span><span class="p">:</span>                              <span class="mi">128</span><span class="o">-</span><span class="n">bit</span>
+</span></span><span class="line"><span class="cl">  <span class="n">L2</span> <span class="n">Cache</span> <span class="nl">Size</span><span class="p">:</span>                                 <span class="mi">262144</span> <span class="n">bytes</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Maximum</span> <span class="n">Texture</span> <span class="n">Dimension</span> <span class="n">Size</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="p">)</span>         <span class="mi">1</span><span class="n">D</span><span class="o">=</span><span class="p">(</span><span class="mi">65536</span><span class="p">),</span> <span class="mi">2</span><span class="n">D</span><span class="o">=</span><span class="p">(</span><span class="mi">65536</span><span class="p">,</span> <span class="mi">65536</span><span class="p">),</span> <span class="mi">3</span><span class="n">D</span><span class="o">=</span><span class="p">(</span><span class="mi">4096</span><span class="p">,</span> <span class="mi">4096</span><span class="p">,</span> <span class="mi">4096</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Maximum</span> <span class="n">Layered</span> <span class="mi">1</span><span class="n">D</span> <span class="n">Texture</span> <span class="n">Size</span><span class="p">,</span> <span class="p">(</span><span class="n">num</span><span class="p">)</span> <span class="n">layers</span>  <span class="mi">1</span><span class="n">D</span><span class="o">=</span><span class="p">(</span><span class="mi">16384</span><span class="p">),</span> <span class="mi">2048</span> <span class="n">layers</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Maximum</span> <span class="n">Layered</span> <span class="mi">2</span><span class="n">D</span> <span class="n">Texture</span> <span class="n">Size</span><span class="p">,</span> <span class="p">(</span><span class="n">num</span><span class="p">)</span> <span class="n">layers</span>  <span class="mi">2</span><span class="n">D</span><span class="o">=</span><span class="p">(</span><span class="mi">16384</span><span class="p">,</span> <span class="mi">16384</span><span class="p">),</span> <span class="mi">2048</span> <span class="n">layers</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Total</span> <span class="n">amount</span> <span class="n">of</span> <span class="n">constant</span> <span class="nl">memory</span><span class="p">:</span>               <span class="mi">65536</span> <span class="n">bytes</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Total</span> <span class="n">amount</span> <span class="n">of</span> <span class="n">shared</span> <span class="n">memory</span> <span class="n">per</span> <span class="nl">block</span><span class="p">:</span>       <span class="mi">49152</span> <span class="n">bytes</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Total</span> <span class="n">number</span> <span class="n">of</span> <span class="n">registers</span> <span class="n">available</span> <span class="n">per</span> <span class="nl">block</span><span class="p">:</span> <span class="mi">65536</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Warp</span> <span class="nl">size</span><span class="p">:</span>                                     <span class="mi">32</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Maximum</span> <span class="n">number</span> <span class="n">of</span> <span class="n">threads</span> <span class="n">per</span> <span class="nl">multiprocessor</span><span class="p">:</span>  <span class="mi">2048</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Maximum</span> <span class="n">number</span> <span class="n">of</span> <span class="n">threads</span> <span class="n">per</span> <span class="nl">block</span><span class="p">:</span>           <span class="mi">1024</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Max</span> <span class="n">dimension</span> <span class="n">size</span> <span class="n">of</span> <span class="n">a</span> <span class="kr">thread</span> <span class="n">block</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="p">)</span><span class="o">:</span> <span class="p">(</span><span class="mi">1024</span><span class="p">,</span> <span class="mi">1024</span><span class="p">,</span> <span class="mi">64</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Max</span> <span class="n">dimension</span> <span class="n">size</span> <span class="n">of</span> <span class="n">a</span> <span class="n">grid</span> <span class="n">size</span>    <span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="p">)</span><span class="o">:</span> <span class="p">(</span><span class="mi">2147483647</span><span class="p">,</span> <span class="mi">65535</span><span class="p">,</span> <span class="mi">65535</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Maximum</span> <span class="n">memory</span> <span class="nl">pitch</span><span class="p">:</span>                          <span class="mi">2147483647</span> <span class="n">bytes</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Texture</span> <span class="nl">alignment</span><span class="p">:</span>                             <span class="mi">512</span> <span class="n">bytes</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Concurrent</span> <span class="n">copy</span> <span class="n">and</span> <span class="n">kernel</span> <span class="nl">execution</span><span class="p">:</span>          <span class="n">Yes</span> <span class="n">with</span> <span class="mi">1</span> <span class="n">copy</span> <span class="n">engine</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Run</span> <span class="n">time</span> <span class="n">limit</span> <span class="n">on</span> <span class="nl">kernels</span><span class="p">:</span>                     <span class="n">Yes</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Integrated</span> <span class="n">GPU</span> <span class="n">sharing</span> <span class="n">Host</span> <span class="nl">Memory</span><span class="p">:</span>            <span class="n">No</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Support</span> <span class="n">host</span> <span class="n">page</span><span class="o">-</span><span class="n">locked</span> <span class="n">memory</span> <span class="nl">mapping</span><span class="p">:</span>       <span class="n">Yes</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Alignment</span> <span class="n">requirement</span> <span class="k">for</span> <span class="nl">Surfaces</span><span class="p">:</span>            <span class="n">Yes</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Device</span> <span class="n">has</span> <span class="n">ECC</span> <span class="nl">support</span><span class="p">:</span>                        <span class="n">Disabled</span>
+</span></span><span class="line"><span class="cl">  <span class="n">CUDA</span> <span class="n">Device</span> <span class="n">Driver</span> <span class="n">Mode</span> <span class="p">(</span><span class="n">TCC</span> <span class="n">or</span> <span class="n">WDDM</span><span class="p">)</span><span class="o">:</span>         <span class="n">WDDM</span> <span class="p">(</span><span class="n">Windows</span> <span class="n">Display</span> <span class="n">Driver</span> <span class="n">Model</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Device</span> <span class="n">supports</span> <span class="n">Unified</span> <span class="n">Addressing</span> <span class="p">(</span><span class="n">UVA</span><span class="p">)</span><span class="o">:</span>      <span class="n">Yes</span>
+</span></span><span class="line"><span class="cl">  <span class="n">Device</span> <span class="n">PCI</span> <span class="n">Domain</span> <span class="n">ID</span> <span class="o">/</span> <span class="n">Bus</span> <span class="n">ID</span> <span class="o">/</span> <span class="n">location</span> <span class="nl">ID</span><span class="p">:</span>   <span class="mi">0</span> <span class="o">/</span> <span class="mi">3</span> <span class="o">/</span> <span class="mi">0</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>(3)执行 <strong>bandwidthTest.exe</strong>,看到 <code>Result - Pass</code></p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">λ</span> bandwidthTest
-</span></span><span style="display:flex;"><span>[CUDA Bandwidth Test] <span style="color:#f92672">-</span> Starting...
-</span></span><span style="display:flex;"><span>Running on...
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span> Device <span style="color:#ae81ff">0</span><span style="color:#f92672">:</span> NVS <span style="color:#ae81ff">510</span>
-</span></span><span style="display:flex;"><span> Quick Mode
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span> Host to Device Bandwidth, <span style="color:#ae81ff">1</span> Device(s)
-</span></span><span style="display:flex;"><span> PINNED Memory Transfers
-</span></span><span style="display:flex;"><span>   Transfer Size (Bytes)        Bandwidth(MB<span style="color:#f92672">/</span>s)
-</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">33554432</span>                     <span style="color:#ae81ff">5861.3</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span> Device to Host Bandwidth, <span style="color:#ae81ff">1</span> Device(s)
-</span></span><span style="display:flex;"><span> PINNED Memory Transfers
-</span></span><span style="display:flex;"><span>   Transfer Size (Bytes)        Bandwidth(MB<span style="color:#f92672">/</span>s)
-</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">33554432</span>                     <span style="color:#ae81ff">6536.8</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span> Device to Device Bandwidth, <span style="color:#ae81ff">1</span> Device(s)
-</span></span><span style="display:flex;"><span> PINNED Memory Transfers
-</span></span><span style="display:flex;"><span>   Transfer Size (Bytes)        Bandwidth(MB<span style="color:#f92672">/</span>s)
-</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">33554432</span>                     <span style="color:#ae81ff">20376.2</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Result <span style="color:#f92672">=</span> PASS
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="err">λ</span> <span class="n">bandwidthTest</span>
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="n">CUDA</span> <span class="n">Bandwidth</span> <span class="n">Test</span><span class="p">]</span> <span class="o">-</span> <span class="n">Starting</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="n">Running</span> <span class="n">on</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"> <span class="n">Device</span> <span class="mi">0</span><span class="o">:</span> <span class="n">NVS</span> <span class="mi">510</span>
+</span></span><span class="line"><span class="cl"> <span class="n">Quick</span> <span class="n">Mode</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"> <span class="n">Host</span> <span class="n">to</span> <span class="n">Device</span> <span class="n">Bandwidth</span><span class="p">,</span> <span class="mi">1</span> <span class="n">Device</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"> <span class="n">PINNED</span> <span class="n">Memory</span> <span class="n">Transfers</span>
+</span></span><span class="line"><span class="cl">   <span class="n">Transfer</span> <span class="n">Size</span> <span class="p">(</span><span class="n">Bytes</span><span class="p">)</span>        <span class="n">Bandwidth</span><span class="p">(</span><span class="n">MB</span><span class="o">/</span><span class="n">s</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">   <span class="mi">33554432</span>                     <span class="mf">5861.3</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"> <span class="n">Device</span> <span class="n">to</span> <span class="n">Host</span> <span class="n">Bandwidth</span><span class="p">,</span> <span class="mi">1</span> <span class="n">Device</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"> <span class="n">PINNED</span> <span class="n">Memory</span> <span class="n">Transfers</span>
+</span></span><span class="line"><span class="cl">   <span class="n">Transfer</span> <span class="n">Size</span> <span class="p">(</span><span class="n">Bytes</span><span class="p">)</span>        <span class="n">Bandwidth</span><span class="p">(</span><span class="n">MB</span><span class="o">/</span><span class="n">s</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">   <span class="mi">33554432</span>                     <span class="mf">6536.8</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"> <span class="n">Device</span> <span class="n">to</span> <span class="n">Device</span> <span class="n">Bandwidth</span><span class="p">,</span> <span class="mi">1</span> <span class="n">Device</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"> <span class="n">PINNED</span> <span class="n">Memory</span> <span class="n">Transfers</span>
+</span></span><span class="line"><span class="cl">   <span class="n">Transfer</span> <span class="n">Size</span> <span class="p">(</span><span class="n">Bytes</span><span class="p">)</span>        <span class="n">Bandwidth</span><span class="p">(</span><span class="n">MB</span><span class="o">/</span><span class="n">s</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">   <span class="mi">33554432</span>                     <span class="mf">20376.2</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">Result</span> <span class="o">=</span> <span class="n">PASS</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="3-data-interaction">3 Data Interaction</h2>
@@ -345,57 +346,57 @@
 这时候最直接的方式就是<strong>数据拷贝</strong>: 在计算前将数据从 CPU 复制到 GPU 端，以 GPU 内存指针的方式传递给 GPU 的内存空间进行读写操作，计算完后将计算结果复制回 CPU 端。下面我们看下一个Sample Project 的代码 <code>bandwidthTest</code><br>
 <strong>函数功能</strong>：测试device to device (or device &lt;==&gt; host)拷贝数据的带宽。</p>
 <h4 id="1-动态申请连续的内存块">(1) 动态申请连续的内存块</h4>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#75715e">/**char *d_idata: device input data
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"> * char *h_odata: host output data
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"> */</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// Host 上动态申请内存
-</span></span></span><span style="display:flex;"><span>  cudaError_t <span style="color:#a6e22e">cudaHostAlloc</span>((<span style="color:#66d9ef">void</span> <span style="color:#f92672">**</span>)<span style="color:#f92672">&amp;</span>h_odata, memSize, bWriteCombined);
-</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// device 上动态申请内存
-</span></span></span><span style="display:flex;"><span>  cudaError_t <span style="color:#a6e22e">cudaMalloc</span>((<span style="color:#66d9ef">void</span> <span style="color:#f92672">**</span>) <span style="color:#f92672">&amp;</span>d_idata, memSize);
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="cm">/**char *d_idata: device input data
+</span></span></span><span class="line"><span class="cl"><span class="cm"> * char *h_odata: host output data
+</span></span></span><span class="line"><span class="cl"><span class="cm"> */</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// Host 上动态申请内存
+</span></span></span><span class="line"><span class="cl">  <span class="n">cudaError_t</span> <span class="nf">cudaHostAlloc</span><span class="p">((</span><span class="kt">void</span> <span class="o">**</span><span class="p">)</span><span class="o">&amp;</span><span class="n">h_odata</span><span class="p">,</span> <span class="n">memSize</span><span class="p">,</span> <span class="n">bWriteCombined</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// device 上动态申请内存
+</span></span></span><span class="line"><span class="cl">  <span class="n">cudaError_t</span> <span class="nf">cudaMalloc</span><span class="p">((</span><span class="kt">void</span> <span class="o">**</span><span class="p">)</span> <span class="o">&amp;</span><span class="n">d_idata</span><span class="p">,</span> <span class="n">memSize</span><span class="p">);</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><h4 id="2-数据拷贝-host--device">(2) 数据拷贝( host &lt;==&gt; device)</h4>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>  <span style="color:#75715e">// sync CopyData from Device to Host 
-</span></span></span><span style="display:flex;"><span>  cudaError_t <span style="color:#a6e22e">cudaMemcpy</span>(<span style="color:#66d9ef">void</span> <span style="color:#f92672">*</span>dst, <span style="color:#66d9ef">const</span> <span style="color:#66d9ef">void</span> <span style="color:#f92672">*</span>src,size_t memSize, cudaMemcpyDeviceToHost);
-</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// async CopyData from Host to Device (line 791)
-</span></span></span><span style="display:flex;"><span>  cudaError_t <span style="color:#a6e22e">cudaMemcpyAsync</span>(<span style="color:#66d9ef">void</span> <span style="color:#f92672">*</span>dst, <span style="color:#66d9ef">const</span> <span style="color:#66d9ef">void</span> <span style="color:#f92672">*</span>src,size_t memSize, cudaMemcpyHostToDevice, <span style="color:#ae81ff">0</span>);
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl">  <span class="c1">// sync CopyData from Device to Host 
+</span></span></span><span class="line"><span class="cl">  <span class="n">cudaError_t</span> <span class="nf">cudaMemcpy</span><span class="p">(</span><span class="kt">void</span> <span class="o">*</span><span class="n">dst</span><span class="p">,</span> <span class="k">const</span> <span class="kt">void</span> <span class="o">*</span><span class="n">src</span><span class="p">,</span><span class="n">size_t</span> <span class="n">memSize</span><span class="p">,</span> <span class="n">cudaMemcpyDeviceToHost</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// async CopyData from Host to Device (line 791)
+</span></span></span><span class="line"><span class="cl">  <span class="n">cudaError_t</span> <span class="nf">cudaMemcpyAsync</span><span class="p">(</span><span class="kt">void</span> <span class="o">*</span><span class="n">dst</span><span class="p">,</span> <span class="k">const</span> <span class="kt">void</span> <span class="o">*</span><span class="n">src</span><span class="p">,</span><span class="n">size_t</span> <span class="n">memSize</span><span class="p">,</span> <span class="n">cudaMemcpyHostToDevice</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><blockquote>
 <p>数据从device 拷贝回 host 是一个同步数据拷贝。</p>
 </blockquote>
 <h4 id="3-释放内存">(3) 释放内存</h4>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>  <span style="color:#75715e">//释放 host 上的内存
-</span></span></span><span style="display:flex;"><span>  cudaError_t <span style="color:#a6e22e">cudaFreeHost</span>(h_odata);
-</span></span><span style="display:flex;"><span>  <span style="color:#75715e">//释放 device 上的内存
-</span></span></span><span style="display:flex;"><span>  cudaError_t <span style="color:#a6e22e">cudaFree</span>(d_idata);
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl">  <span class="c1">//释放 host 上的内存
+</span></span></span><span class="line"><span class="cl">  <span class="n">cudaError_t</span> <span class="nf">cudaFreeHost</span><span class="p">(</span><span class="n">h_odata</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">//释放 device 上的内存
+</span></span></span><span class="line"><span class="cl">  <span class="n">cudaError_t</span> <span class="nf">cudaFree</span><span class="p">(</span><span class="n">d_idata</span><span class="p">);</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>注：(1) 每个函数都需用宏 <code>checkCudaErrors()</code> 来检查返回值。<br>
@@ -405,42 +406,42 @@
 <h3 id="41-vector-add">4.1 Vector Add</h3>
 <p>CUDA Kernel function: 这段代码只能在GPU上执行，不能在CPU上执行。<br>
 下面来看一个内核函数的例子：</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#75715e">/* CUDA Kernel Device code
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">*/</span>
-</span></span><span style="display:flex;"><span>__global__ <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">vectorAdd</span>(<span style="color:#66d9ef">const</span> <span style="color:#66d9ef">float</span> <span style="color:#f92672">*</span>A, <span style="color:#66d9ef">const</span> <span style="color:#66d9ef">float</span> <span style="color:#f92672">*</span>B, <span style="color:#66d9ef">float</span> <span style="color:#f92672">*</span>C, <span style="color:#66d9ef">int</span> numElements)
-</span></span><span style="display:flex;"><span>{
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">/* build-in variable
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">     *  blockDim 每个线程块需要启动的线程总数
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">     *  blockIdx 线程块编号,从0开始编号
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">     *  threadIdx  线程ID,每个线程块内从0开始编号
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">     */</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> i <span style="color:#f92672">=</span> blockDim.x <span style="color:#f92672">*</span> blockIdx.x <span style="color:#f92672">+</span> threadIdx.x;
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (i <span style="color:#f92672">&lt;</span> numElements) <span style="color:#75715e">//防止数组越界!!!
-</span></span></span><span style="display:flex;"><span>    {
-</span></span><span style="display:flex;"><span>        C[i] <span style="color:#f92672">=</span> A[i] <span style="color:#f92672">+</span> B[i];
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>}
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="cm">/* CUDA Kernel Device code
+</span></span></span><span class="line"><span class="cl"><span class="cm">*/</span>
+</span></span><span class="line"><span class="cl"><span class="n">__global__</span> <span class="kt">void</span> <span class="nf">vectorAdd</span><span class="p">(</span><span class="k">const</span> <span class="kt">float</span> <span class="o">*</span><span class="n">A</span><span class="p">,</span> <span class="k">const</span> <span class="kt">float</span> <span class="o">*</span><span class="n">B</span><span class="p">,</span> <span class="kt">float</span> <span class="o">*</span><span class="n">C</span><span class="p">,</span> <span class="kt">int</span> <span class="n">numElements</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="cm">/* build-in variable
+</span></span></span><span class="line"><span class="cl"><span class="cm">     *  blockDim 每个线程块需要启动的线程总数
+</span></span></span><span class="line"><span class="cl"><span class="cm">     *  blockIdx 线程块编号,从0开始编号
+</span></span></span><span class="line"><span class="cl"><span class="cm">     *  threadIdx  线程ID,每个线程块内从0开始编号
+</span></span></span><span class="line"><span class="cl"><span class="cm">     */</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="n">blockDim</span><span class="p">.</span><span class="n">x</span> <span class="o">*</span> <span class="n">blockIdx</span><span class="p">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="n">i</span> <span class="o">&lt;</span> <span class="n">numElements</span><span class="p">)</span> <span class="c1">//防止数组越界!!!
+</span></span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">C</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">B</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><blockquote>
@@ -449,24 +450,24 @@
 <p>如何在 CPU 端调用内核函数？<br>
 CUDA 专门定义了一个 C 语言扩展用以调用内核函数。语法如下：
 <code> kernel_function&lt;&lt;&lt; num_blocks, num_threads&gt;&gt;&gt;(params, param2, ...)</code></p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#75715e">// Launch the Vector Add CUDA Kernel
-</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> threadsPerBlock <span style="color:#f92672">=</span> <span style="color:#ae81ff">256</span>;
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> blocksPerGrid <span style="color:#f92672">=</span>(numElements <span style="color:#f92672">+</span> threadsPerBlock <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>) <span style="color:#f92672">/</span> threadsPerBlock;
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    vectorAdd<span style="color:#f92672">&lt;&lt;&lt;</span>blocksPerGrid, threadsPerBlock<span style="color:#f92672">&gt;&gt;&gt;</span>(d_A, d_B, d_C, numElements);
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    err <span style="color:#f92672">=</span> cudaGetLastError();
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="c1">// Launch the Vector Add CUDA Kernel
+</span></span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">threadsPerBlock</span> <span class="o">=</span> <span class="mi">256</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">blocksPerGrid</span> <span class="o">=</span><span class="p">(</span><span class="n">numElements</span> <span class="o">+</span> <span class="n">threadsPerBlock</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">threadsPerBlock</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">vectorAdd</span><span class="o">&lt;&lt;&lt;</span><span class="n">blocksPerGrid</span><span class="p">,</span> <span class="n">threadsPerBlock</span><span class="o">&gt;&gt;&gt;</span><span class="p">(</span><span class="n">d_A</span><span class="p">,</span> <span class="n">d_B</span><span class="p">,</span> <span class="n">d_C</span><span class="p">,</span> <span class="n">numElements</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">err</span> <span class="o">=</span> <span class="n">cudaGetLastError</span><span class="p">();</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><blockquote>

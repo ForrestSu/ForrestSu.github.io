@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
     
@@ -155,36 +156,36 @@
         <div class="post-content">
             <h2 id="preface">Preface</h2>
 <p>最近在使用 go 重构C++旧项目, 发现一个旧代码的bug，很有意思；下面展示一下简化的代码:</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>    <span style="color:#66d9ef">int64_t</span> ip <span style="color:#f92672">=</span> <span style="color:#ae81ff">12345678</span>;
-</span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>string str;
-</span></span><span style="display:flex;"><span>    str <span style="color:#f92672">=</span> ip;
-</span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>cout <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#34;str = &#34;</span> <span style="color:#f92672">&lt;&lt;</span> str <span style="color:#f92672">&lt;&lt;</span> std<span style="color:#f92672">::</span>endl; <span style="color:#75715e">// str = N
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl">    <span class="kt">int64_t</span> <span class="n">ip</span> <span class="o">=</span> <span class="mi">12345678</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">std</span><span class="o">::</span><span class="n">string</span> <span class="n">str</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">str</span> <span class="o">=</span> <span class="n">ip</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&#34;str = &#34;</span> <span class="o">&lt;&lt;</span> <span class="n">str</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span> <span class="c1">// str = N
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>我的第一感觉是: 第三行应该编译报错吧，于是写了个hello world，然后<code>g++ -Wall ...</code>，
 竟然编译过了还能正常运行, 神奇吧。</p>
 <p>于是探其究竟，原来string重载了赋值符号<code>=</code>, 支持单个字符 char 的赋值，int64在这里发生了窄转换。
 源码如下：</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>basic_string<span style="color:#f92672">&amp;</span> <span style="color:#66d9ef">operator</span><span style="color:#f92672">=</span>(_CharT __c) {
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">this</span><span style="color:#f92672">-&gt;</span>assign(<span style="color:#ae81ff">1</span>, __c);
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#f92672">*</span><span style="color:#66d9ef">this</span>;
-</span></span><span style="display:flex;"><span>}
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">basic_string</span><span class="o">&amp;</span> <span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="n">_CharT</span> <span class="n">__c</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">this</span><span class="o">-&gt;</span><span class="n">assign</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">__c</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="o">*</span><span class="k">this</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>这就解释了为啥输出字符&quot;N&quot;， int64转换成 char，仅保留了最低的一个字节 Dec(78), 正好对应ASCII的 &lsquo;N&rsquo;。</p>
@@ -193,31 +194,31 @@
 <p>为啥 <code>g++ -Wall ...</code> 不提示这个 Narrow-Cast的警告？ 而且 llvm-g++ 也不提示？
 上 google 一顿操作猛如虎，原来 <code>-Wall</code> 是一组 warn 的集合，并不包含 <code>-Wconversion</code>。
 加上之后，果然就会提示了：</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>main.cpp:<span style="color:#ae81ff">20</span><span style="color:#f92672">:</span><span style="color:#ae81ff">8</span><span style="color:#f92672">:</span> warning: conversion to <span style="color:#960050;background-color:#1e0010">‘</span><span style="color:#66d9ef">char</span><span style="color:#960050;background-color:#1e0010">’</span> from <span style="color:#960050;background-color:#1e0010">‘</span><span style="color:#66d9ef">int64_t</span> {aka <span style="color:#66d9ef">long</span> <span style="color:#66d9ef">int</span>}<span style="color:#960050;background-color:#1e0010">’</span> may alter its value [<span style="color:#f92672">-</span>Wconversion]
-</span></span><span style="display:flex;"><span>    str <span style="color:#f92672">=</span> ip;
-</span></span><span style="display:flex;"><span>        <span style="color:#f92672">^</span>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">main</span><span class="p">.</span><span class="nl">cpp</span><span class="p">:</span><span class="mi">20</span><span class="o">:</span><span class="mi">8</span><span class="o">:</span> <span class="nl">warning</span><span class="p">:</span> <span class="n">conversion</span> <span class="n">to</span> <span class="err">‘</span><span class="kt">char</span><span class="err">’</span> <span class="n">from</span> <span class="err">‘</span><span class="kt">int64_t</span> <span class="p">{</span><span class="n">aka</span> <span class="kt">long</span> <span class="kt">int</span><span class="p">}</span><span class="err">’</span> <span class="n">may</span> <span class="n">alter</span> <span class="n">its</span> <span class="n">value</span> <span class="p">[</span><span class="o">-</span><span class="n">Wconversion</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="n">str</span> <span class="o">=</span> <span class="n">ip</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="o">^</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="借助初始化列表">借助初始化列表</h2>
 <p>在 c++11 中，我们还可以通过 <code>initializer list</code> 来赋值，因为初始化列表默认开启了 <code>-Wnarrowing</code> 等警告，
 一旦检测到 <code>narrow-cast</code>，就会默认提示警告。</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>str <span style="color:#f92672">=</span> {ip};
-</span></span><span style="display:flex;"><span>        <span style="color:#f92672">^</span>
-</span></span><span style="display:flex;"><span>main.cpp:<span style="color:#ae81ff">20</span><span style="color:#f92672">:</span><span style="color:#ae81ff">8</span><span style="color:#f92672">:</span> warning: narrowing conversion of <span style="color:#960050;background-color:#1e0010">‘</span>ip<span style="color:#960050;background-color:#1e0010">’</span> from <span style="color:#960050;background-color:#1e0010">‘</span><span style="color:#66d9ef">int64_t</span> {aka <span style="color:#66d9ef">long</span> <span style="color:#66d9ef">int</span>}<span style="color:#960050;background-color:#1e0010">’</span> to <span style="color:#960050;background-color:#1e0010">‘</span><span style="color:#66d9ef">char</span><span style="color:#960050;background-color:#1e0010">’</span> inside { } [<span style="color:#f92672">-</span>Wnarrowing]
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">str</span> <span class="o">=</span> <span class="p">{</span><span class="n">ip</span><span class="p">};</span>
+</span></span><span class="line"><span class="cl">        <span class="o">^</span>
+</span></span><span class="line"><span class="cl"><span class="n">main</span><span class="p">.</span><span class="nl">cpp</span><span class="p">:</span><span class="mi">20</span><span class="o">:</span><span class="mi">8</span><span class="o">:</span> <span class="nl">warning</span><span class="p">:</span> <span class="n">narrowing</span> <span class="n">conversion</span> <span class="n">of</span> <span class="err">‘</span><span class="n">ip</span><span class="err">’</span> <span class="n">from</span> <span class="err">‘</span><span class="kt">int64_t</span> <span class="p">{</span><span class="n">aka</span> <span class="kt">long</span> <span class="kt">int</span><span class="p">}</span><span class="err">’</span> <span class="n">to</span> <span class="err">‘</span><span class="kt">char</span><span class="err">’</span> <span class="n">inside</span> <span class="p">{</span> <span class="p">}</span> <span class="p">[</span><span class="o">-</span><span class="n">Wnarrowing</span><span class="p">]</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="总结">总结</h2>

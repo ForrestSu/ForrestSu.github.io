@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <link rel="alternate" type="application/rss+xml" href="https://forrestsu.github.io/posts/index.xml" title="程序员的冷浪漫" />
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
@@ -174,8 +175,7 @@
 <p>理财平台</p>
 <p>智能投顾</p>
 <p>大数据</p>
-<p>语言的技巧很重要，很多时候用言语表达出来的都是浅薄的，很多时候说的多反而起不到好的效果。</p>
-<p>通过这一次年会，我也发现了一些我不喜欢的</p>……
+<p>语言的技巧很重要，很多时候用言语表达出来的都是浅薄的，很多时候说的多反而起不到好的效果。</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/work/toptrade2017/2018-%E5%B9%B4%E4%BC%9A-plan/" target="_blank">阅读全文</a></p>
     </article>
@@ -218,8 +218,7 @@
 <p>智能投顾</p>
 <p>大数据</p>
 <h1></h1>
-<p>语言的技巧很重要，很多时候用言语表达出来的都是浅薄的，很多时候说的多反而起不到好的效果。</p>
-<p>通过这一次年会，我也发现了一些我不喜欢的。</p>……
+<p>语言的技巧很重要，很多时候用言语表达出来的都是浅薄的，很多时候说的多反而起不到好的效果。</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/work/toptrade2017/2018%E5%B9%B4%E4%BC%9A/" target="_blank">阅读全文</a></p>
     </article>
@@ -287,10 +286,7 @@
         <div class="post-content">
             <h2 id="1-what-is-seastar">1 what is Seastar</h2>
 <p>这篇文章将介绍一下 Seastar : 一个在现在多核机器上编写高效复杂的服务器应用程序的 C++ 库。</p>
-<p>有些框架非常高效，但只允许构建简单的应用程序（eg: DPDK 允许单独处理数据包的应用程序）, 而其他框架则允许构建极其复杂的应用程序，代价是运行时效率。Seastar 是我们尝试获得两全其美的方法：创建一个允许构建高度复杂的服务器应用程序并实现最佳性能的库。</p>
-<h2 id="2-起源">2 起源</h2>
-<p>Seastar 的灵感和首例使用案例是ScyllaDB，重写了Apache Cassandra，Cassandra 是一个分厂复杂的应用，同时通过 Seastar，我们能够重新实现吞吐量提高10倍，以及显着降低和更一致的延迟。
-Seastar提供了一个完整的异步编程框架，它使用两个概念 - 期货和延续 - 统一表示和处理每种类型的异步事件，包括网络I/O，磁盘 I/O 以及其他事件的复杂组合。</p>……
+<p>有些框架非常高效，但只允许构建简单的应用程序（eg: DPDK 允许单独处理数据包的应用程序）, 而其他框架则允许构建极其复杂的应用程序，代价是运行时效率。Seastar 是我们尝试获得两全其美的方法：创建一个允许构建高度复杂的服务器应用程序并实现最佳性能的库。</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/architecture/archi-seastar/seastar-started/" target="_blank">阅读全文</a></p>
     </article>
@@ -371,9 +367,7 @@ Seastar提供了一个完整的异步编程框架，它使用两个概念 - 期�
         </a>
     </p>
 <h3 id="preface">Preface</h3>
-<p>　欠缺架构方面的能力，又困于实现业务需求，数据可视化感觉是锦上添花的需求。但是这方面的能力还是很欠缺，最近看了AlphaGo 2017的电影，发现 DeepMind team 数据可视化做的很不错，特别是李世乭 第三局 赢了AlphaGo 的时候，后台 AlphaGo 呈现各个 state 输赢的概率一目了然(<code>不清楚 state 的童鞋可以看下之前写的一篇 MCTS 的译文</code>) 。真正做AI的基础还是数据分析，神经网络可以在海量数据里面寻找 和 发现规律， 但是人类还是很难理解； 如果用把数据 图表或者 投射高维空间，应该能让我们有直观的感受。</p>
-<h3 id="problem">Problem</h3>
-<p>实现一个简单的需求，实时动态展示 一只股票的价格和预测价格，预测价格采用最简单的深度神经网络模型(DNN) 。</p>……
+<p>　欠缺架构方面的能力，又困于实现业务需求，数据可视化感觉是锦上添花的需求。但是这方面的能力还是很欠缺，最近看了AlphaGo 2017的电影，发现 DeepMind team 数据可视化做的很不错，特别是李世乭 第三局 赢了AlphaGo 的时候，后台 AlphaGo 呈现各个 state 输赢的概率一目了然(<code>不清楚 state 的童鞋可以看下之前写的一篇 MCTS 的译文</code>) 。真正做AI的基础还是数据分析，神经网络可以在海量数据里面寻找 和 发现规律， 但是人类还是很难理解； 如果用把数据 图表或者 投射高维空间，应该能让我们有直观的感受。</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/web/echarts-%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96-%E5%88%9D%E4%BD%93%E9%AA%8C/" target="_blank">阅读全文</a></p>
     </article>
@@ -478,10 +472,7 @@ Seastar提供了一个完整的异步编程框架，它使用两个概念 - 期�
         </a>
     </p>
 <h2 id="preface">Preface</h2>
-<p>这一年，我开始了人生的第二份工作；这一年，我开始堕入股市:)； 这一年，我开始追美剧；这一年，开始独自一个人生活；这一年，第一次喝了二两茅台；这一年，第一次把别人的车给刮了:(；第一次参加音乐节；第一次滑雪；第一次，收到读者打赏；第一次被「linkedin中国」编辑转载；这一年，在简书上一共更新了50篇文章(当然质量有待提升)；尝试自己做决定，对人对事逐渐有了不同的看法，时常幻想如果现在的我再去读当年的高中或大学，会不会是另一幅风景:).</p>
-<h2 id="work">Work</h2>
-<p>4月份换了一份新工作，到北京一家创业小公司，有初恋的感觉，老板的谈吐之间，很多价值观都有认同感。用着自己熟悉和喜欢的语言Unix C/C++，开发效率很高，CTO和同事有时候会搞个技术分享会，很有在学校实验室的感觉。
-7月初开始调研cuda，并实现期货高频的参数计算，真金白银实盘开始测试，一个月陆续亏损10W，Boss遂决定做AI基金。</p>……
+<p>这一年，我开始了人生的第二份工作；这一年，我开始堕入股市:)； 这一年，我开始追美剧；这一年，开始独自一个人生活；这一年，第一次喝了二两茅台；这一年，第一次把别人的车给刮了:(；第一次参加音乐节；第一次滑雪；第一次，收到读者打赏；第一次被「linkedin中国」编辑转载；这一年，在简书上一共更新了50篇文章(当然质量有待提升)；尝试自己做决定，对人对事逐渐有了不同的看法，时常幻想如果现在的我再去读当年的高中或大学，会不会是另一幅风景:).</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/work/%E8%AE%A1%E5%88%92%E4%B8%8E%E6%80%BB%E7%BB%93/2017-%E4%B8%AA%E4%BA%BA%E6%80%BB%E7%BB%93/" target="_blank">阅读全文</a></p>
     </article>

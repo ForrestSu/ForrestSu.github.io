@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
     
@@ -181,168 +182,168 @@
 <h3 id="31-数据获取">3.1 数据获取</h3>
 <p>如果有数据分析平台，通过定制 sql 分析即可。
 由于服务对于还未上报数据分析平台，所以尝试使用tcpdump，抓取连续10分钟的业务包来分析：</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>sudo timeout <span style="color:#ae81ff">10</span>m  tcpdump <span style="color:#f92672">-</span>i eth1 dst port <span style="color:#ae81ff">13196</span> <span style="color:#f92672">-</span>w out.cap  <span style="color:#f92672">-</span>v
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># capture need sudo
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">sudo</span> <span class="n">timeout</span> <span class="mi">10</span><span class="n">m</span>  <span class="n">tcpdump</span> <span class="o">-</span><span class="n">i</span> <span class="n">eth1</span> <span class="n">dst</span> <span class="n">port</span> <span class="mi">13196</span> <span class="o">-</span><span class="n">w</span> <span class="n">out</span><span class="p">.</span><span class="n">cap</span>  <span class="o">-</span><span class="n">v</span>
+</span></span><span class="line"><span class="cl"><span class="cp"># capture need sudo
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>我们这里只捕获请求包 <code>dst port 13196</code></p>
 <h3 id="32-解析数据">3.2 解析数据</h3>
 <p>借助之前我们实现的 <a href="/posts/network/wireshark-go-plugin/">wireshark 协议插件</a>，
 略微改造一下: 在解析协议包时，把想要的字段 dump 一份，用于离线分析。</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>time tshark -r ad_packet_13196_10m.cap  &gt;/dev/null
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2m05.50s real		60.79s user		61.89s sys</span>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">time</span> tshark -r ad_packet_13196_10m.cap  &gt;/dev/null
+</span></span><span class="line"><span class="cl"><span class="c1"># 2m05.50s real		60.79s user		61.89s sys</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>经过 2 分钟的解析，我们拿到了 vid.txt 列表(<code>95w</code>条记录)， 看下数据样例(<code>head -n5</code>)：</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>a320677esiq
-</span></span><span style="display:flex;"><span>j002624fcc5
-</span></span><span style="display:flex;"><span>d31318c4461
-</span></span><span style="display:flex;"><span>s0034ii0vrd
-</span></span><span style="display:flex;"><span>b0030omcpkx
-</span></span><span style="display:flex;"><span>...
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-txt" data-lang="txt"><span class="line"><span class="cl">a320677esiq
+</span></span><span class="line"><span class="cl">j002624fcc5
+</span></span><span class="line"><span class="cl">d31318c4461
+</span></span><span class="line"><span class="cl">s0034ii0vrd
+</span></span><span class="line"><span class="cl">b0030omcpkx
+</span></span><span class="line"><span class="cl">...
 </span></span></code></pre></td></tr></table>
 </div>
 </div><h3 id="33-分析数据-重复单词个数统计">3.3 分析数据 (重复单词个数统计)</h3>
 <p>借助 unique, sort 强有力的命令行工具：</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-go" data-lang="go"><span style="display:flex;"><span><span style="color:#a6e22e">cat</span> <span style="color:#a6e22e">vid</span>.<span style="color:#a6e22e">txt</span> | <span style="color:#a6e22e">sort</span> | <span style="color:#a6e22e">uniq</span> <span style="color:#f92672">-</span><span style="color:#a6e22e">c</span> | <span style="color:#a6e22e">sort</span> <span style="color:#f92672">-</span><span style="color:#a6e22e">k1nr</span> &gt; <span style="color:#a6e22e">rank_10m</span>.<span style="color:#a6e22e">txt</span>
-</span></span></code></pre></td></tr></table>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="nx">cat</span><span class="w"> </span><span class="nx">vid</span><span class="p">.</span><span class="nx">txt</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nx">sort</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nx">uniq</span><span class="w"> </span><span class="o">-</span><span class="nx">c</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nx">sort</span><span class="w"> </span><span class="o">-</span><span class="nx">k1nr</span><span class="w"> </span><span class="p">&gt;</span><span class="w"> </span><span class="nx">rank_10m</span><span class="p">.</span><span class="nx">txt</span><span class="w">
+</span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>解释一下：<em>sort  -k1 表示按第1列排序，n 按数值比较，r 逆序</em></p>
 <p>处理完之后(<code>25w</code>条记录)。 看下数据样例(<code>head -n5</code>)：</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-txt" data-lang="txt"><span style="display:flex;"><span>10242 t0035sxfrtv
-</span></span><span style="display:flex;"><span>8098  o3164lnasuz
-</span></span><span style="display:flex;"><span>6294  x00358r6ch4
-</span></span><span style="display:flex;"><span>...
-</span></span><span style="display:flex;"><span>1     z3206ww0zix
-</span></span><span style="display:flex;"><span>1     z3206z5mfq5
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-txt" data-lang="txt"><span class="line"><span class="cl">10242 t0035sxfrtv
+</span></span><span class="line"><span class="cl">8098  o3164lnasuz
+</span></span><span class="line"><span class="cl">6294  x00358r6ch4
+</span></span><span class="line"><span class="cl">...
+</span></span><span class="line"><span class="cl">1     z3206ww0zix
+</span></span><span class="line"><span class="cl">1     z3206z5mfq5
 </span></span></code></pre></td></tr></table>
 </div>
 </div><h3 id="34-使用-awk-进行数据区分统计">3.4 使用 awk 进行数据区分统计</h3>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">29
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">30
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">31
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">32
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">33
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span><span class="lnt">32
+</span><span class="lnt">33
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-awk" data-lang="awk"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/awk -f</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#运行前</span>
-</span></span><span style="display:flex;"><span>BEGIN {
-</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">less2</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">less20</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">less50</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">moreThan50</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">total</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">printf</span> <span style="color:#e6db74">&#34;NAME   \t less2 \tless20 \tless50 \t moreThan50\n&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">printf</span> <span style="color:#e6db74">&#34;-----+------+-----+------+-----+------+\n&#34;</span>
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#运行中</span>
-</span></span><span style="display:flex;"><span>{
-</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">total</span> <span style="color:#f92672">+=</span> <span style="color:#f92672">$</span><span style="color:#ae81ff">1</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#f92672">$</span><span style="color:#ae81ff">1</span> <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">2</span>) {
-</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">less2</span><span style="color:#f92672">+=$</span><span style="color:#ae81ff">1</span>
-</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> <span style="color:#66d9ef">if</span> (<span style="color:#f92672">$</span><span style="color:#ae81ff">1</span> <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">20</span>) {
-</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">less20</span><span style="color:#f92672">+=$</span><span style="color:#ae81ff">1</span>
-</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> <span style="color:#66d9ef">if</span> (<span style="color:#f92672">$</span><span style="color:#ae81ff">1</span> <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">50</span>) {
-</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">less50</span><span style="color:#f92672">+=$</span><span style="color:#ae81ff">1</span>
-</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
-</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">moreThan50</span><span style="color:#f92672">+=$</span><span style="color:#ae81ff">1</span>
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#运行后</span>
-</span></span><span style="display:flex;"><span>END {
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">printf</span> <span style="color:#e6db74">&#34;TOTAL: %d \n&#34;</span>, <span style="color:#a6e22e">total</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">printf</span> <span style="color:#e6db74">&#34; buckets: \t%d \t%d \t%d \t%d \n&#34;</span>, <span style="color:#a6e22e">less2</span>, <span style="color:#a6e22e">less20</span>, <span style="color:#a6e22e">less50</span>, <span style="color:#a6e22e">moreThan50</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">total</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">total</span><span style="color:#f92672">/</span><span style="color:#ae81ff">100.0</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">printf</span> <span style="color:#e6db74">&#34; Percent: \t%2.2f%% \t%2.2f%% \t%2.2f%% \t%2.2f%% \n&#34;</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">less2</span><span style="color:#f92672">/</span><span style="color:#a6e22e">total</span>, <span style="color:#a6e22e">less20</span><span style="color:#f92672">/</span><span style="color:#a6e22e">total</span>, <span style="color:#a6e22e">less50</span><span style="color:#f92672">/</span><span style="color:#a6e22e">total</span>, <span style="color:#a6e22e">moreThan50</span><span style="color:#f92672">/</span><span style="color:#a6e22e">total</span>
-</span></span><span style="display:flex;"><span>}
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-awk" data-lang="awk"><span class="line"><span class="cl"><span class="c1">#!/bin/awk -f</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">#运行前</span>
+</span></span><span class="line"><span class="cl"><span class="nb">BEGIN</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">less2</span> <span class="o">=</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">less20</span> <span class="o">=</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">less50</span> <span class="o">=</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">moreThan50</span> <span class="o">=</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">total</span> <span class="o">=</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">printf</span> <span class="s2">&#34;NAME   \t less2 \tless20 \tless50 \t moreThan50\n&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">printf</span> <span class="s2">&#34;-----+------+-----+------+-----+------+\n&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="c1">#运行中</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">total</span> <span class="o">+=</span> <span class="o">$</span><span class="mi">1</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="o">$</span><span class="mi">1</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">less2</span><span class="o">+=$</span><span class="mi">1</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span><span class="o">$</span><span class="mi">1</span> <span class="o">&lt;</span> <span class="mi">20</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">less20</span><span class="o">+=$</span><span class="mi">1</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span><span class="o">$</span><span class="mi">1</span> <span class="o">&lt;</span> <span class="mi">50</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">less50</span><span class="o">+=$</span><span class="mi">1</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">moreThan50</span><span class="o">+=$</span><span class="mi">1</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="c1">#运行后</span>
+</span></span><span class="line"><span class="cl"><span class="nb">END</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">printf</span> <span class="s2">&#34;TOTAL: %d \n&#34;</span><span class="p">,</span> <span class="nx">total</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">printf</span> <span class="s2">&#34; buckets: \t%d \t%d \t%d \t%d \n&#34;</span><span class="p">,</span> <span class="nx">less2</span><span class="p">,</span> <span class="nx">less20</span><span class="p">,</span> <span class="nx">less50</span><span class="p">,</span> <span class="nx">moreThan50</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">total</span> <span class="o">=</span> <span class="nx">total</span><span class="o">/</span><span class="mf">100.0</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">printf</span> <span class="s2">&#34; Percent: \t%2.2f%% \t%2.2f%% \t%2.2f%% \t%2.2f%% \n&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">less2</span><span class="o">/</span><span class="nx">total</span><span class="p">,</span> <span class="nx">less20</span><span class="o">/</span><span class="nx">total</span><span class="p">,</span> <span class="nx">less50</span><span class="o">/</span><span class="nx">total</span><span class="p">,</span> <span class="nx">moreThan50</span><span class="o">/</span><span class="nx">total</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</div><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>$ awk -f count.awk rank_10m.txt
-</span></span><span style="display:flex;"><span>NAME   	 less2 	less20 	less50 	 moreThan50
-</span></span><span style="display:flex;"><span>-----+------+-----+------+-----+------+
-</span></span><span style="display:flex;"><span>TOTAL: <span style="color:#ae81ff">948317</span>
-</span></span><span style="display:flex;"><span> buckets: 	<span style="color:#ae81ff">155348</span> 	<span style="color:#ae81ff">399847</span> 	<span style="color:#ae81ff">108937</span> 	<span style="color:#ae81ff">284185</span>
-</span></span><span style="display:flex;"><span> Percent: 	16.38% 	42.16% 	11.49% 	29.97%
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">$ awk -f count.awk rank_10m.txt
+</span></span><span class="line"><span class="cl">NAME   	 less2 	less20 	less50 	 moreThan50
+</span></span><span class="line"><span class="cl">-----+------+-----+------+-----+------+
+</span></span><span class="line"><span class="cl">TOTAL: <span class="m">948317</span>
+</span></span><span class="line"><span class="cl"> buckets: 	<span class="m">155348</span> 	<span class="m">399847</span> 	<span class="m">108937</span> 	<span class="m">284185</span>
+</span></span><span class="line"><span class="cl"> Percent: 	16.38% 	42.16% 	11.49% 	29.97%
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>可视化展示：

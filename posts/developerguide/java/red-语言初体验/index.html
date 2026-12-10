@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
     
@@ -191,216 +192,216 @@ red 可执行程序只有1.1M左右，cool！</p>
         </a>
     
 代码实现：</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">  1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">  2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">  3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">  4
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">  5
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">  6
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">  7
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">  8
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">  9
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 10
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 11
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 12
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 13
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 14
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 15
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 16
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 17
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 18
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 19
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 20
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 21
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 22
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 23
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 24
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 25
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 26
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 27
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 28
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 29
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 30
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 31
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 32
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 33
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 34
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 35
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 36
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 37
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 38
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 39
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 40
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 41
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 42
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 43
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 44
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 45
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 46
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 47
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 48
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 49
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 50
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 51
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 52
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 53
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 54
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 55
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 56
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 57
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 58
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 59
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 60
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 61
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 62
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 63
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 64
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 65
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 66
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 67
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 68
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 69
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 70
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 71
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 72
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 73
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 74
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 75
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 76
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 77
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 78
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 79
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 80
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 81
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 82
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 83
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 84
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 85
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 86
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 87
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 88
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 89
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 90
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 91
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 92
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 93
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 94
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 95
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 96
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 97
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 98
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 99
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">100
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">101
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">102
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">103
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">  1
+</span><span class="lnt">  2
+</span><span class="lnt">  3
+</span><span class="lnt">  4
+</span><span class="lnt">  5
+</span><span class="lnt">  6
+</span><span class="lnt">  7
+</span><span class="lnt">  8
+</span><span class="lnt">  9
+</span><span class="lnt"> 10
+</span><span class="lnt"> 11
+</span><span class="lnt"> 12
+</span><span class="lnt"> 13
+</span><span class="lnt"> 14
+</span><span class="lnt"> 15
+</span><span class="lnt"> 16
+</span><span class="lnt"> 17
+</span><span class="lnt"> 18
+</span><span class="lnt"> 19
+</span><span class="lnt"> 20
+</span><span class="lnt"> 21
+</span><span class="lnt"> 22
+</span><span class="lnt"> 23
+</span><span class="lnt"> 24
+</span><span class="lnt"> 25
+</span><span class="lnt"> 26
+</span><span class="lnt"> 27
+</span><span class="lnt"> 28
+</span><span class="lnt"> 29
+</span><span class="lnt"> 30
+</span><span class="lnt"> 31
+</span><span class="lnt"> 32
+</span><span class="lnt"> 33
+</span><span class="lnt"> 34
+</span><span class="lnt"> 35
+</span><span class="lnt"> 36
+</span><span class="lnt"> 37
+</span><span class="lnt"> 38
+</span><span class="lnt"> 39
+</span><span class="lnt"> 40
+</span><span class="lnt"> 41
+</span><span class="lnt"> 42
+</span><span class="lnt"> 43
+</span><span class="lnt"> 44
+</span><span class="lnt"> 45
+</span><span class="lnt"> 46
+</span><span class="lnt"> 47
+</span><span class="lnt"> 48
+</span><span class="lnt"> 49
+</span><span class="lnt"> 50
+</span><span class="lnt"> 51
+</span><span class="lnt"> 52
+</span><span class="lnt"> 53
+</span><span class="lnt"> 54
+</span><span class="lnt"> 55
+</span><span class="lnt"> 56
+</span><span class="lnt"> 57
+</span><span class="lnt"> 58
+</span><span class="lnt"> 59
+</span><span class="lnt"> 60
+</span><span class="lnt"> 61
+</span><span class="lnt"> 62
+</span><span class="lnt"> 63
+</span><span class="lnt"> 64
+</span><span class="lnt"> 65
+</span><span class="lnt"> 66
+</span><span class="lnt"> 67
+</span><span class="lnt"> 68
+</span><span class="lnt"> 69
+</span><span class="lnt"> 70
+</span><span class="lnt"> 71
+</span><span class="lnt"> 72
+</span><span class="lnt"> 73
+</span><span class="lnt"> 74
+</span><span class="lnt"> 75
+</span><span class="lnt"> 76
+</span><span class="lnt"> 77
+</span><span class="lnt"> 78
+</span><span class="lnt"> 79
+</span><span class="lnt"> 80
+</span><span class="lnt"> 81
+</span><span class="lnt"> 82
+</span><span class="lnt"> 83
+</span><span class="lnt"> 84
+</span><span class="lnt"> 85
+</span><span class="lnt"> 86
+</span><span class="lnt"> 87
+</span><span class="lnt"> 88
+</span><span class="lnt"> 89
+</span><span class="lnt"> 90
+</span><span class="lnt"> 91
+</span><span class="lnt"> 92
+</span><span class="lnt"> 93
+</span><span class="lnt"> 94
+</span><span class="lnt"> 95
+</span><span class="lnt"> 96
+</span><span class="lnt"> 97
+</span><span class="lnt"> 98
+</span><span class="lnt"> 99
+</span><span class="lnt">100
+</span><span class="lnt">101
+</span><span class="lnt">102
+</span><span class="lnt">103
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-r" data-lang="r"><span style="display:flex;"><span>Red [
-</span></span><span style="display:flex;"><span>    Title<span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;计算器&#34;</span>
-</span></span><span style="display:flex;"><span>	Author<span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;ForrestSu&#34;</span>
-</span></span><span style="display:flex;"><span>	Date<span style="color:#f92672">:</span> <span style="color:#ae81ff">2017-10-04</span>
-</span></span><span style="display:flex;"><span>	Version<span style="color:#f92672">:</span> <span style="color:#ae81ff">1.0.0</span>
-</span></span><span style="display:flex;"><span>	purpose<span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;模仿Apple计算器&#34;</span>
-</span></span><span style="display:flex;"><span>	File<span style="color:#f92672">:</span> 	 <span style="color:#f92672">%applecalc.red
-</span></span></span><span style="display:flex;"><span><span style="color:#f92672">	Needs:	 &#39;View
-</span></span></span><span style="display:flex;"><span><span style="color:#f92672">]
-</span></span></span><span style="display:flex;"><span><span style="color:#f92672">lite-gray: 220.220.220
-</span></span></span><span style="display:flex;"><span><span style="color:#f92672">white-gray: 240.240.240
-</span></span></span><span style="display:flex;"><span><span style="color:#f92672">
-</span></span></span><span style="display:flex;"><span><span style="color:#f92672">; 下面的值保存当前内存中的值
-</span></span></span><span style="display:flex;"><span><span style="color:#f92672">value1: 0         ;上一次计算的结果
-</span></span></span><span style="display:flex;"><span><span style="color:#f92672">value2: 0         ;正在输入的数
-</span></span></span><span style="display:flex;"><span><span style="color:#f92672">last_op: &#34;=&#34;      ;上一次按下的键
-</span></span></span><span style="display:flex;"><span><span style="color:#f92672">is_point?: false ;标记是否已经输入过小数点 
-</span></span></span><span style="display:flex;"><span><span style="color:#f92672">
-</span></span></span><span style="display:flex;"><span><span style="color:#f92672">view [
-</span></span></span><span style="display:flex;"><span><span style="color:#f92672">    title &#34;计算器&#34;   ;视窗标题
-</span></span></span><span style="display:flex;"><span><span style="color:#f92672">	; 从按键的外观和功能来分析，我把按键分为三类，分别是：
-</span></span></span><span style="display:flex;"><span><span style="color:#f92672">	; * 数字键：十个数字和小数点
-</span></span></span><span style="display:flex;"><span><span style="color:#f92672">	; * 计算键：加、减、乘、除、以及等号
-</span></span></span><span style="display:flex;"><span><span style="color:#f92672">	; * 功能键：「C/AC」、「+/-」、「%</span>」
-</span></span><span style="display:flex;"><span>	; 为此三类我们定义了三个样式，分别是 num_btn,func_btn,op_btn 。num_btn,func_btn,op_btn 。
-</span></span><span style="display:flex;"><span>	style btn<span style="color:#f92672">:</span> base white<span style="color:#f92672">-</span>gray <span style="color:#ae81ff">60</span>x50 font<span style="color:#f92672">-</span>size <span style="color:#ae81ff">16</span> draw [pen gray box <span style="color:#ae81ff">0x0</span> <span style="color:#ae81ff">60</span>x50]
-</span></span><span style="display:flex;"><span>	style num_btn<span style="color:#f92672">:</span> btn white<span style="color:#f92672">-</span>gray[
-</span></span><span style="display:flex;"><span>	    ; 「C<span style="color:#f92672">/</span>AC」按键上面的文字会在 <span style="color:#e6db74">&#34;AC&#34;</span> 和 <span style="color:#e6db74">&#34;C&#34;</span> 之间切换：
-</span></span><span style="display:flex;"><span>		; <span style="color:#f92672">*</span> AC 用来清除「当前状态」。
-</span></span><span style="display:flex;"><span>		; <span style="color:#f92672">*</span> C 用来清除当前画面，使得画面显示<span style="color:#ae81ff">0</span>。
-</span></span><span style="display:flex;"><span>		; 当数字键被按下之后，画面上有数字了，「C<span style="color:#f92672">/</span>AC」键就会显示「C」
-</span></span><span style="display:flex;"><span>		c_btn<span style="color:#f92672">/</span>text<span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;C&#34;</span>
-</span></span><span style="display:flex;"><span>	    ; 小数点是否已经被按过
-</span></span><span style="display:flex;"><span>		either not is_point<span style="color:#f92672">?</span> [
-</span></span><span style="display:flex;"><span>		  display<span style="color:#f92672">/</span>data<span style="color:#f92672">:</span> value2<span style="color:#f92672">:</span> value2 <span style="color:#f92672">*</span> <span style="color:#ae81ff">10</span> <span style="color:#f92672">+</span> load face<span style="color:#f92672">/</span>text
-</span></span><span style="display:flex;"><span>		][
-</span></span><span style="display:flex;"><span>		  append display<span style="color:#f92672">/</span>text face<span style="color:#f92672">/</span>text
-</span></span><span style="display:flex;"><span>		  ;value2此时必须跟著画面一起更新
-</span></span><span style="display:flex;"><span>		  value2<span style="color:#f92672">:</span> display<span style="color:#f92672">/</span>data
-</span></span><span style="display:flex;"><span>		]
-</span></span><span style="display:flex;"><span>	]
-</span></span><span style="display:flex;"><span>	; func_btn 是功能键，继承自 btn，改变了颜色，但不定义共同的行为，
-</span></span><span style="display:flex;"><span>    ; 因为每个功能键的行为差异太大。
-</span></span><span style="display:flex;"><span>    style func_btn<span style="color:#f92672">:</span> btn lite<span style="color:#f92672">-</span>gray
-</span></span><span style="display:flex;"><span>	
-</span></span><span style="display:flex;"><span>	style op_btn<span style="color:#f92672">:</span> btn orange font<span style="color:#f92672">-</span>color white [
-</span></span><span style="display:flex;"><span>	    value2<span style="color:#f92672">:</span> display<span style="color:#f92672">/</span>data
-</span></span><span style="display:flex;"><span>		value1<span style="color:#f92672">:</span> <span style="color:#66d9ef">switch</span> last_op [
-</span></span><span style="display:flex;"><span>			<span style="color:#e6db74">&#34;÷&#34;</span> [ value1 <span style="color:#f92672">*</span> <span style="color:#ae81ff">1.0</span> <span style="color:#f92672">/</span> value2 ]
-</span></span><span style="display:flex;"><span>			<span style="color:#e6db74">&#34;x&#34;</span> [ value1 <span style="color:#f92672">*</span> value2]
-</span></span><span style="display:flex;"><span>			<span style="color:#e6db74">&#34;-&#34;</span> [ value1 <span style="color:#f92672">-</span> value2]
-</span></span><span style="display:flex;"><span>			<span style="color:#e6db74">&#34;+&#34;</span> [ value1 <span style="color:#f92672">+</span> value2]
-</span></span><span style="display:flex;"><span>			<span style="color:#e6db74">&#34;=&#34;</span> [ value2]
-</span></span><span style="display:flex;"><span>		]
-</span></span><span style="display:flex;"><span>		<span style="color:#66d9ef">if</span> none<span style="color:#f92672">?</span> value1 [ value1<span style="color:#f92672">:</span> <span style="color:#ae81ff">0</span> ]
-</span></span><span style="display:flex;"><span>		; 计算完了是否把 value2 清空 
-</span></span><span style="display:flex;"><span>		value2<span style="color:#f92672">:</span> <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>		is_point<span style="color:#f92672">?:</span> false
-</span></span><span style="display:flex;"><span>		last_op<span style="color:#f92672">:</span> face<span style="color:#f92672">/</span>text ;记录此次按下的符号
-</span></span><span style="display:flex;"><span>	    display<span style="color:#f92672">/</span>data<span style="color:#f92672">:</span> value1
-</span></span><span style="display:flex;"><span>	]
-</span></span><span style="display:flex;"><span>    origin <span style="color:#ae81ff">0x0</span>
-</span></span><span style="display:flex;"><span>	space <span style="color:#ae81ff">0x0</span>
-</span></span><span style="display:flex;"><span>	display<span style="color:#f92672">:</span> text gray <span style="color:#ae81ff">240</span>x50 font<span style="color:#f92672">-</span>color white font<span style="color:#f92672">-</span>size <span style="color:#ae81ff">30</span> right data <span style="color:#ae81ff">0</span> 
-</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">return</span> 
-</span></span><span style="display:flex;"><span>	c_btn<span style="color:#f92672">:</span> func_btn <span style="color:#e6db74">&#34;AC&#34;</span> [
-</span></span><span style="display:flex;"><span>	    either <span style="color:#e6db74">&#34;AC&#34;</span> <span style="color:#f92672">=</span> face<span style="color:#f92672">/</span>text [
-</span></span><span style="display:flex;"><span>		; 当上面的字样是”AC<span style="color:#e6db74">&#34;时，表示要清除内存，把 is-point?、value1、op、value2
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">		; 这四个值都恢复到原状。但因为出现 &#34;</span>AC<span style="color:#e6db74">&#34; 表示已经出现过 &#34;</span>C<span style="color:#e6db74">&#34;，而处理&#34;</span>C<span style="color:#e6db74">&#34; 的时候
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">		; 会把 value2 和 is-point? 复原，所以这里只要复原 value1 和 op 即可。
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">	       value1: 0
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">           last_op: &#34;</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">	    ][
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">		    display/data: 0
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">			value2: 0
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">			is_point?: false
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">			; 按下&#34;</span>C<span style="color:#e6db74">&#34;之后，上面的字样会变成&#34;</span>AC<span style="color:#e6db74">&#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">			face/text: &#34;</span>AC<span style="color:#e6db74">&#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">		]
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">	]
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">	func_btn &#34;</span><span style="color:#f92672">+/-</span><span style="color:#e6db74">&#34; [
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">	   ; 如果第一个字符是减号，就去除减号
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">	    either #&#34;</span><span style="color:#f92672">-</span><span style="color:#e6db74">&#34; = display/text/1 [
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">	       remove display/text
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">		][ insert display/text #&#34;</span><span style="color:#f92672">-</span><span style="color:#e6db74">&#34; ]
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">	]
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">	func_btn &#34;</span>%<span style="color:#e6db74">&#34; [
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">		display/data: display/data / 100.0
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">	]
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">	op_btn &#34;</span>÷<span style="color:#e6db74">&#34; return 
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">	num_btn &#34;</span><span style="color:#ae81ff">7</span><span style="color:#e6db74">&#34; num_btn &#34;</span><span style="color:#ae81ff">8</span><span style="color:#e6db74">&#34; num_btn &#34;</span><span style="color:#ae81ff">9</span><span style="color:#e6db74">&#34; op_btn &#34;</span>x<span style="color:#e6db74">&#34; return
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">	num_btn &#34;</span><span style="color:#ae81ff">4</span><span style="color:#e6db74">&#34; num_btn &#34;</span><span style="color:#ae81ff">5</span><span style="color:#e6db74">&#34; num_btn &#34;</span><span style="color:#ae81ff">6</span><span style="color:#e6db74">&#34; op_btn &#34;</span><span style="color:#f92672">-</span><span style="color:#e6db74">&#34; return
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">	num_btn &#34;</span><span style="color:#ae81ff">1</span><span style="color:#e6db74">&#34; num_btn &#34;</span><span style="color:#ae81ff">2</span><span style="color:#e6db74">&#34; num_btn &#34;</span><span style="color:#ae81ff">3</span><span style="color:#e6db74">&#34; op_btn &#34;</span><span style="color:#f92672">+</span><span style="color:#e6db74">&#34; return
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">	num_btn &#34;</span><span style="color:#ae81ff">0</span><span style="color:#e6db74">&#34; 120x50 draw [ pen gray box 0x0 120x50 ]
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">	num_btn &#34;</span>.&#34; [
-</span></span><span style="display:flex;"><span>		<span style="color:#66d9ef">if</span> not is_point<span style="color:#f92672">?</span> [
-</span></span><span style="display:flex;"><span>		   append display<span style="color:#f92672">/</span>text <span style="color:#e6db74">&#34;.&#34;</span>
-</span></span><span style="display:flex;"><span>		   is_point<span style="color:#f92672">?:</span> true
-</span></span><span style="display:flex;"><span>		]
-</span></span><span style="display:flex;"><span>	]
-</span></span><span style="display:flex;"><span>	op_btn <span style="color:#e6db74">&#34;=&#34;</span>
-</span></span><span style="display:flex;"><span>]
-</span></span><span style="display:flex;"><span>	
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-r" data-lang="r"><span class="line"><span class="cl"><span class="n">Red</span> <span class="n">[</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Title</span><span class="o">:</span> <span class="s">&#34;计算器&#34;</span>
+</span></span><span class="line"><span class="cl">	<span class="n">Author</span><span class="o">:</span> <span class="s">&#34;ForrestSu&#34;</span>
+</span></span><span class="line"><span class="cl">	<span class="n">Date</span><span class="o">:</span> <span class="m">2017-10-04</span>
+</span></span><span class="line"><span class="cl">	<span class="n">Version</span><span class="o">:</span> <span class="m">1.0.0</span>
+</span></span><span class="line"><span class="cl">	<span class="n">purpose</span><span class="o">:</span> <span class="s">&#34;模仿Apple计算器&#34;</span>
+</span></span><span class="line"><span class="cl">	<span class="n">File</span><span class="o">:</span> 	 <span class="o">%applecalc.red
+</span></span></span><span class="line"><span class="cl"><span class="o">	Needs:	 &#39;View
+</span></span></span><span class="line"><span class="cl"><span class="o">]
+</span></span></span><span class="line"><span class="cl"><span class="o">lite-gray: 220.220.220
+</span></span></span><span class="line"><span class="cl"><span class="o">white-gray: 240.240.240
+</span></span></span><span class="line"><span class="cl"><span class="o">
+</span></span></span><span class="line"><span class="cl"><span class="o">; 下面的值保存当前内存中的值
+</span></span></span><span class="line"><span class="cl"><span class="o">value1: 0         ;上一次计算的结果
+</span></span></span><span class="line"><span class="cl"><span class="o">value2: 0         ;正在输入的数
+</span></span></span><span class="line"><span class="cl"><span class="o">last_op: &#34;=&#34;      ;上一次按下的键
+</span></span></span><span class="line"><span class="cl"><span class="o">is_point?: false ;标记是否已经输入过小数点 
+</span></span></span><span class="line"><span class="cl"><span class="o">
+</span></span></span><span class="line"><span class="cl"><span class="o">view [
+</span></span></span><span class="line"><span class="cl"><span class="o">    title &#34;计算器&#34;   ;视窗标题
+</span></span></span><span class="line"><span class="cl"><span class="o">	; 从按键的外观和功能来分析，我把按键分为三类，分别是：
+</span></span></span><span class="line"><span class="cl"><span class="o">	; * 数字键：十个数字和小数点
+</span></span></span><span class="line"><span class="cl"><span class="o">	; * 计算键：加、减、乘、除、以及等号
+</span></span></span><span class="line"><span class="cl"><span class="o">	; * 功能键：「C/AC」、「+/-」、「%</span>」
+</span></span><span class="line"><span class="cl">	<span class="p">;</span> 为此三类我们定义了三个样式，分别是 <span class="n">num_btn</span><span class="p">,</span><span class="n">func_btn</span><span class="p">,</span><span class="n">op_btn</span> 。<span class="n">num_btn</span><span class="p">,</span><span class="n">func_btn</span><span class="p">,</span><span class="n">op_btn</span> 。
+</span></span><span class="line"><span class="cl">	<span class="n">style</span> <span class="n">btn</span><span class="o">:</span> <span class="n">base</span> <span class="n">white</span><span class="o">-</span><span class="n">gray</span> <span class="m">60</span><span class="n">x50</span> <span class="n">font</span><span class="o">-</span><span class="n">size</span> <span class="m">16</span> <span class="n">draw</span> <span class="n">[pen</span> <span class="n">gray</span> <span class="n">box</span> <span class="mh">0x0</span> <span class="m">60</span><span class="n">x50]</span>
+</span></span><span class="line"><span class="cl">	<span class="n">style</span> <span class="n">num_btn</span><span class="o">:</span> <span class="n">btn</span> <span class="n">white</span><span class="o">-</span><span class="n">gray[</span>
+</span></span><span class="line"><span class="cl">	    <span class="p">;</span> 「<span class="n">C</span><span class="o">/</span><span class="n">AC</span>」按键上面的文字会在 <span class="s">&#34;AC&#34;</span> 和 <span class="s">&#34;C&#34;</span> 之间切换：
+</span></span><span class="line"><span class="cl">		<span class="p">;</span> <span class="o">*</span> <span class="n">AC</span> 用来清除「当前状态」。
+</span></span><span class="line"><span class="cl">		<span class="p">;</span> <span class="o">*</span> <span class="n">C</span> 用来清除当前画面，使得画面显示<span class="m">0</span>。
+</span></span><span class="line"><span class="cl">		<span class="p">;</span> 当数字键被按下之后，画面上有数字了，「<span class="n">C</span><span class="o">/</span><span class="n">AC</span>」键就会显示「<span class="n">C</span>」
+</span></span><span class="line"><span class="cl">		<span class="n">c_btn</span><span class="o">/</span><span class="n">text</span><span class="o">:</span> <span class="s">&#34;C&#34;</span>
+</span></span><span class="line"><span class="cl">	    <span class="p">;</span> 小数点是否已经被按过
+</span></span><span class="line"><span class="cl">		<span class="n">either</span> <span class="n">not</span> <span class="n">is_point</span><span class="o">?</span> <span class="n">[</span>
+</span></span><span class="line"><span class="cl">		  <span class="n">display</span><span class="o">/</span><span class="n">data</span><span class="o">:</span> <span class="n">value2</span><span class="o">:</span> <span class="n">value2</span> <span class="o">*</span> <span class="m">10</span> <span class="o">+</span> <span class="n">load</span> <span class="n">face</span><span class="o">/</span><span class="n">text</span>
+</span></span><span class="line"><span class="cl">		<span class="n">][</span>
+</span></span><span class="line"><span class="cl">		  <span class="n">append</span> <span class="n">display</span><span class="o">/</span><span class="n">text</span> <span class="n">face</span><span class="o">/</span><span class="n">text</span>
+</span></span><span class="line"><span class="cl">		  <span class="p">;</span><span class="n">value2此时必须跟著画面一起更新</span>
+</span></span><span class="line"><span class="cl">		  <span class="n">value2</span><span class="o">:</span> <span class="n">display</span><span class="o">/</span><span class="n">data</span>
+</span></span><span class="line"><span class="cl">		<span class="n">]</span>
+</span></span><span class="line"><span class="cl">	<span class="n">]</span>
+</span></span><span class="line"><span class="cl">	<span class="p">;</span> <span class="n">func_btn</span> 是功能键，继承自 <span class="n">btn</span>，改变了颜色，但不定义共同的行为，
+</span></span><span class="line"><span class="cl">    <span class="p">;</span> 因为每个功能键的行为差异太大。
+</span></span><span class="line"><span class="cl">    <span class="n">style</span> <span class="n">func_btn</span><span class="o">:</span> <span class="n">btn</span> <span class="n">lite</span><span class="o">-</span><span class="n">gray</span>
+</span></span><span class="line"><span class="cl">	
+</span></span><span class="line"><span class="cl">	<span class="n">style</span> <span class="n">op_btn</span><span class="o">:</span> <span class="n">btn</span> <span class="n">orange</span> <span class="n">font</span><span class="o">-</span><span class="n">color</span> <span class="n">white</span> <span class="n">[</span>
+</span></span><span class="line"><span class="cl">	    <span class="n">value2</span><span class="o">:</span> <span class="n">display</span><span class="o">/</span><span class="n">data</span>
+</span></span><span class="line"><span class="cl">		<span class="n">value1</span><span class="o">:</span> <span class="kr">switch</span> <span class="n">last_op</span> <span class="n">[</span>
+</span></span><span class="line"><span class="cl">			<span class="s">&#34;÷&#34;</span> <span class="n">[</span> <span class="n">value1</span> <span class="o">*</span> <span class="m">1.0</span> <span class="o">/</span> <span class="n">value2</span> <span class="n">]</span>
+</span></span><span class="line"><span class="cl">			<span class="s">&#34;x&#34;</span> <span class="n">[</span> <span class="n">value1</span> <span class="o">*</span> <span class="n">value2]</span>
+</span></span><span class="line"><span class="cl">			<span class="s">&#34;-&#34;</span> <span class="n">[</span> <span class="n">value1</span> <span class="o">-</span> <span class="n">value2]</span>
+</span></span><span class="line"><span class="cl">			<span class="s">&#34;+&#34;</span> <span class="n">[</span> <span class="n">value1</span> <span class="o">+</span> <span class="n">value2]</span>
+</span></span><span class="line"><span class="cl">			<span class="s">&#34;=&#34;</span> <span class="n">[</span> <span class="n">value2]</span>
+</span></span><span class="line"><span class="cl">		<span class="n">]</span>
+</span></span><span class="line"><span class="cl">		<span class="kr">if</span> <span class="n">none</span><span class="o">?</span> <span class="n">value1</span> <span class="n">[</span> <span class="n">value1</span><span class="o">:</span> <span class="m">0</span> <span class="n">]</span>
+</span></span><span class="line"><span class="cl">		<span class="p">;</span> 计算完了是否把 <span class="n">value2</span> 清空 
+</span></span><span class="line"><span class="cl">		<span class="n">value2</span><span class="o">:</span> <span class="m">0</span>
+</span></span><span class="line"><span class="cl">		<span class="n">is_point</span><span class="o">?:</span> <span class="n">false</span>
+</span></span><span class="line"><span class="cl">		<span class="n">last_op</span><span class="o">:</span> <span class="n">face</span><span class="o">/</span><span class="n">text</span> <span class="p">;</span>记录此次按下的符号
+</span></span><span class="line"><span class="cl">	    <span class="n">display</span><span class="o">/</span><span class="n">data</span><span class="o">:</span> <span class="n">value1</span>
+</span></span><span class="line"><span class="cl">	<span class="n">]</span>
+</span></span><span class="line"><span class="cl">    <span class="n">origin</span> <span class="mh">0x0</span>
+</span></span><span class="line"><span class="cl">	<span class="n">space</span> <span class="mh">0x0</span>
+</span></span><span class="line"><span class="cl">	<span class="n">display</span><span class="o">:</span> <span class="n">text</span> <span class="n">gray</span> <span class="m">240</span><span class="n">x50</span> <span class="n">font</span><span class="o">-</span><span class="n">color</span> <span class="n">white</span> <span class="n">font</span><span class="o">-</span><span class="n">size</span> <span class="m">30</span> <span class="n">right</span> <span class="n">data</span> <span class="m">0</span> 
+</span></span><span class="line"><span class="cl">	<span class="kr">return</span> 
+</span></span><span class="line"><span class="cl">	<span class="n">c_btn</span><span class="o">:</span> <span class="n">func_btn</span> <span class="s">&#34;AC&#34;</span> <span class="n">[</span>
+</span></span><span class="line"><span class="cl">	    <span class="n">either</span> <span class="s">&#34;AC&#34;</span> <span class="o">=</span> <span class="n">face</span><span class="o">/</span><span class="n">text</span> <span class="n">[</span>
+</span></span><span class="line"><span class="cl">		<span class="p">;</span> 当上面的字样是”<span class="n">AC</span><span class="s">&#34;时，表示要清除内存，把 is-point?、value1、op、value2
+</span></span></span><span class="line"><span class="cl"><span class="s">		; 这四个值都恢复到原状。但因为出现 &#34;</span><span class="n">AC</span><span class="s">&#34; 表示已经出现过 &#34;</span><span class="n">C</span><span class="s">&#34;，而处理&#34;</span><span class="n">C</span><span class="s">&#34; 的时候
+</span></span></span><span class="line"><span class="cl"><span class="s">		; 会把 value2 和 is-point? 复原，所以这里只要复原 value1 和 op 即可。
+</span></span></span><span class="line"><span class="cl"><span class="s">	       value1: 0
+</span></span></span><span class="line"><span class="cl"><span class="s">           last_op: &#34;</span><span class="o">=</span><span class="s">&#34;
+</span></span></span><span class="line"><span class="cl"><span class="s">	    ][
+</span></span></span><span class="line"><span class="cl"><span class="s">		    display/data: 0
+</span></span></span><span class="line"><span class="cl"><span class="s">			value2: 0
+</span></span></span><span class="line"><span class="cl"><span class="s">			is_point?: false
+</span></span></span><span class="line"><span class="cl"><span class="s">			; 按下&#34;</span><span class="n">C</span><span class="s">&#34;之后，上面的字样会变成&#34;</span><span class="n">AC</span><span class="s">&#34;
+</span></span></span><span class="line"><span class="cl"><span class="s">			face/text: &#34;</span><span class="n">AC</span><span class="s">&#34;
+</span></span></span><span class="line"><span class="cl"><span class="s">		]
+</span></span></span><span class="line"><span class="cl"><span class="s">	]
+</span></span></span><span class="line"><span class="cl"><span class="s">	func_btn &#34;</span><span class="o">+/-</span><span class="s">&#34; [
+</span></span></span><span class="line"><span class="cl"><span class="s">	   ; 如果第一个字符是减号，就去除减号
+</span></span></span><span class="line"><span class="cl"><span class="s">	    either #&#34;</span><span class="o">-</span><span class="s">&#34; = display/text/1 [
+</span></span></span><span class="line"><span class="cl"><span class="s">	       remove display/text
+</span></span></span><span class="line"><span class="cl"><span class="s">		][ insert display/text #&#34;</span><span class="o">-</span><span class="s">&#34; ]
+</span></span></span><span class="line"><span class="cl"><span class="s">	]
+</span></span></span><span class="line"><span class="cl"><span class="s">	func_btn &#34;</span>%<span class="s">&#34; [
+</span></span></span><span class="line"><span class="cl"><span class="s">		display/data: display/data / 100.0
+</span></span></span><span class="line"><span class="cl"><span class="s">	]
+</span></span></span><span class="line"><span class="cl"><span class="s">	op_btn &#34;</span>÷<span class="s">&#34; return 
+</span></span></span><span class="line"><span class="cl"><span class="s">	num_btn &#34;</span><span class="m">7</span><span class="s">&#34; num_btn &#34;</span><span class="m">8</span><span class="s">&#34; num_btn &#34;</span><span class="m">9</span><span class="s">&#34; op_btn &#34;</span><span class="n">x</span><span class="s">&#34; return
+</span></span></span><span class="line"><span class="cl"><span class="s">	num_btn &#34;</span><span class="m">4</span><span class="s">&#34; num_btn &#34;</span><span class="m">5</span><span class="s">&#34; num_btn &#34;</span><span class="m">6</span><span class="s">&#34; op_btn &#34;</span><span class="o">-</span><span class="s">&#34; return
+</span></span></span><span class="line"><span class="cl"><span class="s">	num_btn &#34;</span><span class="m">1</span><span class="s">&#34; num_btn &#34;</span><span class="m">2</span><span class="s">&#34; num_btn &#34;</span><span class="m">3</span><span class="s">&#34; op_btn &#34;</span><span class="o">+</span><span class="s">&#34; return
+</span></span></span><span class="line"><span class="cl"><span class="s">	num_btn &#34;</span><span class="m">0</span><span class="s">&#34; 120x50 draw [ pen gray box 0x0 120x50 ]
+</span></span></span><span class="line"><span class="cl"><span class="s">	num_btn &#34;</span><span class="n">.&#34;</span> <span class="n">[</span>
+</span></span><span class="line"><span class="cl">		<span class="kr">if</span> <span class="n">not</span> <span class="n">is_point</span><span class="o">?</span> <span class="n">[</span>
+</span></span><span class="line"><span class="cl">		   <span class="n">append</span> <span class="n">display</span><span class="o">/</span><span class="n">text</span> <span class="s">&#34;.&#34;</span>
+</span></span><span class="line"><span class="cl">		   <span class="n">is_point</span><span class="o">?:</span> <span class="n">true</span>
+</span></span><span class="line"><span class="cl">		<span class="n">]</span>
+</span></span><span class="line"><span class="cl">	<span class="n">]</span>
+</span></span><span class="line"><span class="cl">	<span class="n">op_btn</span> <span class="s">&#34;=&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">]</span>
+</span></span><span class="line"><span class="cl">	
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>代码去除注释大概80行左右，具体代码在这里就不详细解释了！

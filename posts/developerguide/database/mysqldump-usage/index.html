@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
     
@@ -158,25 +159,25 @@
         <div class="post-content">
             <h2 id="1-db-回档操作">1 DB 回档操作</h2>
 <h3 id="11-mysqldump-备份表数据不包含建表语句">1.1 mysqldump 备份表数据（不包含建表语句）</h3>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span>mysqldump <span style="color:#f92672">-</span>h10.<span style="color:#ae81ff">10</span>.<span style="color:#ae81ff">10</span>.<span style="color:#ae81ff">10</span> <span style="color:#f92672">-</span>P15192 <span style="color:#f92672">-</span>uroot <span style="color:#f92672">-</span>pPassword <span style="color:#960050;background-color:#1e0010">\</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">--single-transaction \
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">--default-character-set=utf8 \
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">--no-create-info  \
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">--skip-disable-keys \
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e">--skip-add-locks \
-</span></span></span><span style="display:flex;"><span>[<span style="color:#66d9ef">database</span> name] [<span style="color:#66d9ef">table</span> name1]  [<span style="color:#66d9ef">table</span> name2]   <span style="color:#f92672">&gt;</span> [dump file]
-</span></span></code></pre></td></tr></table>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="n">mysqldump</span><span class="w"> </span><span class="o">-</span><span class="n">h10</span><span class="p">.</span><span class="mi">10</span><span class="p">.</span><span class="mi">10</span><span class="p">.</span><span class="mi">10</span><span class="w"> </span><span class="o">-</span><span class="n">P15192</span><span class="w"> </span><span class="o">-</span><span class="n">uroot</span><span class="w"> </span><span class="o">-</span><span class="n">pPassword</span><span class="w"> </span><span class="err">\</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1">--single-transaction \
+</span></span></span><span class="line"><span class="cl"><span class="c1">--default-character-set=utf8 \
+</span></span></span><span class="line"><span class="cl"><span class="c1">--no-create-info  \
+</span></span></span><span class="line"><span class="cl"><span class="c1">--skip-disable-keys \
+</span></span></span><span class="line"><span class="cl"><span class="c1">--skip-add-locks \
+</span></span></span><span class="line"><span class="cl"><span class="p">[</span><span class="k">database</span><span class="w"> </span><span class="n">name</span><span class="p">]</span><span class="w"> </span><span class="p">[</span><span class="k">table</span><span class="w"> </span><span class="n">name1</span><span class="p">]</span><span class="w">  </span><span class="p">[</span><span class="k">table</span><span class="w"> </span><span class="n">name2</span><span class="p">]</span><span class="w">   </span><span class="o">&gt;</span><span class="w"> </span><span class="p">[</span><span class="n">dump</span><span class="w"> </span><span class="n">file</span><span class="p">]</span><span class="w">
+</span></span></span></code></pre></td></tr></table>
 </div>
 </div><h3 id="12-恢复数据">1.2 恢复数据</h3>
 <blockquote>
@@ -185,26 +186,26 @@
 <p>导入数据之前，最好将线上的表备份一下，然后 delete 清空原表；
 最后进行导入，否则原数据不清理，导入的时候会报唯一健冲突。</p>
 <p>方式一：</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#f92672">#</span>mysql <span style="color:#f92672">-</span>h10.<span style="color:#ae81ff">10</span>.<span style="color:#ae81ff">10</span>.<span style="color:#ae81ff">10</span> <span style="color:#f92672">-</span>P15192 <span style="color:#f92672">-</span>uroot <span style="color:#f92672">-</span>pPassword [<span style="color:#66d9ef">database</span> name] <span style="color:#f92672">&lt;</span> [dump file]
-</span></span></code></pre></td></tr></table>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="o">#</span><span class="n">mysql</span><span class="w"> </span><span class="o">-</span><span class="n">h10</span><span class="p">.</span><span class="mi">10</span><span class="p">.</span><span class="mi">10</span><span class="p">.</span><span class="mi">10</span><span class="w"> </span><span class="o">-</span><span class="n">P15192</span><span class="w"> </span><span class="o">-</span><span class="n">uroot</span><span class="w"> </span><span class="o">-</span><span class="n">pPassword</span><span class="w"> </span><span class="p">[</span><span class="k">database</span><span class="w"> </span><span class="n">name</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">[</span><span class="n">dump</span><span class="w"> </span><span class="n">file</span><span class="p">]</span><span class="w">
+</span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>方式二： 登陆mysql 然后执行source命令</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#f92672">#</span>mysql <span style="color:#f92672">-</span>h10.<span style="color:#ae81ff">10</span>.<span style="color:#ae81ff">10</span>.<span style="color:#ae81ff">10</span> <span style="color:#f92672">-</span>P15192 <span style="color:#f92672">-</span>uroot <span style="color:#f92672">-</span>pPassword
-</span></span><span style="display:flex;"><span><span style="color:#f92672">&gt;</span> use db_name
-</span></span><span style="display:flex;"><span><span style="color:#f92672">&gt;</span> <span style="color:#66d9ef">source</span> [dump file]
-</span></span></code></pre></td></tr></table>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="o">#</span><span class="n">mysql</span><span class="w"> </span><span class="o">-</span><span class="n">h10</span><span class="p">.</span><span class="mi">10</span><span class="p">.</span><span class="mi">10</span><span class="p">.</span><span class="mi">10</span><span class="w"> </span><span class="o">-</span><span class="n">P15192</span><span class="w"> </span><span class="o">-</span><span class="n">uroot</span><span class="w"> </span><span class="o">-</span><span class="n">pPassword</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">&gt;</span><span class="w"> </span><span class="n">use</span><span class="w"> </span><span class="n">db_name</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="o">&gt;</span><span class="w"> </span><span class="k">source</span><span class="w"> </span><span class="p">[</span><span class="n">dump</span><span class="w"> </span><span class="n">file</span><span class="p">]</span><span class="w">
+</span></span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="总结">总结</h2>
 

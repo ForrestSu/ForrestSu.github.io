@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <link rel="alternate" type="application/rss+xml" href="https://forrestsu.github.io/categories/%E7%90%86%E8%A7%A3%E8%AE%A1%E7%AE%97%E6%9C%BA/index.xml" title="程序员的冷浪漫" />
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
@@ -218,8 +219,7 @@
 <p>与查询流程不一样的是，更新流程还涉及两个重要的日志模块，它们正是我们要讨论
 的主角：<code>redo log</code>（重做日志）和 <code>binlog</code>（归档日志）。</p>
 <p>如果接触 MySQL，那这两个词肯定是绕不过的，我后面的内容里也会不断地和你强调。
-不过话说回来，redo log 和 binlog 在设计上有很多有意思的地方，这些设计思路也可以用到你自己的程序里。</p>
-<h3 id="21-重要的日志模块redo-log">2.1 重要的日志模块：redo log</h3>……
+不过话说回来，redo log 和 binlog 在设计上有很多有意思的地方，这些设计思路也可以用到你自己的程序里。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/cs/how-is-a-sql-statement-executed-by-mysql/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -251,19 +251,7 @@
         <div class="post-content">
             <h2 id="1--preface">1  Preface</h2>
 <p>同步 (synchronous IO) 和异步 (asynchronous) IO，阻塞 (blocking) IO和非阻塞(non-blocking) IO分别是什么，到底有什么区别？
-这个问题不同的人给出的答案可能不同。为不同的人的知识背景不同，并且在讨论这个问题的时候上下文(context)也不相同。</p>
-<p>我们这里讨论的背景是Linux环境下的network IO，
-本文参考 <code>Richard Stevens</code> 2003 年的传世之作 <sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> ，如果英文够好的话，推荐直接阅读。Stevens的文风是有名的深入浅出，所以不用担心看不懂。</p>
-<h2 id="2-五种-io-模型">2 五种 I/O 模型</h2>
-<ul>
-<li>blocking I/O</li>
-<li>nonblocking I/O</li>
-<li>I/O multiplexing (select and poll)</li>
-<li>signal driven I/O (SIGIO)</li>
-<li>asynchronous I/O (the POSIX aio_functions)</li>
-</ul>
-<p>再说一下IO发生时涉及的对象和步骤。</p>
-<p>对于一个network IO (这里我们以read举例)，它会涉及到两个系统对象，一个是调用这个IO的process (or thread)，另一个就是系统内核(kernel)。当一个read操作发生时，它会经历两个阶段：</p>……
+这个问题不同的人给出的答案可能不同。为不同的人的知识背景不同，并且在讨论这个问题的时候上下文(context)也不相同。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/cs/io-model/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -335,9 +323,7 @@
     </p>
 <h2 id="1-what-is-mcts">1 What is MCTS?</h2>
 <p>　蒙特卡罗搜索树是 一个在人工智能(AI)问题中做出优化决策的方法，通常在组合游戏中移动规划。它将随机模拟的一般性与树搜索的精度相结合。
-　由于 AlphaGo 卓越的表现，并潜在应用于一些其他难题上，人们对MCTS的研究兴趣急剧上升。其应用范围超越了游戏，理论上 MCTS 可以应用于能用 {state，action} 来描述的任何领域，以及预测结果的 模拟。</p>
-<h2 id="2-basic-algorithm">2 Basic Algorithm</h2>
-<p>　基本的MCTS算法很简单：根据模拟当前状态的结果，逐个节点构建搜索树。该过程可以分为以下4个步骤：</p>……
+　由于 AlphaGo 卓越的表现，并潜在应用于一些其他难题上，人们对MCTS的研究兴趣急剧上升。其应用范围超越了游戏，理论上 MCTS 可以应用于能用 {state，action} 来描述的任何领域，以及预测结果的 模拟。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/cs/%E8%92%99%E7%89%B9%E5%8D%A1%E7%BD%97%E6%90%9C%E7%B4%A2%E6%A0%91%E8%AF%91/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -369,31 +355,7 @@
         <div class="post-content">
             <h2 id="1-preface">1 Preface</h2>
 <p> 　　最近拿到一篇论文，老板需要按照论文的思路，通过提取股票行情的特征，从而预测未来几分钟内股票的价格变动。在这之前已经用python 的 scikit 库实现过了。计算完全市场3000只股票大概需要1小时(<code>10 thread</code>)。Boss想能不能1min能就算完全市场的？所以 CTO 就建议使用GPU来加速计算。
-　　下面我们就来讲讲怎么搭建GPU的环境。(如有不正确的地方，请不吝指正)</p>
-<h3 id="11-首先确认配置的-nvidia-显卡型号">1.1 首先确认配置的 Nvidia 显卡型号</h3>
-<p>
-        <a data-fancybox="gallery" href="/images/nvida-gpu.png">
-            <img class="mx-auto" alt="nvida-gpu" src="/images/nvida-gpu.png" />
-        </a>
-    </p>
-<p>官网查看CUDA兼容的GPU型号<a href="https://developer.nvidia.com/cuda-gpus">cuda-gpu</a> <code>(20170612)</code>
-
-        <a data-fancybox="gallery" href="/images/nvida-gpu-platform.png">
-            <img class="mx-auto" alt="nvida-gpu-platform" src="/images/nvida-gpu-platform.png" />
-        </a>
-    </p>
-<blockquote>
-<p>CUDA Toolkit on x86_32 is unsupported</p>
-</blockquote>
-<h2 id="2-cuda-环境搭建">2 CUDA 环境搭建</h2>
-<h3 id="21-download">2.1 Download</h3>
-<p>nvidia <a href="https://developer.nvidia.com/cuda-toolkit">cuda-toolkit</a>
-下载对应的开发包，安装的时候选择自定义安装，然后下一步、下一步即可。
-
-        <a data-fancybox="gallery" href="/images/cuda-toolkit-sdk.png">
-            <img class="mx-auto" alt="cuda-toolkit-sdk" src="/images/cuda-toolkit-sdk.png" />
-        </a>
-    </p>……
+　　下面我们就来讲讲怎么搭建GPU的环境。(如有不正确的地方，请不吝指正)</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/cs/%E6%90%AD%E5%BB%BAcuda-%E7%8E%AF%E5%A2%83gpu/" target="_blank">阅读全文</a></p>
         </div>
     </article>

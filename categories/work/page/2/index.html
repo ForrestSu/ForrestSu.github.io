@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <link rel="alternate" type="application/rss+xml" href="https://forrestsu.github.io/categories/work/index.xml" title="程序员的冷浪漫" />
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
@@ -140,15 +141,7 @@
             <p><code>2017-07-28</code></p>
 <h3 id="preface">Preface</h3>
 <p>  　今天是我参加公司的第二次全体会议，每次 Boss 都会讲很多东西，虽然有很多不理解，但是潜意识里面还是非常认同，很多观点能产生共鸣。
-　　我是 2017年 4 月 10 日入职一个40人左右的小型创业公司，到今天(20170608)差不多快2个月，创业公司能迫使你成长的更加快 :)。 <code>有时候，很多事需要你自己去 handle ！</code></p>
-<h3 id="1-business-driven">1 Business Driven</h3>
-<p>　　公司都是由业务驱动的，而且是那些赚钱的业务决定了这个公司成长有多快，走多远。 技术往往是第一生产力，我们要能够 Perceive (感知)新技术，看是否能够对当下的业务有提升。</p>
-<blockquote>
-<p>(1) 不要为追求新技术而用新技术，要以业务需求为主导来采用新技术。
-(2) 新技术层出不穷，还没等我们掌握，又有新的技术出现了，感觉handle不过来。
-(3) 工作中有时间要去了解新技术，新思路，新方法，要敢于尝试，去做一些事。
-(4) 业余时间参加 <strong>技术沙龙</strong>、<strong>开发者大会</strong> 也是极好的。</p>
-</blockquote>……
+　　我是 2017年 4 月 10 日入职一个40人左右的小型创业公司，到今天(20170608)差不多快2个月，创业公司能迫使你成长的更加快 :)。 <code>有时候，很多事需要你自己去 handle ！</code></p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/work/toptrade2017/%E8%B0%88%E5%88%9B%E4%B8%9A%E5%85%AC%E5%8F%B8%E7%9A%84%E4%BE%8B%E4%BC%9A/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -316,10 +309,7 @@
 经过一轮业务分析，然后找客户确认功能需求。
 　　开发拿到业务需求，确认信息是否足够，然后制定相应的修改方案。并进行修改方案评审，评审通过则分配到具体开发，进行修改。
 　　开发修改完成然后递交集成，然后分发到测试，测试验证完毕。
-　　最后客户测试环境线上测试通过，部署到生产。</p>
-<h2 id="二-还需要熟悉的模块">二、 还需要熟悉的模块</h2>
-<p>　 消息机制、主推，共享内存插件。</p>
-<p>　 后续会涉及消息主推，UFX消息插件的开发。</p>……
+　　最后客户测试环境线上测试通过，部署到生产。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/work/hundsun2015/%E6%81%92%E7%94%9F%E5%B7%A5%E4%BD%9C%E6%A2%B3%E7%90%86/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -364,15 +354,7 @@
 </ul>
 <blockquote>
 <p>下面有 <code>√</code> 的任务需要代码走读。</p>
-</blockquote>
-<h2 id="2-转换任务逻辑">2 转换任务逻辑</h2>
-<h3 id="境外行情归档-境外业务日期自动切换">境外行情归档/ 境外业务日期自动切换</h3>
-<p><strong>境外行情归档</strong><br>
-首次启动检查境外非期货市场是否有历史行情（tstockinfo每个市场只保留一天的行情数据），有历史行情则进行行情填充（sp_qdii_makeup_stockinfo）。<br>
-然后任务一直检查是否有市场闭市，然后执行行情归档操作（sp_qdii_market_store）<br>
-<strong>境外业务日期自动切换</strong><br>
-线程1 负责循环调用存储过程：sp_qdii_marketbusintrance（根据市场和品种进行业务日期的切换）<br>
-线程2 负责循环调用存储过程：sp_qdii_businentrancefuture（期货基金业务初始化）</p>……
+</blockquote>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/work/hundsun2015/qdii%E8%BD%AC%E6%8D%A2%E6%9C%BA%E5%B7%A5%E4%BD%9C%E6%B1%87%E6%80%BB/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -441,13 +423,7 @@
 时间：2017年1月26~ 2017年2月3日</p>
 <p>1月26日  计划和同学聚会</p>
 <p>1月27日 除夕</p>
-<p>1月28日 初一，在家呆着。</p>
-<p>1月29日</p>
-<p>
-        <a data-fancybox="gallery" href="/images/java-stack-component.png">
-            <img class="mx-auto" alt="java-stack-component" src="/images/java-stack-component.png" />
-        </a>
-    </p>……
+<p>1月28日 初一，在家呆着。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/work/%E8%AE%A1%E5%88%92%E4%B8%8E%E6%80%BB%E7%BB%93/2017-%E6%96%B0%E5%B9%B4%E8%AE%A1%E5%88%92/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -523,12 +499,7 @@
             <p>我今年23岁，从毕业到今天(2016-08-18)，大约来杭州工作也有一年时间了。</p>
 <h2 id="工作上">工作上</h2>
 <p>今天晚上7:30领导半年度谈话，浑浑噩噩又过了半年，没有了寒暑假的日子感觉就是度年如日，自从我导师离职，加入到QD小组快有3～4月了，感觉工作任务有点多，但是整体还好。后续还需要提高工作效率。凌总问我以后是想走业务路线还是技术路线？答曰：还没想好！应该是时候规划一下了。
-下半年主要是境外期货业务。</p>
-<h2 id="生活上">生活上</h2>
-<p>生活上整体还好，这半年都宅在房子里，西湖都没去几次～说来惭愧。体重长胖了几斤。大约每两周用微信给爷爷打一次电话。</p>
-<h2 id="学习上">学习上</h2>
-<p>计划看十本书 现在大约看了5本，每周计划写一次的博客只写了几篇，计划旅游还没有着落。看了一部美剧(囧)。后面得规划下时间。
-<del>记于江畔云庐 2016-08-19 00:28</del></p>……
+下半年主要是境外期货业务。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/work/%E8%AE%A1%E5%88%92%E4%B8%8E%E6%80%BB%E7%BB%93/2016-%E5%B9%B4%E4%B8%AD%E6%80%BB%E7%BB%93/" target="_blank">阅读全文</a></p>
         </div>
     </article>

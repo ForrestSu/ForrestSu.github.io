@@ -31,6 +31,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <link rel="alternate" type="application/rss+xml" href="https://forrestsu.github.io/index.xml" title="程序员的冷浪漫" />
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
@@ -138,29 +139,26 @@
 <li>如果自动补全不生效，将以下2个目录，追加到<code>FPATH</code>路径中即可。</li>
 </ol>
 <p>在<code>.zshrc</code> 文件中，添加如下内容：</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> type brew &amp;&gt;/dev/null; <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>  FPATH<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>brew --prefix<span style="color:#66d9ef">)</span>/share/zsh-completions:<span style="color:#66d9ef">$(</span>brew --prefix<span style="color:#66d9ef">)</span>/share/zsh/site-functions:$FPATH
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>  autoload -Uz compinit
-</span></span><span style="display:flex;"><span>  compinit
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="k">if</span> <span class="nb">type</span> brew <span class="p">&amp;</span>&gt;/dev/null<span class="p">;</span> <span class="k">then</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">FPATH</span><span class="o">=</span><span class="k">$(</span>brew --prefix<span class="k">)</span>/share/zsh-completions:<span class="k">$(</span>brew --prefix<span class="k">)</span>/share/zsh/site-functions:<span class="nv">$FPATH</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  autoload -Uz compinit
+</span></span><span class="line"><span class="cl">  compinit
+</span></span><span class="line"><span class="cl"><span class="k">fi</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="3-扩展">3 扩展</h2>
-<p>其他第三方工具，自动补全脚本（比如<code>goup</code>）保存在如下路径即可。</p>
-<blockquote>
-<p>goup completion zsh &gt; $(brew &ndash;prefix)/share/zsh/site-functions/_goup</p>
-</blockquote>……
+<p>其他第三方工具，自动补全脚本（比如<code>goup</code>）保存在如下路径即可。</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/tools/macos/zsh-plugins/" target="_blank">阅读全文</a></p>
     </article>
@@ -199,24 +197,6 @@
 <blockquote>
 <p><strong>通常在我们内部交流时 SPA ≈ 指竞价广告</strong> 2018年9月30日（930组织架构调整，PCG也是那时候成立的）腾讯整合社交与效果广告部（SPA）与原网络媒体事业群（OMG）广告线，成立新的广告营销服务线（AMS）。<br>
 拓展阅读：<a href="http://km.oa.com/group/39168/articles/show/443436">腾讯商业化拼图进入最后一公里</a>。</p>
-</blockquote>
-<h3 id="amsads-marketing-services"><strong>AMS（Ads Marketing Services）</strong></h3>
-<blockquote>
-<p><strong>广告营销服务线</strong> ，新广告业务线，历史由来见 <strong>SPA</strong> 。</p>
-</blockquote>
-<h3 id="广平"><strong>广平</strong></h3>
-<blockquote>
-<p><strong>广告平台</strong> 的简称，广平广告一般指通过广告平台投放的广告，通常与合约广告等价，代码中常用 <strong>Adx</strong> 代表合约，具体原因不详。</p>
-</blockquote>
-<h2 id="广告类型">广告类型</h2>
-<hr>
-<h3 id="cny-china-new-year"><strong>CNY （China New Year）</strong></h3>
-<blockquote>
-<p><strong>新年广告</strong> ，用于春节期间投放。</p>
-</blockquote>
-<h3 id="激励广告reward-ad"><strong>激励广告（Reward AD）</strong></h3>
-<blockquote>
-<p><strong>激励广告</strong> ，非会员用户可以通过观看广告，满足一定解锁条件（通常为观看时长），解锁部分会员及付费内容、领取金币等特权。</p>
 </blockquote>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/work/tencent2020/%E5%B9%BF%E5%91%8A%E4%B8%9A%E5%8A%A1/%E5%B9%BF%E5%91%8A%E6%A6%82%E5%BF%B5%E7%B1%BB/" target="_blank">阅读全文</a></p>
@@ -257,12 +237,7 @@
 <p>CPM=总消费/曝光量1000</p>
 </blockquote>
 <h2 id="cpccost-per-click">CPC（Cost Per Click）:</h2>
-<p>广告商需要为 1 次点击支付的金额。</p>
-<h2 id="cpa每次操作成本">CPA（每次操作成本）:</h2>
-<p>广告商需要为 1 次操作支付的金额。例如，如果有人要填写联系表，特许人只支付广告商只支付给平台的费用。</p>
-<p>（注意：通过将 CPM 除以 1000 可以很容易地计算出一次展示的成本。但是，由于这是行业发展的方式，因此价格几乎完全按照每 1,000 次展示的成本来报价）</p>
-<h2 id="三者的联系">三者的联系</h2>
-<p>虽然这些交易各不相同，但它们都通过相当简单的计算联系在一起：</p>……
+<p>广告商需要为 1 次点击支付的金额。</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/work/tencent2020/%E5%B9%BF%E5%91%8A%E4%B8%9A%E5%8A%A1/cpm&#43;cpc&#43;cpa/" target="_blank">阅读全文</a></p>
     </article>
@@ -308,9 +283,7 @@
 <li>回放拦截器：负责下游调用的mock（不实际发起调用），服务接口的回包上报，用于diff。</li>
 <li>回包 diff 能力：由 LogReplay 平台提供，拦截器插件只负责上报diff所需数据。</li>
 </ol>
-<p>补充一点，如何保存切面数据？</p>
-<p><strong>方案一：</strong>
-基于trpc包头 metadata 方式透传 切面数据。</p>……
+<p>补充一点，如何保存切面数据？</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/design/log-replay/" target="_blank">阅读全文</a></p>
     </article>
@@ -428,28 +401,15 @@
 拷贝颜色值： 快捷键（Shift-Command-C）。</p>
 <h2 id="1-从终端打开文件">1 从终端打开文件</h2>
 <p>如果您想从终端打开文件，您可以使用该 <code>open</code> 命令。</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span> open file.txt
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"> open file.txt
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>这将在该文件类型的默认应用程序中打开该文件，就像您在 Finder 中双击它一样。</p>
-<p>链接： <a href="https://ss64.com/mac/open.html">https://ss64.com/mac/open.html</a></p>
-<h2 id="2-复制和粘贴">2 复制和粘贴</h2>
-<p>pbcopy和pbpaste命令行实用程序允许您将文本复制并粘贴到剪贴板（其他操作系统可能称之为“剪贴板”）。</p>
-<p>pbcopy获取标准输入中给出的任何内容，并将其放置在剪贴板中。</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span> echo <span style="color:#e6db74">&#34;Hello, world!&#34;</span> | pbcopy;
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>pbpaste将剪贴板中的所有内容打印到标准输出。</p>……
+</div><p>这将在该文件类型的默认应用程序中打开该文件，就像您在 Finder 中双击它一样。</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/tools/macos/macos-usage/" target="_blank">阅读全文</a></p>
     </article>
@@ -486,12 +446,7 @@
 <h2 id="第-1-级一点不忙">第 1 级：一点不忙。</h2>
 <p>时间很自由，怎么安排都可以，没有一定要去完成的事项，周末想睡多久就多久。</p>
 <h2 id="第-2-级有一些小事">第 2 级：有一些小事。</h2>
-<p>你记得有一些事要做。这些事情是合理的事项，没有截止期，但是你知道这些事迟早要做。</p>
-<h2 id="第-3-级有一些重要的事">第 3 级：有一些重要的事。</h2>
-<p>你有必须要做的事情，需要及时跟踪，不能拖延，你会时刻提醒自己这些事情。</p>
-<h2 id="第-4-级日程排满了">第 4 级：日程排满了。</h2>
-<p>你的日程排满了，不得不经常问自己&quot;什么事情更重要？&quot;，以便决定先做哪些事，后做哪些事。</p>
-<p>你没有计划外的时间，不过你还能控制日程。</p>……
+<p>你记得有一些事要做。这些事情是合理的事项，没有截止期，但是你知道这些事迟早要做。</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/diary/busy-7-levels/" target="_blank">阅读全文</a></p>
     </article>
@@ -677,48 +632,7 @@
 <h2 id="1-简单介绍">1. 简单介绍</h2>
 <p>OKR 分为<code>目标</code>和<code>关键结果</code>， 关键结果必须是可以衡量的，最终是可以看到的。</p>
 <p>OKR也可以作为逆向思考问题的有效方法，比如：快速分析各类业务协议报文？
-关键结果可以定义为：</p>
-<ol>
-<li>基于go编写通用 Wireshark 插件，30分钟内对接一种新的七层协议；</li>
-<li>协议解析性能 1w/s；</li>
-<li>支持 wireshark 显示过滤器，以及请求应答关联；</li>
-</ol>
-<h2 id="2-kpi-vs-okr">2. KPI vs OKR</h2>
-<table>
-	<thead>
-			<tr>
-					<th>KPI</th>
-					<th>OKR</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>&ldquo;目标是什么&rdquo;</td>
-					<td>&ldquo;目标是什么&rdquo; 及 &ldquo;如何实现&rdquo;</td>
-			</tr>
-			<tr>
-					<td>年度</td>
-					<td>季度或月度</td>
-			</tr>
-			<tr>
-					<td>不公开、不透明</td>
-					<td>公开、透明</td>
-			</tr>
-			<tr>
-					<td>自上而下</td>
-					<td>自下而上或团队协商(50%)</td>
-			</tr>
-			<tr>
-					<td>与薪酬福利挂钩</td>
-					<td>大部分与薪酬福利无关</td>
-			</tr>
-			<tr>
-					<td>规避风险</td>
-					<td>进取精神</td>
-			</tr>
-	</tbody>
-</table>
-<p><strong>1 为什么OKR 不与绩效挂钩？</strong></p>……
+关键结果可以定义为：</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/life/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/%E4%BB%80%E4%B9%88%E6%98%AFokr/" target="_blank">阅读全文</a></p>
     </article>

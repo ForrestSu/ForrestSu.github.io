@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
     
@@ -204,24 +205,24 @@
     </p>
 <h2 id="52-benchmark">5.2 Benchmark</h2>
 <p>整体性能还不错，比预想的高10倍^_^。</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>记录条数: <span style="color:#ae81ff">96180</span> 条
-</span></span><span style="display:flex;"><span>文件总大小: <span style="color:#ae81ff">44</span> M
-</span></span><span style="display:flex;"><span>单个报文大小：300 ~ <span style="color:#ae81ff">500</span> bytes
-</span></span><span style="display:flex;"><span>解析耗时: 9.479s
-</span></span><span style="display:flex;"><span>平均速率: <span style="color:#ae81ff">1</span> W/s
-</span></span><span style="display:flex;"><span>time tshark -r udp.cap &gt; /dev/null
-</span></span><span style="display:flex;"><span><span style="color:#75715e">#  9.479s real      9.05s user      0.94s sys</span>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">记录条数: <span class="m">96180</span> 条
+</span></span><span class="line"><span class="cl">文件总大小: <span class="m">44</span> M
+</span></span><span class="line"><span class="cl">单个报文大小：300 ~ <span class="m">500</span> bytes
+</span></span><span class="line"><span class="cl">解析耗时: 9.479s
+</span></span><span class="line"><span class="cl">平均速率: <span class="m">1</span> W/s
+</span></span><span class="line"><span class="cl"><span class="nb">time</span> tshark -r udp.cap &gt; /dev/null
+</span></span><span class="line"><span class="cl"><span class="c1">#  9.479s real      9.05s user      0.94s sys</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="总结">总结</h2>

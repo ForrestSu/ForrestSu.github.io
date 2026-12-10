@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <link rel="alternate" type="application/rss+xml" href="https://forrestsu.github.io/tags/go-cmp/index.xml" title="程序员的冷浪漫" />
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
@@ -144,16 +145,7 @@
 <li>2 单测验证实际的返回值，标准库提供了 reflect.DeepEqual；</li>
 </ul>
 <p>但是相对的，reflect.DeepEqual不够灵活，无法提供选项实现我们想要的行为，例如允许浮点数误差。所以今天的主角 <a href="https://github.com/google/go-cmp/">go-cmp</a> 登场了。
-go-cmp 是 Google 开源的比较库，它提供了丰富的选项。最初定位是用在测试中。</p>
-<h2 id="1-快速使用">1 快速使用</h2>
-<p>先安装：</p>
-<blockquote>
-<p>go get -u github.com/google/go-cmp/cmp</p>
-</blockquote>
-<h2 id="equal">Equal</h2>
-<h2 id="diff">Diff</h2>
-<h2 id="总结">总结</h2>
-<p>go-cmp 非常适合对两个同类型的值进行比较。源码中大量使用熟知的 Option 模式，提供给使用者简洁、一致的接口。这种设计思想也值得我们学习、借鉴。本文介绍了这是go-cmp的一部分内容，还有一些特性如过滤器感兴趣可自行探索。</p>……
+go-cmp 是 Google 开源的比较库，它提供了丰富的选项。最初定位是用在测试中。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/go/go-cmp/" target="_blank">阅读全文</a></p>
         </div>
     </article>

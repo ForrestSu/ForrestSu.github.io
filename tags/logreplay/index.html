@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <link rel="alternate" type="application/rss+xml" href="https://forrestsu.github.io/tags/logreplay/index.xml" title="程序员的冷浪漫" />
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
@@ -151,9 +152,7 @@
 <li>回放拦截器：负责下游调用的mock（不实际发起调用），服务接口的回包上报，用于diff。</li>
 <li>回包 diff 能力：由 LogReplay 平台提供，拦截器插件只负责上报diff所需数据。</li>
 </ol>
-<p>补充一点，如何保存切面数据？</p>
-<p><strong>方案一：</strong>
-基于trpc包头 metadata 方式透传 切面数据。</p>……
+<p>补充一点，如何保存切面数据？</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/design/log-replay/" target="_blank">阅读全文</a></p>
         </div>
     </article>

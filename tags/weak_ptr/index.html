@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <link rel="alternate" type="application/rss+xml" href="https://forrestsu.github.io/tags/weak_ptr/index.xml" title="程序员的冷浪漫" />
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
@@ -149,12 +150,12 @@
 <h2 id="2-原理分析">2 原理分析</h2>
 <h3 id="21-shared_ptr">2.1 shared_ptr</h3>
 <p>直接用 shared_ptr 管理一个堆上的裸指针对象：</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>std<span style="color:#f92672">::</span>shared_ptr<span style="color:#f92672">&lt;</span>Good<span style="color:#f92672">&gt;</span> gp1(<span style="color:#66d9ef">new</span> Good());
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">Good</span><span class="o">&gt;</span> <span class="n">gp1</span><span class="p">(</span><span class="k">new</span> <span class="n">Good</span><span class="p">());</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>
@@ -163,17 +164,7 @@
         </a>
     </p>
 <h3 id="22-weak_ptr">2.2 weak_ptr</h3>
-<p>weak_ptr类 和 shared_ptr类 的成员变量相同。</p>
-<p>
-        <a data-fancybox="gallery" href="/images/cpp/weak_ptr.jpg">
-            <img class="mx-auto" alt="weak_ptr" src="/images/cpp/weak_ptr.jpg" />
-        </a>
-    </p>
-<p><strong>为什么需要 weak_ptr?</strong><br>
-因为 shared_ptr 是对象的强引用, 一旦发生循环引用,对象就无法析构, 所以 weak_ptr 出现就是为了<strong>解决循环引用</strong>的问题。<br>
-打个不恰当的比喻：weak_ptr就像寄生虫，shared_ptr就是宿主。</p>
-<p>weak_ptr 和 shared_ptr 内存结构相同(1 个原始对象指针 + ctrl_block_t 指针)；</p>
-<p><strong>不同之处在于：</strong></p>……
+<p>weak_ptr类 和 shared_ptr类 的成员变量相同。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/cpp/deep-in-smart-pointer-cpp/" target="_blank">阅读全文</a></p>
         </div>
     </article>

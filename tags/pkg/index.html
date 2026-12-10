@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <link rel="alternate" type="application/rss+xml" href="https://forrestsu.github.io/tags/pkg/index.xml" title="程序员的冷浪漫" />
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
@@ -139,18 +140,7 @@
         <div class="post-content">
             <p>包含各种使用场景的Go第三方列表。</p>
 <p>随着时间的推移，Go语言爱好者已经创建并共享了许多Go框架和库。这些库有不同的功能，从微服务开发到构建web应用程序!</p>
-<p>备注：在Go语言中我们都称第三方库为package（包）。</p>
-<h2 id="配置文件处理库">配置文件处理库</h2>
-<p>配置文件通常以各种格式编写，如JSON和YAML。Go有一个非常有用的包，它使读取和写入各种格式的配置文件成为小菜一碟。</p>
-<ul>
-<li>1、Viper：这是一个关于Go应用程序配置处理的完整解决方案，包括12-Factor应用程序。它作用在应用程序中，可以处理所有类型的配置文件和格式。
-可以读取JSON, TOML, YAML, HCL, .env, and Java properties等格式的配置文件。
-实时监控和重新加载配置文件
-读取环境变量
-地址：https://github.com/spf13/viper</li>
-</ul>
-<h2 id="命令行接口">命令行接口</h2>
-<p>对于构建命令行应用程序，Go有一个很棒的库，使其变得轻而易举。</p>……
+<p>备注：在Go语言中我们都称第三方库为package（包）。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/go/go-must-knowns-18-pkgs/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -200,60 +190,7 @@
 </ul>
 <blockquote>
 <p>go install github.com/kylelemons/godebug</p>
-</blockquote>
-<ul>
-<li>3 GoMock</li>
-</ul>
-<h2 id="2-调试工具">2 调试工具</h2>
-<ul>
-<li><a href="https://github.com/go-delve/delve">Delve</a> 源码调试工具
-安装：</li>
-</ul>
-<blockquote>
-<p>go install github.com/go-delve/delve/cmd/dlv@latest</p>
-</blockquote>
-<p>快速上手：</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
-</span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>$ dlv debug main.go
-</span></span><span style="display:flex;"><span>$ &gt; break main.main
-</span></span><span style="display:flex;"><span>$ &gt; <span style="color:#66d9ef">continue</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><h2 id="3-常用开发库">3 常用开发库</h2>
-<ul>
-<li>
-<p>1 <a href="https://github.com/julienschmidt/httprouter">http-router</a></p>
-<p>高性能、可扩展的HTTP路由</p>
-</li>
-<li>
-<p>2 <a href="https://github.com/mailru/easyjson">easyjson</a></p>
-<p>高性能的Json Marshaler, 适用于有schema的Json数据</p>
-</li>
-<li>
-<p>3 <a href="https://github.com/scylladb/go-set">set</a></p>
-<p>set集合数据结构，基于原生 map 实现</p>
-</li>
-</ul>
-<h2 id="4-测试框架">4 测试框架</h2>
-<ul>
-<li>
-<p>1 <a href="https://github.com/smartystreets/goconvey">goconvey</a></p>
-<p>简单易用的go测试框架，包含webUI</p>
-</li>
-<li>
-<p>2 <a href="https://github.com/stretchr/testify">testify</a></p>
-<p>在 go 中使用断言 assert</p>
-</li>
-<li>
-<p>wip&hellip;</p>
-</li>
-</ul>……
+</blockquote>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/go/golang-recommend-pkgs/" target="_blank">阅读全文</a></p>
         </div>
     </article>

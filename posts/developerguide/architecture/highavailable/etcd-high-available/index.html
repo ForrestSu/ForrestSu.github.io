@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
     
@@ -205,59 +206,59 @@ etcd 采用golang 编写，v3版本通信采用grpc API，即(HTTP2+protobuf);<b
 <p>那么现阶段，可以使用的有nokia/etcd-cpp-apiv3，使用etcd-cpp-apiv3和etcd进行通信。</p>
 <p><strong>编译</strong><br>
 etcd-cpp-apiv3 依赖 boost(v1.61.0)，cpprestsdk，grpc, protobuf，微软的cpprestsdk在centos没有安装包，需要先编译安装。</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#75715e">// reading a value
-</span></span></span><span style="display:flex;"><span>etcd<span style="color:#f92672">::</span>Client etcd(<span style="color:#e6db74">&#34;http://127.0.0.1:4001&#34;</span>);
-</span></span><span style="display:flex;"><span>pplx<span style="color:#f92672">::</span>task<span style="color:#f92672">&lt;</span>etcd<span style="color:#f92672">::</span>Response<span style="color:#f92672">&gt;</span> response_task <span style="color:#f92672">=</span> etcd.get(<span style="color:#e6db74">&#34;/test/key1&#34;</span>);
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">try</span>
-</span></span><span style="display:flex;"><span>{
-</span></span><span style="display:flex;"><span>    etcd<span style="color:#f92672">::</span>Response response <span style="color:#f92672">=</span> response_task.get(); <span style="color:#75715e">// can throw
-</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (response.is_ok())
-</span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>cout <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#34;successful read, value=&#34;</span> <span style="color:#f92672">&lt;&lt;</span> response.value().as_string();
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">else</span>
-</span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>cout <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#34;operation failed, details: &#34;</span> <span style="color:#f92672">&lt;&lt;</span> response.error_message();
-</span></span><span style="display:flex;"><span>}
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">catch</span> (std<span style="color:#f92672">::</span>ecxeption <span style="color:#66d9ef">const</span> <span style="color:#f92672">&amp;</span> ex)
-</span></span><span style="display:flex;"><span>{
-</span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>cerr <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#34;communication problem, details: &#34;</span> <span style="color:#f92672">&lt;&lt;</span> ex.what();
-</span></span><span style="display:flex;"><span>}
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="c1">// reading a value
+</span></span></span><span class="line"><span class="cl"><span class="n">etcd</span><span class="o">::</span><span class="n">Client</span> <span class="n">etcd</span><span class="p">(</span><span class="s">&#34;http://127.0.0.1:4001&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">pplx</span><span class="o">::</span><span class="n">task</span><span class="o">&lt;</span><span class="n">etcd</span><span class="o">::</span><span class="n">Response</span><span class="o">&gt;</span> <span class="n">response_task</span> <span class="o">=</span> <span class="n">etcd</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="s">&#34;/test/key1&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="k">try</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">etcd</span><span class="o">::</span><span class="n">Response</span> <span class="n">response</span> <span class="o">=</span> <span class="n">response_task</span><span class="p">.</span><span class="n">get</span><span class="p">();</span> <span class="c1">// can throw
+</span></span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="n">response</span><span class="p">.</span><span class="n">is_ok</span><span class="p">())</span>
+</span></span><span class="line"><span class="cl">    <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&#34;successful read, value=&#34;</span> <span class="o">&lt;&lt;</span> <span class="n">response</span><span class="p">.</span><span class="n">value</span><span class="p">().</span><span class="n">as_string</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="k">else</span>
+</span></span><span class="line"><span class="cl">    <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">&#34;operation failed, details: &#34;</span> <span class="o">&lt;&lt;</span> <span class="n">response</span><span class="p">.</span><span class="n">error_message</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="k">catch</span> <span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">ecxeption</span> <span class="k">const</span> <span class="o">&amp;</span> <span class="n">ex</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">std</span><span class="o">::</span><span class="n">cerr</span> <span class="o">&lt;&lt;</span> <span class="s">&#34;communication problem, details: &#34;</span> <span class="o">&lt;&lt;</span> <span class="n">ex</span><span class="p">.</span><span class="n">what</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>观察一个节点的状态：</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>  etcd<span style="color:#f92672">::</span>Watcher watcher(<span style="color:#e6db74">&#34;http://127.0.0.1:2379&#34;</span>, <span style="color:#e6db74">&#34;/test&#34;</span>, printResponse);
-</span></span><span style="display:flex;"><span>  etcd.set(<span style="color:#e6db74">&#34;/test/key&#34;</span>, <span style="color:#e6db74">&#34;42&#34;</span>); <span style="color:#75715e">/* print response will be called */</span>
-</span></span><span style="display:flex;"><span>  etcd.set(<span style="color:#e6db74">&#34;/test/key&#34;</span>, <span style="color:#e6db74">&#34;43&#34;</span>); <span style="color:#75715e">/* print response will be called */</span>
-</span></span><span style="display:flex;"><span>  watcher.Cancel();
-</span></span><span style="display:flex;"><span>  <span style="color:#75715e">/* print response will NOT be called, since watch is already cancelled */</span>
-</span></span><span style="display:flex;"><span>  etcd.set(<span style="color:#e6db74">&#34;/test/key&#34;</span>, <span style="color:#e6db74">&#34;43&#34;</span>); 
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl">  <span class="n">etcd</span><span class="o">::</span><span class="n">Watcher</span> <span class="n">watcher</span><span class="p">(</span><span class="s">&#34;http://127.0.0.1:2379&#34;</span><span class="p">,</span> <span class="s">&#34;/test&#34;</span><span class="p">,</span> <span class="n">printResponse</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="n">etcd</span><span class="p">.</span><span class="n">set</span><span class="p">(</span><span class="s">&#34;/test/key&#34;</span><span class="p">,</span> <span class="s">&#34;42&#34;</span><span class="p">);</span> <span class="cm">/* print response will be called */</span>
+</span></span><span class="line"><span class="cl">  <span class="n">etcd</span><span class="p">.</span><span class="n">set</span><span class="p">(</span><span class="s">&#34;/test/key&#34;</span><span class="p">,</span> <span class="s">&#34;43&#34;</span><span class="p">);</span> <span class="cm">/* print response will be called */</span>
+</span></span><span class="line"><span class="cl">  <span class="n">watcher</span><span class="p">.</span><span class="n">Cancel</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="cm">/* print response will NOT be called, since watch is already cancelled */</span>
+</span></span><span class="line"><span class="cl">  <span class="n">etcd</span><span class="p">.</span><span class="n">set</span><span class="p">(</span><span class="s">&#34;/test/key&#34;</span><span class="p">,</span> <span class="s">&#34;43&#34;</span><span class="p">);</span> 
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>优点:<br>

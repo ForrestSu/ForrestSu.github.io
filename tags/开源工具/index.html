@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <link rel="alternate" type="application/rss+xml" href="https://forrestsu.github.io/tags/%E5%BC%80%E6%BA%90%E5%B7%A5%E5%85%B7/index.xml" title="程序员的冷浪漫" />
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
@@ -138,27 +139,7 @@
 
         <div class="post-content">
             <h3 id="preface">Preface</h3>
-<p>最近趁上一个工作任务刚结束，新的任务还在规划中，难得清闲几天，可以抽点时间来看下 Linus 大神在2005年写的 git，为了简单，理解git 的原理，我们可以 checkout 刚开始的版本 比如hash为 <code>79517a067</code>。 这个版本总代码量只有1491 行。</p>
-<p>
-        <a data-fancybox="gallery" href="/images/git/source-79517a067.png">
-            <img class="mx-auto" alt="source-79517a067" src="/images/git/source-79517a067.png" />
-        </a>
-    </p>
-<h3 id="compile">Compile</h3>
-<p>依赖包：libssl-dev、zlib
-修改编译选项：Makefile中LIBS 增加  -lcrypto
-编译完之后会生成可执行文件：
-update-cache show-diff init-db write-tree read-tree commit-tree    cat-file fsck-cache checkout-cache</p>
-<h3 id="analysis">Analysis</h3>
-<p>1 init-db  初始化工作目录： 在当前路径下创建目录，</p>
-<pre tabindex="0"><code>.dircache
-└── objects
-    ├── 00
-    ├── 01
-    ├── ...(255 dirs)
-    ├── fe
-    └── ff
-</code></pre><p>2 update-cache</p>……
+<p>最近趁上一个工作任务刚结束，新的任务还在规划中，难得清闲几天，可以抽点时间来看下 Linus 大神在2005年写的 git，为了简单，理解git 的原理，我们可以 checkout 刚开始的版本 比如hash为 <code>79517a067</code>。 这个版本总代码量只有1491 行。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/git/git-%E6%BA%90%E7%A0%81%E5%AD%A6%E4%B9%A0/" target="_blank">阅读全文</a></p>
         </div>
     </article>

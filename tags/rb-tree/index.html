@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <link rel="alternate" type="application/rss+xml" href="https://forrestsu.github.io/tags/rb-tree/index.xml" title="程序员的冷浪漫" />
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
@@ -144,15 +145,7 @@
 <li>BST 的查询复杂度取决于树的高度, 树的高度即最大比较次数。</li>
 <li>一棵具有 N 个 node 的 BST 树高(height)取值范围为：<code>logN ≤ height ≤ N</code></li>
 </ul>
-<p>因此，BST越平衡，在树中查找的时间就越短，连带地插入，删除也会变得效率更高。</p>
-<h2 id="红黑树的特征">红黑树的特征</h2>
-<p>红黑树（RBT）是节点涂了「颜色」的二分搜索树（BST），借助<code>颜色控制</code>，能够保证在 RBT 中，最长路径(path)不会超过最短路径的2倍（若最短的路径是5，最长的路径至多只能是10），如此，RBT便能够近似地视为平衡，如下图：</p>
-<p>
-        <a data-fancybox="gallery" href="/images/red-black-tree.png">
-            <img class="mx-auto" alt="rb-tree" src="/images/red-black-tree.png" />
-        </a>
-    </p>
-<p>上图：最短的path为3（最右路径：26-41-47），其余路径最长只能是6（最左路径：26-17-14-10-7-3）。若遮住NIL和颜色，此即为BST。</p>……
+<p>因此，BST越平衡，在树中查找的时间就越短，连带地插入，删除也会变得效率更高。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/algorithm/red-black-tree-01/" target="_blank">阅读全文</a></p>
         </div>
     </article>

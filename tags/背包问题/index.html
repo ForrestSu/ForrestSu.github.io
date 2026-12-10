@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <link rel="alternate" type="application/rss+xml" href="https://forrestsu.github.io/tags/%E8%83%8C%E5%8C%85%E9%97%AE%E9%A2%98/index.xml" title="程序员的冷浪漫" />
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
@@ -141,22 +142,7 @@
 <p>01背包容量为V，在求能装入物品的获得最大价值dp[V]时，有一个常数优化。<em>（也适用于恰好装满容量为V的01背包问题）</em>
 <code>说明:大写字母V表示背包的容量。</code></p>
 <h2 id="关于一个常数优化的问题">关于一个常数优化的问题</h2>
-<p>前提：如果我们最后只想计算出dp[V]的值，根据动归方程：</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c++" data-lang="c++"><span style="display:flex;"><span> dp[v]<span style="color:#f92672">=</span>max(dp[v], dp[v<span style="color:#f92672">-</span>ci]<span style="color:#f92672">+</span>wi);<span style="color:#75715e">//i表示第i个物品
-</span></span></span></code></pre></td></tr></table>
-</div>
-</div><p>当计算到第n个物品时，我们只需要知道dp[V-c<code>n</code>]的值是多少，也就是说计算第n-1个物品的时候，正常for循环下标 v 应该递减至第n-1件物品的cost，但是下一步得到答案只需要知道dp[V-c<code>n</code>]，我们一旦到达下标 V-c<code>n</code>，即可提前中止当前(n-1物品的)循环。</p>
-<p>也就是说，当处理第i个物品时只需要循环到：
-
-        <a data-fancybox="gallery" href="/images/formula-pack.png">
-            <img class="mx-auto" alt="formula-pack" src="/images/formula-pack.png" />
-        </a>
-    </p>……
+<p>前提：如果我们最后只想计算出dp[V]的值，根据动归方程：</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/algorithm/%E8%83%8C%E5%8C%85%E4%B9%9D%E8%AE%B201-%E5%85%B3%E4%BA%8E%E5%B8%B8%E6%95%B0%E7%9A%84%E4%BC%98%E5%8C%96/" target="_blank">阅读全文</a></p>
         </div>
     </article>

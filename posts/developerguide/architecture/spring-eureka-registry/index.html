@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
     
@@ -214,18 +215,18 @@ Eureka Server 会存储该服务的信息 (Eureka Server 内部有二层缓存�
 默认情况下，如果 Eureka Server 在 90 秒内没有收到 Eureka Client 的续约，Server 端会将实例从其注册表中删除（超时时间可配置）。</p>
 </blockquote>
 <p><strong>服务续约的两个重要属性</strong></p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 服务续约任务的调用间隔时间，默认为30秒  </span>
-</span></span><span style="display:flex;"><span>eureka.instance.lease-renewal-interval-in-seconds<span style="color:#f92672">=</span><span style="color:#ae81ff">30</span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 服务失效的时间，默认为90秒。</span>
-</span></span><span style="display:flex;"><span>eureka.instance.lease-expiration-duration-in-seconds<span style="color:#f92672">=</span><span style="color:#ae81ff">90</span>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="c1"># 服务续约任务的调用间隔时间，默认为30秒  </span>
+</span></span><span class="line"><span class="cl">eureka.instance.lease-renewal-interval-in-seconds<span class="o">=</span><span class="m">30</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 服务失效的时间，默认为90秒。</span>
+</span></span><span class="line"><span class="cl">eureka.instance.lease-expiration-duration-in-seconds<span class="o">=</span><span class="m">90</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div></li>
@@ -248,18 +249,18 @@ Eureka Server 会存储该服务的信息 (Eureka Server 内部有二层缓存�
 该注册列表信息定期（每30秒钟）更新一次。每次返回注册列表信息可能与 Eureka Client 的缓存信息不同，Eureka Client 自动处理。</p>
 </blockquote>
 <p>获取服务是服务消费者的基础，两个重要参数需要注意：</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 启用服务消费者从注册中心拉取服务列表的功能</span>
-</span></span><span style="display:flex;"><span>eureka.client.fetch-registry<span style="color:#f92672">=</span>true
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># 设置服务消费者从注册中心拉取服务列表的间隔</span>
-</span></span><span style="display:flex;"><span>eureka.client.registry-fetch-interval-seconds<span style="color:#f92672">=</span><span style="color:#ae81ff">30</span>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="c1"># 启用服务消费者从注册中心拉取服务列表的功能</span>
+</span></span><span class="line"><span class="cl">eureka.client.fetch-registry<span class="o">=</span><span class="nb">true</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 设置服务消费者从注册中心拉取服务列表的间隔</span>
+</span></span><span class="line"><span class="cl">eureka.client.registry-fetch-interval-seconds<span class="o">=</span><span class="m">30</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div></li>
@@ -287,12 +288,12 @@ Eureka Server 会存储该服务的信息 (Eureka Server 内部有二层缓存�
 当 Eureka 捕获到大量的心跳失败时，则认为可能是网络问题，进入自我保护机制；当客户端心跳恢复时，Eureka 会自动退出自我保护机制。</p>
 <p>如果在保护期内刚好这个服务提供者非正常下线了，此时服务消费者就会拿到一个无效的服务实例，即会调用失败。对于这个问题需要服务消费者端要有一些容错机制，如重试，断路器等。</p>
 <p>通过在 Eureka Server 配置如下参数，开启或者关闭保护机制，生产环境建议打开：</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>eureka.server.enable-self-preservation<span style="color:#f92672">=</span>true
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">eureka.server.enable-self-preservation<span class="o">=</span><span class="nb">true</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="3-eureka-集群原理">3 Eureka 集群原理</h2>

@@ -18,7 +18,7 @@
 				<link>https://forrestsu.github.io/posts/developerguide/go/go-cmp/</link>
 				<pubDate>Thu, 25 Nov 2021 17:28:06 +0800</pubDate>
 				<guid>https://forrestsu.github.io/posts/developerguide/go/go-cmp/</guid>
-				<description>&lt;h2 id=&#34;简介&#34;&gt;简介&lt;/h2&gt;&#xA;&lt;p&gt;我们经常有深度比较两个 Object 是否相等的场景，比如：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;1 如服务重构，新旧服务回包对比；&lt;/li&gt;&#xA;&lt;li&gt;2 单测验证实际的返回值，标准库提供了 reflect.DeepEqual；&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;但是相对的，reflect.DeepEqual不够灵活，无法提供选项实现我们想要的行为，例如允许浮点数误差。所以今天的主角 &lt;a href=&#34;https://github.com/google/go-cmp/&#34;&gt;go-cmp&lt;/a&gt; 登场了。&#xA;go-cmp 是 Google 开源的比较库，它提供了丰富的选项。最初定位是用在测试中。&lt;/p&gt;&#xA;&lt;h2 id=&#34;1-快速使用&#34;&gt;1 快速使用&lt;/h2&gt;&#xA;&lt;p&gt;先安装：&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;go get -u github.com/google/go-cmp/cmp&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;equal&#34;&gt;Equal&lt;/h2&gt;&#xA;&lt;h2 id=&#34;diff&#34;&gt;Diff&lt;/h2&gt;&#xA;&lt;h2 id=&#34;总结&#34;&gt;总结&lt;/h2&gt;&#xA;&lt;p&gt;go-cmp 非常适合对两个同类型的值进行比较。源码中大量使用熟知的 Option 模式，提供给使用者简洁、一致的接口。这种设计思想也值得我们学习、借鉴。本文介绍了这是go-cmp的一部分内容，还有一些特性如过滤器感兴趣可自行探索。&lt;/p&gt;</description>
+				<description>&lt;h2 id=&#34;简介&#34;&gt;简介&lt;/h2&gt;&#xA;&lt;p&gt;我们经常有深度比较两个 Object 是否相等的场景，比如：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;1 如服务重构，新旧服务回包对比；&lt;/li&gt;&#xA;&lt;li&gt;2 单测验证实际的返回值，标准库提供了 reflect.DeepEqual；&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;但是相对的，reflect.DeepEqual不够灵活，无法提供选项实现我们想要的行为，例如允许浮点数误差。所以今天的主角 &lt;a href=&#34;https://github.com/google/go-cmp/&#34;&gt;go-cmp&lt;/a&gt; 登场了。&#xA;go-cmp 是 Google 开源的比较库，它提供了丰富的选项。最初定位是用在测试中。&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

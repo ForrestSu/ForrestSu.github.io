@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <link rel="alternate" type="application/rss+xml" href="https://forrestsu.github.io/tags/future/index.xml" title="程序员的冷浪漫" />
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
@@ -141,17 +142,7 @@
 <p>AI时代，人关注产品、架构的设计与决策；过去大量的low-level的工作（编码、配置、问题定位等），逐步由 AI 接管。</p>
 <h2 id="当下关键的事">当下关键的事</h2>
 <p>搭建个人<code>AI分身</code>, 将自己日常高频的事委托给 AI, 逐步释放自己的时间。</p>
-<p><strong>关于<code>AI分身</code>的搭建：</strong></p>
-<p>1 知识库： 基于团队知识库
-2 技能市场：打通内部各个系统（比如 mcp 方式）
-3 日常运营：支持问题排查、SQL跑数分析
-4 汇报看板： 观测大盘指标，系统的自优化
-5 全局视角：跟进掌握团队成员，每周完成的事</p>
-<h2 id="ai数字人-更进一步">AI数字人 （更进一步）</h2>
-<p>第一步我们打造了 AI分身，更近一步，打造AI数字人。</p>
-<p><strong>AI数字人：</strong>
-1 阅读新闻资讯，行业动态
-2 以你的角色，做知识分享</p>……
+<p><strong>关于<code>AI分身</code>的搭建：</strong></p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/ai/ai-%E6%97%B6%E4%BB%A3%E7%9A%84%E6%80%9D%E8%80%83/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -187,15 +178,7 @@
 <h2 id="1-preface">1 Preface</h2>
 <p>Seastar (f-p-c) 属于Reactive编程的一个子集。<br>
 Seastar的性能源自 sharded，cooperative，non-blocking的微任务调度设计，
-而 f-p-c 是将 task 送入调度程序的一种更友好的方式。</p>
-<p>Seastar 引入了 <a href="https://en.wikipedia.org/wiki/Futures_and_promises">future/promise</a>, 把面向 callback 编程变成了面向future/promise编程，
-将以前的回调代码包装在 lambda_task 中，然后交给future调度。</p>
-<ul>
-<li>future 是一个 value ；</li>
-<li>promise 是一个函数，本质是返回 value 的异步函数;</li>
-<li>promise 写入 value 的过程又称为<em>解决、履行或绑定它</em>。</li>
-</ul>
-<p>具体来说，当区分用法时，future 是变量的只读占位符视图，而 promise 是可写的单一赋值设置未来 value 的容器。</p>……
+而 f-p-c 是将 task 送入调度程序的一种更友好的方式。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/architecture/archi-seastar/seastar-future-promise/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -236,15 +219,7 @@ Seastar的性能源自 sharded，cooperative，non-blocking的微任务调度设
 <p>线程 A 将会调用 one() 方法
 线程 B 将会调用 two() 方法
 线程 C 将会调用 three() 方法
-请设计修改程序，以确保 two() 方法在 one() 方法之后被执行，three() 方法在 two() 方法之后被执行。</p>
-<p>来源：力扣（LeetCode）
-链接：https://leetcode-cn.com/problems/print-in-order
-著作权归领扣网络所有。商业转载请联系官方授权，非商业转载请注明出处。</p>
-<p><a href="https://leetcode-cn.com/problems/print-in-order/">1114. 按序打印</a></p>
-<h2 id="2-考点">2 考点</h2>
-<p>着重考察多线程的并发控制。</p>
-<h2 id="3-solution">3 Solution</h2>
-<p>下面主要使用 C++ 来实现。</p>……
+请设计修改程序，以确保 two() 方法在 one() 方法之后被执行，three() 方法在 two() 方法之后被执行。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/algorithm/leetcode/%E5%A4%9A%E7%BA%BF%E7%A8%8B1114-%E6%8C%89%E5%BA%8F%E6%89%93%E5%8D%B0/" target="_blank">阅读全文</a></p>
         </div>
     </article>

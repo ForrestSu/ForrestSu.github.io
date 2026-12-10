@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
     
@@ -174,121 +175,121 @@
 <ul>
 <li>1 双 dict 缓存代码如下：</li>
 </ul>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-lua" data-lang="lua"><span style="display:flex;"><span><span style="color:#75715e">-- 请求包缓存 &lt;业务ID, number&gt;</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">local</span> tranId2IdRequest <span style="color:#f92672">=</span> {}
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">cacheRequest</span>(tid, valueId)
-</span></span><span style="display:flex;"><span>    tranId2IdRequest[tid] <span style="color:#f92672">=</span> valueId
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">end</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">findRequestId</span>(tid)
-</span></span><span style="display:flex;"><span>    id <span style="color:#f92672">=</span> tranId2IdRequest[tid]
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> id <span style="color:#f92672">==</span> <span style="color:#66d9ef">nil</span> <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">end</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> id
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">end</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 应答包缓存 &lt;业务ID, number&gt;</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">local</span> tranId2idResp <span style="color:#f92672">=</span> {}
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">cacheResp</span>(tid, valueId)
-</span></span><span style="display:flex;"><span>    tranId2idResp[tid] <span style="color:#f92672">=</span> valueId
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">end</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">findRespId</span>(tid)
-</span></span><span style="display:flex;"><span>    id <span style="color:#f92672">=</span> tranId2idResp[tid]
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> id <span style="color:#f92672">==</span> <span style="color:#66d9ef">nil</span> <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">end</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> id
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">end</span>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="c1">-- 请求包缓存 &lt;业务ID, number&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="kd">local</span> <span class="n">tranId2IdRequest</span> <span class="o">=</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="cl"><span class="kr">function</span> <span class="nf">cacheRequest</span><span class="p">(</span><span class="n">tid</span><span class="p">,</span> <span class="n">valueId</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">tranId2IdRequest</span><span class="p">[</span><span class="n">tid</span><span class="p">]</span> <span class="o">=</span> <span class="n">valueId</span>
+</span></span><span class="line"><span class="cl"><span class="kr">end</span>
+</span></span><span class="line"><span class="cl"><span class="kr">function</span> <span class="nf">findRequestId</span><span class="p">(</span><span class="n">tid</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">id</span> <span class="o">=</span> <span class="n">tranId2IdRequest</span><span class="p">[</span><span class="n">tid</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">if</span> <span class="n">id</span> <span class="o">==</span> <span class="kc">nil</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="cl">        <span class="kr">return</span> <span class="o">-</span><span class="mi">1</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">end</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">return</span> <span class="n">id</span>
+</span></span><span class="line"><span class="cl"><span class="kr">end</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">-- 应答包缓存 &lt;业务ID, number&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="kd">local</span> <span class="n">tranId2idResp</span> <span class="o">=</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="cl"><span class="kr">function</span> <span class="nf">cacheResp</span><span class="p">(</span><span class="n">tid</span><span class="p">,</span> <span class="n">valueId</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">tranId2idResp</span><span class="p">[</span><span class="n">tid</span><span class="p">]</span> <span class="o">=</span> <span class="n">valueId</span>
+</span></span><span class="line"><span class="cl"><span class="kr">end</span>
+</span></span><span class="line"><span class="cl"><span class="kr">function</span> <span class="nf">findRespId</span><span class="p">(</span><span class="n">tid</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">id</span> <span class="o">=</span> <span class="n">tranId2idResp</span><span class="p">[</span><span class="n">tid</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">if</span> <span class="n">id</span> <span class="o">==</span> <span class="kc">nil</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="cl">        <span class="kr">return</span> <span class="o">-</span><span class="mi">1</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">end</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">return</span> <span class="n">id</span>
+</span></span><span class="line"><span class="cl"><span class="kr">end</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><ul>
 <li>2 调用入口：</li>
 </ul>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-lua" data-lang="lua"><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">show_refId_ink</span>(is_req_packet, pinfo, seq, tree_node)
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">local</span> ref_id
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> is_req_packet <span style="color:#66d9ef">then</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e">-- 为了保证每个报文的唯一性(一定程度上)，故采用(port + req编号)作为transactionId</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">local</span> tid <span style="color:#f92672">=</span> (pinfo.src_port <span style="color:#f92672">..</span> <span style="color:#e6db74">&#34;_&#34;</span> <span style="color:#f92672">..</span> seq)
-</span></span><span style="display:flex;"><span>        cacheRequest(tid, pinfo.number)
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e">-- 为什么生效了? 请参照下面的链接:</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e">-- https://ask.wireshark.org/question/1345/how-to-write-to-previous-packet-pinfo/</span>
-</span></span><span style="display:flex;"><span>        ref_id <span style="color:#f92672">=</span> findRespId(tid)
-</span></span><span style="display:flex;"><span>        tree_node:add(fields.ref_rsp, ref_id)
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">else</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">local</span> tid <span style="color:#f92672">=</span> (pinfo.dst_port <span style="color:#f92672">..</span> <span style="color:#e6db74">&#34;_&#34;</span> <span style="color:#f92672">..</span> seq)
-</span></span><span style="display:flex;"><span>        cacheResp(tid, pinfo.number)
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e">-- 查询请求cache</span>
-</span></span><span style="display:flex;"><span>        ref_id <span style="color:#f92672">=</span> findRequestId(tid)
-</span></span><span style="display:flex;"><span>        tree_node:add(fields.ref_req, ref_id)
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">end</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> ref_id
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">end</span>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="kr">function</span> <span class="nf">show_refId_ink</span><span class="p">(</span><span class="n">is_req_packet</span><span class="p">,</span> <span class="n">pinfo</span><span class="p">,</span> <span class="n">seq</span><span class="p">,</span> <span class="n">tree_node</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">local</span> <span class="n">ref_id</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">if</span> <span class="n">is_req_packet</span> <span class="kr">then</span>
+</span></span><span class="line"><span class="cl">        <span class="c1">-- 为了保证每个报文的唯一性(一定程度上)，故采用(port + req编号)作为transactionId</span>
+</span></span><span class="line"><span class="cl">        <span class="kd">local</span> <span class="n">tid</span> <span class="o">=</span> <span class="p">(</span><span class="n">pinfo.src_port</span> <span class="o">..</span> <span class="s2">&#34;_&#34;</span> <span class="o">..</span> <span class="n">seq</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">cacheRequest</span><span class="p">(</span><span class="n">tid</span><span class="p">,</span> <span class="n">pinfo.number</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="c1">-- 为什么生效了? 请参照下面的链接:</span>
+</span></span><span class="line"><span class="cl">        <span class="c1">-- https://ask.wireshark.org/question/1345/how-to-write-to-previous-packet-pinfo/</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ref_id</span> <span class="o">=</span> <span class="n">findRespId</span><span class="p">(</span><span class="n">tid</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">tree_node</span><span class="p">:</span><span class="n">add</span><span class="p">(</span><span class="n">fields.ref_rsp</span><span class="p">,</span> <span class="n">ref_id</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">else</span>
+</span></span><span class="line"><span class="cl">        <span class="kd">local</span> <span class="n">tid</span> <span class="o">=</span> <span class="p">(</span><span class="n">pinfo.dst_port</span> <span class="o">..</span> <span class="s2">&#34;_&#34;</span> <span class="o">..</span> <span class="n">seq</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">cacheResp</span><span class="p">(</span><span class="n">tid</span><span class="p">,</span> <span class="n">pinfo.number</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="c1">-- 查询请求cache</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ref_id</span> <span class="o">=</span> <span class="n">findRequestId</span><span class="p">(</span><span class="n">tid</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">tree_node</span><span class="p">:</span><span class="n">add</span><span class="p">(</span><span class="n">fields.ref_req</span><span class="p">,</span> <span class="n">ref_id</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">end</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">return</span> <span class="n">ref_id</span>
+</span></span><span class="line"><span class="cl"><span class="kr">end</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><ul>
 <li>3 定义2个 framenum 字段</li>
 </ul>
 <p>这两个字段具有超链接功能，可以跳转到指定的<code>frame.number</code>。</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-lua" data-lang="lua"><span style="display:flex;"><span>fields.ref_req <span style="color:#f92672">=</span> ProtoField.framenum(NAME <span style="color:#f92672">..</span> <span style="color:#e6db74">&#34;.seq_num&#34;</span>, <span style="color:#e6db74">&#34;Request frame&#34;</span>, base.NONE, frametype.REQUEST)
-</span></span><span style="display:flex;"><span>fields.ref_rsp <span style="color:#f92672">=</span> ProtoField.framenum(NAME <span style="color:#f92672">..</span> <span style="color:#e6db74">&#34;.seq_num&#34;</span>, <span style="color:#e6db74">&#34;Response frame&#34;</span>, base.NONE, frametype.RESPONSE)
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="n">fields.ref_req</span> <span class="o">=</span> <span class="n">ProtoField.framenum</span><span class="p">(</span><span class="n">NAME</span> <span class="o">..</span> <span class="s2">&#34;.seq_num&#34;</span><span class="p">,</span> <span class="s2">&#34;Request frame&#34;</span><span class="p">,</span> <span class="n">base.NONE</span><span class="p">,</span> <span class="n">frametype.REQUEST</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">fields.ref_rsp</span> <span class="o">=</span> <span class="n">ProtoField.framenum</span><span class="p">(</span><span class="n">NAME</span> <span class="o">..</span> <span class="s2">&#34;.seq_num&#34;</span><span class="p">,</span> <span class="s2">&#34;Response frame&#34;</span><span class="p">,</span> <span class="n">base.NONE</span><span class="p">,</span> <span class="n">frametype.RESPONSE</span><span class="p">)</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="总结">总结</h2>

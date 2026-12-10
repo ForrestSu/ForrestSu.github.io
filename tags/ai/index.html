@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <link rel="alternate" type="application/rss+xml" href="https://forrestsu.github.io/tags/ai/index.xml" title="程序员的冷浪漫" />
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
@@ -139,54 +140,7 @@
         <div class="post-content">
             <blockquote>
 <p>承接《AI 时代的思考》：先搭建 <code>AI分身</code> 接手自己的高频工作，再打造对外的 <code>AI数字人</code>。要逐步达成这个目标，需要补的知识可以归成三类：一套底层能力（上下文工程 + 评估）、五个模块各自的专项知识，以及问题定义、决策、组织设计这类非技术能力。</p>
-</blockquote>
-<h2 id="一底层能力先学后面每个模块都会用到">一、底层能力（先学，后面每个模块都会用到）</h2>
-<ol>
-<li><strong>大模型的基本特性</strong>：token 与上下文窗口、模型为什么会编造内容（幻觉）、不同模型在能力 / 速度 / 成本上的取舍。不需要懂训练原理，但要清楚模型擅长什么、不擅长什么。</li>
-<li><strong>上下文工程（Context Engineering）</strong>：比提示词技巧更重要。核心是在合适的时机，把合适的信息放进上下文，比如系统规则、检索到的知识、工具返回的结果、记忆。AI分身好不好用，八成取决于这一点。</li>
-<li><strong>Agent 的基本形态</strong>：工具调用、“思考—行动—观察”循环（ReAct）、先规划后执行（Plan-Execute）、主 Agent 调度子 Agent、什么时候需要人来确认（Human-in-the-loop）。</li>
-<li><strong>评估（Evals）</strong>：最容易被忽略的一项。没有评估，“系统自优化”就无从谈起。要学会建一组标准问答作为测试集，用模型给答案打分（LLM-as-judge），量化“分身答对了几成”。</li>
-</ol>
-<h2 id="二ai分身五个模块的专项知识">二、AI分身五个模块的专项知识</h2>
-<h3 id="1-知识库">1. 知识库</h3>
-<ul>
-<li>RAG 的基本原理：文档切块、向量化（embedding）、召回、重排序。</li>
-<li><strong>知识结构化与治理</strong>：比技术本身更难。知识怎么分类（术语、决策、规则、排障手册），怎么标注可信度，怎么发现过时内容，谁负责维护。团队现有的知识库体系（AGENTS.md 索引 + KO 分类）就是很好的实践样本。</li>
-<li>让知识自己长出来：日常排障、需求迭代结束时，把经验自动回写进知识库。</li>
-</ul>
-<h3 id="2-技能市场打通内部系统">2. 技能市场（打通内部系统）</h3>
-<ul>
-<li><strong>MCP 协议</strong>：三类能力（tools / resources / prompts）、几种连接方式、鉴权方式。</li>
-<li><strong>Skill 的设计</strong>：一个技能怎么写，才能让 AI 在需要时调用、并且调用得对。包括工具粒度怎么切、描述怎么写，以及按需加载、避免一次塞满上下文（渐进式披露）。</li>
-<li><strong>安全</strong>：最小权限、只读还是可写、操作审计，以及提示词注入（例如 AI 读到一篇恶意文档后被诱导去执行操作）。打通的系统越多，这一项越关键。</li>
-</ul>
-<h3 id="3-日常运营问题排查sql-跑数">3. 日常运营（问题排查、SQL 跑数）</h3>
-<ul>
-<li><strong>Text-to-SQL</strong>：难点不在模型，而在“语义层”，也就是表结构说明、字段含义、指标口径。先把口径定义清楚并写成文档。</li>
-<li><strong>排障 SOP 化</strong>：把脑子里的排查思路写成“症状 → 可能根因 → 验证步骤”，AI 才能照着执行。</li>
-<li>可观测性基础：日志、指标、链路追踪各自怎么用，才能把可观测平台的数据交给 AI 分析。</li>
-</ul>
-<h3 id="4-汇报看板大盘指标系统自优化">4. 汇报看板（大盘指标、系统自优化）</h3>
-<ul>
-<li><strong>指标体系设计</strong>：北极星指标、指标拆解树、统一口径。这属于业务知识，不是 AI 知识。</li>
-<li>异常检测的基本方法：同比、环比、阈值，以及简单的统计方法。</li>
-<li><strong>定时运行的 Agent</strong>：自动化调度、产出固定格式的周报或日报。</li>
-<li>“自优化”的闭环：系统发现问题 → 提出建议 → 人确认 → 执行 → 再评估。先设计好人在哪个环节把关，不要一开始就追求全自动。</li>
-</ul>
-<h3 id="5-全局视角掌握团队成员每周完成的事">5. 全局视角（掌握团队成员每周完成的事）</h3>
-<ul>
-<li>多数据源聚合：git 提交、需求单、MR、文档，按人、按项目归纳总结。</li>
-<li><strong>管理层面</strong>：定位应该是“帮团队看见进展、及时发现卡点”，而不是“监控”。要学透明度、团队信任，以及怎么和目标管理（OKR）、一对一沟通结合起来。</li>
-</ul>
-<h2 id="三ai数字人">三、AI数字人</h2>
-<ul>
-<li><strong>信息获取流水线</strong>：信息源筛选（RSS、公众号、X 等）、去重、按主题聚类、判断重要程度。</li>
-<li><strong>人格与风格建模</strong>：用自己的历史文章作为样例，让 AI 学会自己的观点和表达风格；再配一个长期记忆系统，记住立场和过往观点。</li>
-<li><strong>内容生产与分发</strong>：写作结构、排版发布（如公众号），以及多模态内容（语音合成 TTS、数字人视频）。</li>
-<li><strong>边界与伦理</strong>：内容标明是 AI 生成的，以自己名义发表的观点由自己审核，防止 AI 替自己说出没有的立场。</li>
-</ul>
-<h2 id="四未来的事人要做的事">四、未来的事：人要做的事</h2>
-<p>AI 发展再快，下面这些能力只能由人自己练：</p>……
+</blockquote>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/ai/ai-%E6%97%B6%E4%BB%A3%E7%9A%84%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -220,17 +174,7 @@
 <p>AI时代，人关注产品、架构的设计与决策；过去大量的low-level的工作（编码、配置、问题定位等），逐步由 AI 接管。</p>
 <h2 id="当下关键的事">当下关键的事</h2>
 <p>搭建个人<code>AI分身</code>, 将自己日常高频的事委托给 AI, 逐步释放自己的时间。</p>
-<p><strong>关于<code>AI分身</code>的搭建：</strong></p>
-<p>1 知识库： 基于团队知识库
-2 技能市场：打通内部各个系统（比如 mcp 方式）
-3 日常运营：支持问题排查、SQL跑数分析
-4 汇报看板： 观测大盘指标，系统的自优化
-5 全局视角：跟进掌握团队成员，每周完成的事</p>
-<h2 id="ai数字人-更进一步">AI数字人 （更进一步）</h2>
-<p>第一步我们打造了 AI分身，更近一步，打造AI数字人。</p>
-<p><strong>AI数字人：</strong>
-1 阅读新闻资讯，行业动态
-2 以你的角色，做知识分享</p>……
+<p><strong>关于<code>AI分身</code>的搭建：</strong></p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/ai/ai-%E6%97%B6%E4%BB%A3%E7%9A%84%E6%80%9D%E8%80%83/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -261,8 +205,7 @@
 
         <div class="post-content">
             <h2 id="什么是规范驱动开发-spec-driven-development-sdd">什么是规范驱动开发 (Spec-Driven Development, SDD)</h2>
-<p>规范驱动开发（SDD）是一种专门为 <strong>AI 辅助编程（AI-Native Engineering）</strong> 打造的软件开发方法论。在传统的开发中，人类开发者直接编写代码；而在 SDD 模式下，<strong>人类的角色转变为“系统架构师”和“产品经理”</strong>，主要负责编写和维护结构化的需求规范（Spec），然后由 AI 智能体（如 Claude Code）根据规范自动生成执行计划、拆解任务并最终编写和测试代码。</p>
-<p>SDD 的核心理念是：<strong>规范（Spec）即唯一的真实数据源（Single Source of Truth）。</strong> 只要规范定义得足够清晰、边界足够明确，AI 就能高效、准确地交付高质量的代码，从而大幅减少 AI 的“幻觉”和代码返工。</p>……
+<p>规范驱动开发（SDD）是一种专门为 <strong>AI 辅助编程（AI-Native Engineering）</strong> 打造的软件开发方法论。在传统的开发中，人类开发者直接编写代码；而在 SDD 模式下，<strong>人类的角色转变为“系统架构师”和“产品经理”</strong>，主要负责编写和维护结构化的需求规范（Spec），然后由 AI 智能体（如 Claude Code）根据规范自动生成执行计划、拆解任务并最终编写和测试代码。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/ai/ai-%E8%A7%84%E8%8C%83%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91-sdd/" target="_blank">阅读全文</a></p>
         </div>
     </article>

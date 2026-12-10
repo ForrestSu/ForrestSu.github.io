@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <link rel="alternate" type="application/rss+xml" href="https://forrestsu.github.io/tags/set/index.xml" title="程序员的冷浪漫" />
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
@@ -143,17 +144,7 @@
 <p>多个集合，计算交集，哪种计算方法最高效？</p>
 </blockquote>
 <p>假定集合采用 <strong>HashMap</strong> 来实现，那么每次查询的时间复杂度为 <code>O(1)</code></p>
-<p>考虑最简单的情况，假定有2个集合A和B，A 的元素个数为2, B 的元素个数为10。</p>
-<p>计算A和B的交集有 2 个方案：<br>
-方案一：先遍历A，在B中查找是否存在，时间复杂度为 2*O(1)<br>
-方案二：时间复杂度为 10*O(1)</p>
-<p><strong>于是得出结论：</strong></p>
-<blockquote>
-<p>每次遍历最小的集合去计算交集，总的时间复杂度最小。</p>
-</blockquote>
-<h2 id="2-寻找已有的轮子">2 寻找已有的轮子</h2>
-<p>由于 go 标准库，并不提供 set 数据结构；先尝试用 google 搜索，fatih/set 出镜率比较高。
-于是简单看了下交集实现：<em>先求 2 遍并集(Union)</em>，真是简单粗暴，果断弃之。(PS 目前这个库已Archive，也不再维护了)</p>……
+<p>考虑最简单的情况，假定有2个集合A和B，A 的元素个数为2, B 的元素个数为10。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/algorithm/data-structure/intersection-of-multi-sets/" target="_blank">阅读全文</a></p>
         </div>
     </article>

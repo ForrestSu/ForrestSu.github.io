@@ -39,6 +39,7 @@
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
+    <link rel="stylesheet" href='/css/syntax.css'>
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
     
@@ -159,14 +160,14 @@
 <h2 id="解决办法">解决办法</h2>
 <p>通过 goolge 找到了如下一篇文章，<a href="https://stackoverflow.com/questions/35221316/wireshark-lua-stringbyte-error/35249289">wireshark-lua-stringbyte-error</a>
 不应该使用 <code>tvb_range:string()</code> 这个方法默认是带字符集转换的，要想将原始的bytes转为 lua string，需要使用<code>raw</code>方法。</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
-<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
-</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
 </span></code></pre></td>
-<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-lua" data-lang="lua"><span style="display:flex;"><span><span style="color:#75715e">-- local lua_str = tvb_range:string()</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">local</span> lua_str <span style="color:#f92672">=</span> tvb_range:raw(tvb_range:offset(), tvb_range:len())
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-lua" data-lang="lua"><span class="line"><span class="cl"><span class="c1">-- local lua_str = tvb_range:string()</span>
+</span></span><span class="line"><span class="cl"><span class="kd">local</span> <span class="n">lua_str</span> <span class="o">=</span> <span class="n">tvb_range</span><span class="p">:</span><span class="n">raw</span><span class="p">(</span><span class="n">tvb_range</span><span class="p">:</span><span class="n">offset</span><span class="p">(),</span> <span class="n">tvb_range</span><span class="p">:</span><span class="n">len</span><span class="p">())</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="总结">总结</h2>
