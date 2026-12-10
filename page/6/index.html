@@ -101,13 +101,20 @@
 <div class="res-cons">
     
     
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://forrestsu.github.io/posts/developerguide/cpp/build_tool/build-rpm-package-use-cmake/" title="使用 CMake 快速制作 RPM 安装包" target="_blank">使用 CMake 快速制作 RPM 安装包</a>
-            </h1>
-        </header>
-        
+    <article class="post post-card">
+        <a class="post-cover" href="https://forrestsu.github.io/posts/developerguide/cpp/build_tool/build-rpm-package-use-cmake/" target="_blank" tabindex="-1" aria-hidden="true">
+    <span class="post-cover-placeholder" style="--cover-hue: 221">
+        <span class="post-cover-title">使用 CMake 快...</span>
+    </span>
+</a>
+
+        <div class="post-card-body">
+            <header>
+                <h1 class="post-title">
+                    <a href="https://forrestsu.github.io/posts/developerguide/cpp/build_tool/build-rpm-package-use-cmake/" title="使用 CMake 快速制作 RPM 安装包" target="_blank">使用 CMake 快速制作 RPM 安装包</a>
+                </h1>
+            </header>
+            
   <time datetime="2020-01-16T09:06:09Z" class="post-meta meta-date dt-published">
     2020年1月16日
   </time>
@@ -117,6 +124,7 @@
   2093
 </div>
 
+
 <div class="post-meta meta-category">
   <span>&nbsp;|</span>
   
@@ -125,26 +133,31 @@
 </div>
 
 
-        <div class="post-content">
-            <h2 id="1-preface">1 Preface</h2>
-<p>最近对框架进行了改造，支持yaml格式的配置文件，
-使用到了 <a href="https://github.com/jbeder/yaml-cpp">yaml-cpp</a> 这个第三方库，
-yum官方提供的是 0.5.1 版本(依赖boost)，看到最新版 0.6.3 已经去除了boost的依赖，
-于时想自己做一个包。</p>
-<p><strong>制作 rpm 包通用的方式是：</strong></p>……
+            <div class="post-content post-card-summary">
+                1 Preface 最近对框架进行了改造，支持yaml格式的配置文件， 使用到了 yaml-cpp 这个第三方库， yum官方提供的是 0.5.1 版本(依赖boost)，看到最新版 0.6.3 已经去除了boost的依赖， 于时想自己做一个包。
+制作 rpm 包通用的方式是：
+
+            </div>
+            <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/cpp/build_tool/build-rpm-package-use-cmake/" target="_blank">阅读全文</a></p>
         </div>
-        <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/cpp/build_tool/build-rpm-package-use-cmake/" target="_blank">阅读全文</a></p>
     </article>
     
     
     
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://forrestsu.github.io/posts/developerguide/go/select-in-go/" title="Go select多路复用, 实现超时机制" target="_blank">Go select多路复用, 实现超时机制</a>
-            </h1>
-        </header>
-        
+    <article class="post post-card">
+        <a class="post-cover" href="https://forrestsu.github.io/posts/developerguide/go/select-in-go/" target="_blank" tabindex="-1" aria-hidden="true">
+    <span class="post-cover-placeholder" style="--cover-hue: 86">
+        <span class="post-cover-title">Go select多...</span>
+    </span>
+</a>
+
+        <div class="post-card-body">
+            <header>
+                <h1 class="post-title">
+                    <a href="https://forrestsu.github.io/posts/developerguide/go/select-in-go/" title="Go select多路复用, 实现超时机制" target="_blank">Go select多路复用, 实现超时机制</a>
+                </h1>
+            </header>
+            
   <time datetime="2019-12-18T12:19:15Z" class="post-meta meta-date dt-published">
     2019年12月18日
   </time>
@@ -154,6 +167,7 @@ yum官方提供的是 0.5.1 版本(依赖boost)，看到最新版 0.6.3 已经�
   892
 </div>
 
+
 <div class="post-meta meta-category">
   <span>&nbsp;|</span>
   
@@ -162,28 +176,33 @@ yum官方提供的是 0.5.1 版本(依赖boost)，看到最新版 0.6.3 已经�
 </div>
 
 
-        <div class="post-content">
-            <h2 id="1-preface">1 Preface</h2>
-<p>我们在 Linux 服务端编程的时候，select/epoll 可以监控多个fd, 并且可以指定超时时间。
-那么我们在Go 里面也有select 关键字，那么怎么实现超时机制呢？</p>
-<p>在 select 中加入一个 <code>timer channel</code></p>
-<blockquote>
-<p>case rc2 := &lt;-time.After(d):</p>
-</blockquote>
-<p>After等待持续时间过去，然后在返回的通道上发送当前时间。 它等效于NewTimer(d)。 在计时器触发之前，底层的计时器不会由垃圾收集器恢复。 如果需要提高效率，请改用NewTimer，如果不再需要计时器，请调用Timer.Stop。</p>……
+            <div class="post-content post-card-summary">
+                1 Preface 我们在 Linux 服务端编程的时候，select/epoll 可以监控多个fd, 并且可以指定超时时间。 那么我们在Go 里面也有select 关键字，那么怎么实现超时机制呢？
+在 select 中加入一个 timer channel
+case rc2 := &lt;-time.After(d):
+After等待持续时间过去，然后在返回的通道上发送当前时间。 它等效于NewTimer(d)。 在计时器触发之前，底层的计时器不会由垃圾收集器恢复。 如果需要提高效率，请改用NewTimer，如果不再需要计时器，请调用Timer.Stop。
+
+            </div>
+            <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/go/select-in-go/" target="_blank">阅读全文</a></p>
         </div>
-        <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/go/select-in-go/" target="_blank">阅读全文</a></p>
     </article>
     
     
     
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://forrestsu.github.io/posts/developerguide/go/reflection-in-go/" title="Golang 反射 (1)" target="_blank">Golang 反射 (1)</a>
-            </h1>
-        </header>
-        
+    <article class="post post-card">
+        <a class="post-cover" href="https://forrestsu.github.io/posts/developerguide/go/reflection-in-go/" target="_blank" tabindex="-1" aria-hidden="true">
+    <span class="post-cover-placeholder" style="--cover-hue: 233">
+        <span class="post-cover-title">Golang 反射...</span>
+    </span>
+</a>
+
+        <div class="post-card-body">
+            <header>
+                <h1 class="post-title">
+                    <a href="https://forrestsu.github.io/posts/developerguide/go/reflection-in-go/" title="Golang 反射 (1)" target="_blank">Golang 反射 (1)</a>
+                </h1>
+            </header>
+            
   <time datetime="2019-12-17T10:10:48Z" class="post-meta meta-date dt-published">
     2019年12月17日
   </time>
@@ -193,6 +212,7 @@ yum官方提供的是 0.5.1 版本(依赖boost)，看到最新版 0.6.3 已经�
   1750
 </div>
 
+
 <div class="post-meta meta-category">
   <span>&nbsp;|</span>
   
@@ -201,28 +221,30 @@ yum官方提供的是 0.5.1 版本(依赖boost)，看到最新版 0.6.3 已经�
 </div>
 
 
-        <div class="post-content">
-            <h2 id="1-preface">1 Preface</h2>
-<blockquote>
-<p>反射是程序在<code>运行时</code>检查变量和值, 并获取到它们的类型的能力。</p>
-</blockquote>
-<p>很多主流语言都提供了反射语法特性，比如Java, python等; C++语言本身不支持反射，
-但是第三方库实现了反射特性, 比如 google 的 protobuf。</p>
-<p>如果支持反射，解决某些场景的问题，可以变得简单。
-比如通过struct/class, 生成对应的建表语句，根据生成 insert 语句(批量将CSV导入数据库)等。</p>……
+            <div class="post-content post-card-summary">
+                1 Preface 反射是程序在运行时检查变量和值, 并获取到它们的类型的能力。
+很多主流语言都提供了反射语法特性，比如Java, python等; C&#43;&#43;语言本身不支持反射， 但是第三方库实现了反射特性, 比如 google 的 protobuf。
+如果支持反射，解决某些场景的问题，可以变得简单。 比如通过struct/class, 生成对应的建表语句，根据生成 insert 语句(批量将CSV导入数据库)等。
+
+            </div>
+            <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/go/reflection-in-go/" target="_blank">阅读全文</a></p>
         </div>
-        <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/go/reflection-in-go/" target="_blank">阅读全文</a></p>
     </article>
     
     
     
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://forrestsu.github.io/posts/developerguide/architecture/highavailable/etcd-high-available/" title="etcd 服务注册与发现（一）" target="_blank">etcd 服务注册与发现（一）</a>
-            </h1>
-        </header>
-        
+    <article class="post post-card">
+        <a class="post-cover" href="https://forrestsu.github.io/posts/developerguide/architecture/highavailable/etcd-high-available/" target="_blank" tabindex="-1" aria-hidden="true">
+    <img src="/images/uv_ectd_client.jpg" alt="" loading="lazy">
+</a>
+
+        <div class="post-card-body">
+            <header>
+                <h1 class="post-title">
+                    <a href="https://forrestsu.github.io/posts/developerguide/architecture/highavailable/etcd-high-available/" title="etcd 服务注册与发现（一）" target="_blank">etcd 服务注册与发现（一）</a>
+                </h1>
+            </header>
+            
   <time datetime="2019-11-27T15:59:19Z" class="post-meta meta-date dt-published">
     2019年11月27日
   </time>
@@ -232,6 +254,7 @@ yum官方提供的是 0.5.1 版本(依赖boost)，看到最新版 0.6.3 已经�
   2673
 </div>
 
+
 <div class="post-meta meta-category">
   <span>&nbsp;|</span>
   
@@ -240,27 +263,30 @@ yum官方提供的是 0.5.1 版本(依赖boost)，看到最新版 0.6.3 已经�
 </div>
 
 
-        <div class="post-content">
-            <h2 id="1-preface">1 Preface</h2>
-<p>最近 C++ 后台微服务组件，考虑使用etcd集群，替换 zookeeper 集群。<br>
-这篇先讨论实现服务的注册与发现，节点的上线和下线通知。后面讨论服务的负载均衡。</p>
-<blockquote>
-<p>etcd基于raft协议，通过复制日志文件的方式来保证数据的强一致性。
-在etcd之前，常用的是基于 paxos 协议的 zookeeper。</p>
-</blockquote>……
+            <div class="post-content post-card-summary">
+                1 Preface 最近 C&#43;&#43; 后台微服务组件，考虑使用etcd集群，替换 zookeeper 集群。
+这篇先讨论实现服务的注册与发现，节点的上线和下线通知。后面讨论服务的负载均衡。
+etcd基于raft协议，通过复制日志文件的方式来保证数据的强一致性。 在etcd之前，常用的是基于 paxos 协议的 zookeeper。
+
+            </div>
+            <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/architecture/highavailable/etcd-high-available/" target="_blank">阅读全文</a></p>
         </div>
-        <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/architecture/highavailable/etcd-high-available/" target="_blank">阅读全文</a></p>
     </article>
     
     
     
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://forrestsu.github.io/posts/cs/how-is-a-sql-statement-executed-by-mysql/" title="MySQL: 一条SQL语句是如何执行的？" target="_blank">MySQL: 一条SQL语句是如何执行的？</a>
-            </h1>
-        </header>
-        
+    <article class="post post-card">
+        <a class="post-cover" href="https://forrestsu.github.io/posts/cs/how-is-a-sql-statement-executed-by-mysql/" target="_blank" tabindex="-1" aria-hidden="true">
+    <img src="/images/mysql-base-architecture.png" alt="" loading="lazy">
+</a>
+
+        <div class="post-card-body">
+            <header>
+                <h1 class="post-title">
+                    <a href="https://forrestsu.github.io/posts/cs/how-is-a-sql-statement-executed-by-mysql/" title="MySQL: 一条SQL语句是如何执行的？" target="_blank">MySQL: 一条SQL语句是如何执行的？</a>
+                </h1>
+            </header>
+            
   <time datetime="2019-10-11T12:12:34Z" class="post-meta meta-date dt-published">
     2019年10月11日
   </time>
@@ -270,6 +296,7 @@ yum官方提供的是 0.5.1 版本(依赖boost)，看到最新版 0.6.3 已经�
   207
 </div>
 
+
 <div class="post-meta meta-category">
   <span>&nbsp;|</span>
   
@@ -278,32 +305,29 @@ yum官方提供的是 0.5.1 版本(依赖boost)，看到最新版 0.6.3 已经�
 </div>
 
 
-        <div class="post-content">
-            <h2 id="1-mysql-基本架构">1 MySQL 基本架构</h2>
-<p>MySQL基本架构示意图
+            <div class="post-content post-card-summary">
+                1 MySQL 基本架构 MySQL基本架构示意图 2 日志系统 与查询流程不一样的是，更新流程还涉及两个重要的日志模块，它们正是我们要讨论 的主角：redo log（重做日志）和 binlog（归档日志）。
+如果接触 MySQL，那这两个词肯定是绕不过的，我后面的内容里也会不断地和你强调。 不过话说回来，redo log 和 binlog 在设计上有很多有意思的地方，这些设计思路也可以用到你自己的程序里。
 
-        <a data-fancybox="gallery" href="/images/mysql-base-architecture.png">
-            <img class="mx-auto" alt="mysql-base-architecture" src="/images/mysql-base-architecture.png" />
-        </a>
-    </p>
-<h2 id="2-日志系统">2 日志系统</h2>
-<p>与查询流程不一样的是，更新流程还涉及两个重要的日志模块，它们正是我们要讨论
-的主角：<code>redo log</code>（重做日志）和 <code>binlog</code>（归档日志）。</p>
-<p>如果接触 MySQL，那这两个词肯定是绕不过的，我后面的内容里也会不断地和你强调。
-不过话说回来，redo log 和 binlog 在设计上有很多有意思的地方，这些设计思路也可以用到你自己的程序里。</p>……
+            </div>
+            <p class="readmore"><a href="https://forrestsu.github.io/posts/cs/how-is-a-sql-statement-executed-by-mysql/" target="_blank">阅读全文</a></p>
         </div>
-        <p class="readmore"><a href="https://forrestsu.github.io/posts/cs/how-is-a-sql-statement-executed-by-mysql/" target="_blank">阅读全文</a></p>
     </article>
     
     
     
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://forrestsu.github.io/posts/developerguide/go/duck-type/" title="什么是鸭子类型(duck typing)" target="_blank">什么是鸭子类型(duck typing)</a>
-            </h1>
-        </header>
-        
+    <article class="post post-card">
+        <a class="post-cover" href="https://forrestsu.github.io/posts/developerguide/go/duck-type/" target="_blank" tabindex="-1" aria-hidden="true">
+    <img src="/images/hk-victoria-harbor-duck.jpg" alt="" loading="lazy">
+</a>
+
+        <div class="post-card-body">
+            <header>
+                <h1 class="post-title">
+                    <a href="https://forrestsu.github.io/posts/developerguide/go/duck-type/" title="什么是鸭子类型(duck typing)" target="_blank">什么是鸭子类型(duck typing)</a>
+                </h1>
+            </header>
+            
   <time datetime="2019-08-10T11:34:23Z" class="post-meta meta-date dt-published">
     2019年8月10日
   </time>
@@ -313,6 +337,7 @@ yum官方提供的是 0.5.1 版本(依赖boost)，看到最新版 0.6.3 已经�
   1499
 </div>
 
+
 <div class="post-meta meta-category">
   <span>&nbsp;|</span>
   
@@ -321,32 +346,30 @@ yum官方提供的是 0.5.1 版本(依赖boost)，看到最新版 0.6.3 已经�
 </div>
 
 
-        <div class="post-content">
-            <h2 id="1-duck-type">1 duck type</h2>
-<blockquote>
-<p>&ldquo;当看到一只鸟走起来像鸭子、游泳起来像鸭子、叫起来也像鸭子，那么这只鸟就可以被称为鸭子。&rdquo;</p>
-</blockquote>
-<p>我们并不关心对象是什么类型，到底是不是鸭子，只关心行为。</p>
-<p>
-        <a data-fancybox="gallery" href="/images/hk-victoria-harbor-duck.jpg">
-            <img class="mx-auto" alt="duck-type" src="/images/hk-victoria-harbor-duck.jpg" />
-        </a>
-    </p>
-<p>比如在 python 中，有很多 <code>file-like</code> 的东西，比如 StringIO, GzipFile, socket;
-它们有很多相同的方法，我们把它们当作文件使用。</p>……
+            <div class="post-content post-card-summary">
+                1 duck type “当看到一只鸟走起来像鸭子、游泳起来像鸭子、叫起来也像鸭子，那么这只鸟就可以被称为鸭子。”
+我们并不关心对象是什么类型，到底是不是鸭子，只关心行为。
+比如在 python 中，有很多 file-like 的东西，比如 StringIO, GzipFile, socket; 它们有很多相同的方法，我们把它们当作文件使用。
+
+            </div>
+            <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/go/duck-type/" target="_blank">阅读全文</a></p>
         </div>
-        <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/go/duck-type/" target="_blank">阅读全文</a></p>
     </article>
     
     
     
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://forrestsu.github.io/posts/developerguide/architecture/microservice/microservices-vs-big-data/" title="浅谈微服务架构、大数据技术" target="_blank">浅谈微服务架构、大数据技术</a>
-            </h1>
-        </header>
-        
+    <article class="post post-card">
+        <a class="post-cover" href="https://forrestsu.github.io/posts/developerguide/architecture/microservice/microservices-vs-big-data/" target="_blank" tabindex="-1" aria-hidden="true">
+    <img src="/images/bigdata/spark-streaming.jpg" alt="" loading="lazy">
+</a>
+
+        <div class="post-card-body">
+            <header>
+                <h1 class="post-title">
+                    <a href="https://forrestsu.github.io/posts/developerguide/architecture/microservice/microservices-vs-big-data/" title="浅谈微服务架构、大数据技术" target="_blank">浅谈微服务架构、大数据技术</a>
+                </h1>
+            </header>
+            
   <time datetime="2019-06-28T03:53:25Z" class="post-meta meta-date dt-published">
     2019年6月28日
   </time>
@@ -356,6 +379,7 @@ yum官方提供的是 0.5.1 版本(依赖boost)，看到最新版 0.6.3 已经�
   1860
 </div>
 
+
 <div class="post-meta meta-category">
   <span>&nbsp;|</span>
   
@@ -364,22 +388,28 @@ yum官方提供的是 0.5.1 版本(依赖boost)，看到最新版 0.6.3 已经�
 </div>
 
 
-        <div class="post-content">
-            <h2 id="1-微服务架构现状及原理">1 微服务架构现状及原理</h2>
-<p>目前 SpringCloud、Dubbo等微服务主流开发框架盛行, Spring Cloud 也被开发者认为是最好的开发框架;越来越多的单体应用架构向微服务化转变。微服务化与容器技术相辅相成，容器技术的成熟为微服务提供了得天独厚的客观条件。轻量化的容器是微服务的最佳运行环境，微服务应用在容器环境下等到了运维效率的提升。</p>……
+            <div class="post-content post-card-summary">
+                1 微服务架构现状及原理 目前 SpringCloud、Dubbo等微服务主流开发框架盛行, Spring Cloud 也被开发者认为是最好的开发框架;越来越多的单体应用架构向微服务化转变。微服务化与容器技术相辅相成，容器技术的成熟为微服务提供了得天独厚的客观条件。轻量化的容器是微服务的最佳运行环境，微服务应用在容器环境下等到了运维效率的提升。
+
+            </div>
+            <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/architecture/microservice/microservices-vs-big-data/" target="_blank">阅读全文</a></p>
         </div>
-        <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/architecture/microservice/microservices-vs-big-data/" target="_blank">阅读全文</a></p>
     </article>
     
     
     
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://forrestsu.github.io/posts/cs/io-model/" title="五种 IO 模型" target="_blank">五种 IO 模型</a>
-            </h1>
-        </header>
-        
+    <article class="post post-card">
+        <a class="post-cover" href="https://forrestsu.github.io/posts/cs/io-model/" target="_blank" tabindex="-1" aria-hidden="true">
+    <img src="/images/io_blocking.png" alt="" loading="lazy">
+</a>
+
+        <div class="post-card-body">
+            <header>
+                <h1 class="post-title">
+                    <a href="https://forrestsu.github.io/posts/cs/io-model/" title="五种 IO 模型" target="_blank">五种 IO 模型</a>
+                </h1>
+            </header>
+            
   <time datetime="2019-03-11T09:41:47Z" class="post-meta meta-date dt-published">
     2019年3月11日
   </time>
@@ -389,6 +419,7 @@ yum官方提供的是 0.5.1 版本(依赖boost)，看到最新版 0.6.3 已经�
   4440
 </div>
 
+
 <div class="post-meta meta-category">
   <span>&nbsp;|</span>
   
@@ -397,23 +428,28 @@ yum官方提供的是 0.5.1 版本(依赖boost)，看到最新版 0.6.3 已经�
 </div>
 
 
-        <div class="post-content">
-            <h2 id="1--preface">1  Preface</h2>
-<p>同步 (synchronous IO) 和异步 (asynchronous) IO，阻塞 (blocking) IO和非阻塞(non-blocking) IO分别是什么，到底有什么区别？
-这个问题不同的人给出的答案可能不同。为不同的人的知识背景不同，并且在讨论这个问题的时候上下文(context)也不相同。</p>……
+            <div class="post-content post-card-summary">
+                1 Preface 同步 (synchronous IO) 和异步 (asynchronous) IO，阻塞 (blocking) IO和非阻塞(non-blocking) IO分别是什么，到底有什么区别？ 这个问题不同的人给出的答案可能不同。为不同的人的知识背景不同，并且在讨论这个问题的时候上下文(context)也不相同。
+
+            </div>
+            <p class="readmore"><a href="https://forrestsu.github.io/posts/cs/io-model/" target="_blank">阅读全文</a></p>
         </div>
-        <p class="readmore"><a href="https://forrestsu.github.io/posts/cs/io-model/" target="_blank">阅读全文</a></p>
     </article>
     
     
     
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://forrestsu.github.io/posts/developerguide/os-linux/restart-syscall/" title="系统调用之 restart_syscall" target="_blank">系统调用之 restart_syscall</a>
-            </h1>
-        </header>
-        
+    <article class="post post-card">
+        <a class="post-cover" href="https://forrestsu.github.io/posts/developerguide/os-linux/restart-syscall/" target="_blank" tabindex="-1" aria-hidden="true">
+    <img src="/images/unix_restart_syscall.png" alt="" loading="lazy">
+</a>
+
+        <div class="post-card-body">
+            <header>
+                <h1 class="post-title">
+                    <a href="https://forrestsu.github.io/posts/developerguide/os-linux/restart-syscall/" title="系统调用之 restart_syscall" target="_blank">系统调用之 restart_syscall</a>
+                </h1>
+            </header>
+            
   <time datetime="2018-12-25T09:33:53Z" class="post-meta meta-date dt-published">
     2018年12月25日
   </time>
@@ -423,6 +459,7 @@ yum官方提供的是 0.5.1 版本(依赖boost)，看到最新版 0.6.3 已经�
   396
 </div>
 
+
 <div class="post-meta meta-category">
   <span>&nbsp;|</span>
   
@@ -431,27 +468,29 @@ yum官方提供的是 0.5.1 版本(依赖boost)，看到最新版 0.6.3 已经�
 </div>
 
 
-        <div class="post-content">
-            <p>在我们使用<code>strace -p pid</code> 的时候，经常会遇到如下情景：<br>
+            <div class="post-content post-card-summary">
+                在我们使用strace -p pid 的时候，经常会遇到如下情景：
+restart_syscall 究竟是个什么系统调用呢？什么时候会用到该系统调用呢?
 
-        <a data-fancybox="gallery" href="/images/unix_restart_syscall.png">
-            <img class="mx-auto" alt="restart_syscall" src="/images/unix_restart_syscall.png" />
-        </a>
-    </p>
-<p>restart_syscall 究竟是个什么系统调用呢？什么时候会用到该系统调用呢?</p>……
+            </div>
+            <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/os-linux/restart-syscall/" target="_blank">阅读全文</a></p>
         </div>
-        <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/os-linux/restart-syscall/" target="_blank">阅读全文</a></p>
     </article>
     
     
     
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://forrestsu.github.io/posts/developerguide/algorithm/red-black-tree-01/" title="Red Black Tree (01)" target="_blank">Red Black Tree (01)</a>
-            </h1>
-        </header>
-        
+    <article class="post post-card">
+        <a class="post-cover" href="https://forrestsu.github.io/posts/developerguide/algorithm/red-black-tree-01/" target="_blank" tabindex="-1" aria-hidden="true">
+    <img src="/images/red-black-tree.png" alt="" loading="lazy">
+</a>
+
+        <div class="post-card-body">
+            <header>
+                <h1 class="post-title">
+                    <a href="https://forrestsu.github.io/posts/developerguide/algorithm/red-black-tree-01/" title="Red Black Tree (01)" target="_blank">Red Black Tree (01)</a>
+                </h1>
+            </header>
+            
   <time datetime="2018-11-19T07:00:28Z" class="post-meta meta-date dt-published">
     2018年11月19日
   </time>
@@ -461,6 +500,7 @@ yum官方提供的是 0.5.1 版本(依赖boost)，看到最新版 0.6.3 已经�
   2039
 </div>
 
+
 <div class="post-meta meta-category">
   <span>&nbsp;|</span>
   
@@ -469,17 +509,13 @@ yum官方提供的是 0.5.1 版本(依赖boost)，看到最新版 0.6.3 已经�
 </div>
 
 
-        <div class="post-content">
-            <h2 id="1-bst">1 BST</h2>
-<p>BST (Binary Search Tree) 二叉搜索树, 在key 恰好有序的时候，会退化成链表。</p>
-<h2 id="conclusion">Conclusion</h2>
-<ul>
-<li>BST 的查询复杂度取决于树的高度, 树的高度即最大比较次数。</li>
-<li>一棵具有 N 个 node 的 BST 树高(height)取值范围为：<code>logN ≤ height ≤ N</code></li>
-</ul>
-<p>因此，BST越平衡，在树中查找的时间就越短，连带地插入，删除也会变得效率更高。</p>……
+            <div class="post-content post-card-summary">
+                1 BST BST (Binary Search Tree) 二叉搜索树, 在key 恰好有序的时候，会退化成链表。
+Conclusion BST 的查询复杂度取决于树的高度, 树的高度即最大比较次数。 一棵具有 N 个 node 的 BST 树高(height)取值范围为：logN ≤ height ≤ N 因此，BST越平衡，在树中查找的时间就越短，连带地插入，删除也会变得效率更高。
+
+            </div>
+            <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/algorithm/red-black-tree-01/" target="_blank">阅读全文</a></p>
         </div>
-        <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/algorithm/red-black-tree-01/" target="_blank">阅读全文</a></p>
     </article>
     
     
