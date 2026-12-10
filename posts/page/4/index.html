@@ -108,54 +108,6 @@
     <article class="post">
         <header>
             <h1 class="post-title">
-                <a href="https://forrestsu.github.io/posts/developerguide/algorithm/data-structure/intersection-of-multi-sets/" title="多个集合，取交集" target="_blank">多个集合，取交集</a>
-            </h1>
-        </header>
-        
-  <time datetime="2021-04-28T13:08:02Z" class="post-meta meta-date dt-published">
-    2021年4月28日
-  </time>
-
-<div class="post-meta">
-  <span>| 字数 </span>
-  1138
-</div>
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/algorithm' target="_blank">Algorithm</a>
-  
-</div>
-
-
-        <div class="post-content">
-            <h2 id="1-preface">1 Preface</h2>
-<p>最近在一直采用 go 语言进行项目开发，遇到一个比较有意思的问题：</p>
-<blockquote>
-<p>多个集合，计算交集，哪种计算方法最高效？</p>
-</blockquote>
-<p>假定集合采用 <strong>HashMap</strong> 来实现，那么每次查询的时间复杂度为 <code>O(1)</code></p>
-<p>考虑最简单的情况，假定有2个集合A和B，A 的元素个数为2, B 的元素个数为10。</p>
-<p>计算A和B的交集有 2 个方案：<br>
-方案一：先遍历A，在B中查找是否存在，时间复杂度为 2*O(1)<br>
-方案二：时间复杂度为 10*O(1)</p>
-<p><strong>于是得出结论：</strong></p>
-<blockquote>
-<p>每次遍历最小的集合去计算交集，总的时间复杂度最小。</p>
-</blockquote>
-<h2 id="2-寻找已有的轮子">2 寻找已有的轮子</h2>
-<p>由于 go 标准库，并不提供 set 数据结构；先尝试用 google 搜索，fatih/set 出镜率比较高。
-于是简单看了下交集实现：<em>先求 2 遍并集(Union)</em>，真是简单粗暴，果断弃之。(PS 目前这个库已Archive，也不再维护了)</p>……
-        </div>
-        <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/algorithm/data-structure/intersection-of-multi-sets/" target="_blank">阅读全文</a></p>
-    </article>
-    
-    
-    
-    <article class="post">
-        <header>
-            <h1 class="post-title">
                 <a href="https://forrestsu.github.io/posts/tools/docker-introduction/" title="Docker 简介" target="_blank">Docker 简介</a>
             </h1>
         </header>
@@ -661,6 +613,50 @@
     
     
     
+    <article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https://forrestsu.github.io/posts/developerguide/architecture/spring-eureka-registry/" title="Eureka 服务注册与发现-原理分析" target="_blank">Eureka 服务注册与发现-原理分析</a>
+            </h1>
+        </header>
+        
+  <time datetime="2020-05-25T09:28:06Z" class="post-meta meta-date dt-published">
+    2020年5月25日
+  </time>
+
+<div class="post-meta">
+  <span>| 字数 </span>
+  4905
+</div>
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/architecture' target="_blank">Architecture</a>
+  
+</div>
+
+
+        <div class="post-content">
+            <h2 id="1-preface">1 Preface</h2>
+<p>Eureka 是Netflix开发的服务发现框架，本身是一个基于REST的服务。</p>
+<p>SpringCloud将它集成在其子项目spring-cloud-netflix中，以实现SpringCloud的服务注册与发现功能。</p>
+<p>在 Spring 全家桶中, Eureka 是一个微服务注册中心，主要提供服务的注册与发现，另一个功能就是服务配置获取。</p>
+<h2 id="2-eureka-核心概念">2 Eureka 核心概念</h2>
+<p>Eureka 作为 Spring Cloud 体系中核心、默认的注册中心组件，研究它的运行机制，有助于我们在工作中更好地使用它。</p>
+<p>下图: 服务注册+调用示意图， 服务提供者和服务的消费者，本质上也是 Eureka Client 角色。<br>
+整体上可以分为两个主体：<code>Eureka Server</code> 和 <code>Eureka Client</code>。</p>
+<p>
+        <a data-fancybox="gallery" href="/images/spring/eureka-server.png">
+            <img class="mx-auto" alt="Eureka" src="/images/spring/eureka-server.png" />
+        </a>
+    </p>……
+        </div>
+        <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/architecture/spring-eureka-registry/" target="_blank">阅读全文</a></p>
+    </article>
+    
+    
+    
 
 
 
@@ -809,10 +805,6 @@
     </li>
     
     <li>
-        <a href="https://forrestsu.github.io/posts/life/health/%E7%BD%91%E9%85%8D%E6%99%BA%E9%94%90%E6%B5%81%E7%A8%8B/" title="网配蔡司智锐流程" target="_blank">网配蔡司智锐流程</a>
-    </li>
-    
-    <li>
         <a href="https://forrestsu.github.io/posts/developerguide/algorithm/leetcode/cross-merge/" title="优雅的递归算法（二）交叉合并" target="_blank">优雅的递归算法（二）交叉合并</a>
     </li>
     
@@ -832,6 +824,10 @@
         <a href="https://forrestsu.github.io/posts/developerguide/git/git-rebase-reserve-commit-date/" title="git rebase 保留提交者原始日期?" target="_blank">git rebase 保留提交者原始日期?</a>
     </li>
     
+    <li>
+        <a href="https://forrestsu.github.io/posts/life/health/%E8%BF%87%E6%95%8F%E6%80%A7%E9%BC%BB%E7%82%8E-%E5%A4%87%E5%BF%98%E5%BD%95/" title="过敏性鼻炎用药-备忘录" target="_blank">过敏性鼻炎用药-备忘录</a>
+    </li>
+    
 </ul>
     </section>
 
@@ -849,7 +845,7 @@
     
     <li><a href="https://forrestsu.github.io/categories/diary/">Diary (4)</a></li>
     
-    <li><a href="https://forrestsu.github.io/categories/life/">Life (15)</a></li>
+    <li><a href="https://forrestsu.github.io/categories/life/">Life (14)</a></li>
     
     <li><a href="https://forrestsu.github.io/categories/tools/">Tools (9)</a></li>
     
@@ -1189,15 +1185,9 @@
     
     <a href="https://forrestsu.github.io/tags/%E8%83%8C%E5%8C%85%E9%97%AE%E9%A2%98/">背包问题(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/%E8%94%A1%E5%8F%B8/">蔡司(1)</a>
-    
     <a href="https://forrestsu.github.io/tags/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记(8)</a>
     
-    <a href="https://forrestsu.github.io/tags/%E8%BF%91%E8%A7%86%E9%85%8D%E9%95%9C/">近视配镜(1)</a>
-    
     <a href="https://forrestsu.github.io/tags/%E9%A6%99%E6%B8%AF%E7%AD%BE%E6%B3%A8/">香港签注(1)</a>
-    
-    <a href="https://forrestsu.github.io/tags/%E9%AA%8C%E5%85%89/">验光(1)</a>
     
     <a href="https://forrestsu.github.io/tags/%E9%AB%98%E5%8F%AF%E7%94%A8/">高可用(2)</a>
     

@@ -108,53 +108,6 @@
     <article class="post">
         <header>
             <h1 class="post-title">
-                <a href="https://forrestsu.github.io/posts/developerguide/algorithm/red-black-tree-01/" title="Red Black Tree (01)" target="_blank">Red Black Tree (01)</a>
-            </h1>
-        </header>
-        
-  <time datetime="2018-11-19T07:00:28Z" class="post-meta meta-date dt-published">
-    2018年11月19日
-  </time>
-
-<div class="post-meta">
-  <span>| 字数 </span>
-  2039
-</div>
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/algorithm' target="_blank">Algorithm</a>
-  
-</div>
-
-
-        <div class="post-content">
-            <h2 id="1-bst">1 BST</h2>
-<p>BST (Binary Search Tree) 二叉搜索树, 在key 恰好有序的时候，会退化成链表。</p>
-<h2 id="conclusion">Conclusion</h2>
-<ul>
-<li>BST 的查询复杂度取决于树的高度, 树的高度即最大比较次数。</li>
-<li>一棵具有 N 个 node 的 BST 树高(height)取值范围为：<code>logN ≤ height ≤ N</code></li>
-</ul>
-<p>因此，BST越平衡，在树中查找的时间就越短，连带地插入，删除也会变得效率更高。</p>
-<h2 id="红黑树的特征">红黑树的特征</h2>
-<p>红黑树（RBT）是节点涂了「颜色」的二分搜索树（BST），借助<code>颜色控制</code>，能够保证在 RBT 中，最长路径(path)不会超过最短路径的2倍（若最短的路径是5，最长的路径至多只能是10），如此，RBT便能够近似地视为平衡，如下图：</p>
-<p>
-        <a data-fancybox="gallery" href="/images/red-black-tree.png">
-            <img class="mx-auto" alt="rb-tree" src="/images/red-black-tree.png" />
-        </a>
-    </p>
-<p>上图：最短的path为3（最右路径：26-41-47），其余路径最长只能是6（最左路径：26-17-14-10-7-3）。若遮住NIL和颜色，此即为BST。</p>……
-        </div>
-        <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/algorithm/red-black-tree-01/" target="_blank">阅读全文</a></p>
-    </article>
-    
-    
-    
-    <article class="post">
-        <header>
-            <h1 class="post-title">
                 <a href="https://forrestsu.github.io/posts/developerguide/cpp/multithreading-with-zeromq/" title="Multithreading-with-ZeroMQ" target="_blank">Multithreading-with-ZeroMQ</a>
             </h1>
         </header>
@@ -635,6 +588,43 @@ update-cache show-diff init-db write-tree read-tree commit-tree    cat-file fsck
     
     
     
+    <article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https://forrestsu.github.io/posts/developerguide/architecture/raft/raft%E5%8D%8F%E8%AE%AE%E6%80%8E%E4%B9%88%E7%90%86%E8%A7%A3/" title="raft协议怎么理解？" target="_blank">raft协议怎么理解？</a>
+            </h1>
+        </header>
+        
+  <time datetime="2018-04-20T14:44:50Z" class="post-meta meta-date dt-published">
+    2018年4月20日
+  </time>
+
+<div class="post-meta">
+  <span>| 字数 </span>
+  2469
+</div>
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/architecture' target="_blank">Architecture</a>
+  
+</div>
+
+
+        <div class="post-content">
+            <p>Raft 协议是一种为了提高<strong>易理解性（Understandability）<strong>和</strong>易实现性</strong>而设计的<strong>分布式共识算法（Consensus Algorithm）</strong>。</p>
+<p>在分布式系统中，为了保证“数据不丢、服务不挂”，通常会将数据复制到多台服务器上。但如果某台机器宕机或网络发生抖动，如何让所有机器对某个数据更改“达成一致”？这就是分布式共识要解决的问题。著名的 Paxos 协议虽然严谨，但极其晦涩且难以工程落地；Raft 就是为了替代 Paxos 而诞生的。</p>
+<p>理解 Raft 协议，核心只需要抓住 <strong>“1 个目标、3 种角色、2 个核心机制”</strong>。</p>
+<hr>
+<h3 id="一-核心思想强-leader-模型">一、 核心思想：强 Leader 模型</h3>
+<p>Raft 采用了<strong>强 Leader（Leader-Driven）<strong>的设计。简单来说，就是</strong>“一个集群，一个老大，听老大的”</strong>：</p>……
+        </div>
+        <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/architecture/raft/raft%E5%8D%8F%E8%AE%AE%E6%80%8E%E4%B9%88%E7%90%86%E8%A7%A3/" target="_blank">阅读全文</a></p>
+    </article>
+    
+    
+    
 
 
 
@@ -783,10 +773,6 @@ update-cache show-diff init-db write-tree read-tree commit-tree    cat-file fsck
     </li>
     
     <li>
-        <a href="https://forrestsu.github.io/posts/life/health/%E7%BD%91%E9%85%8D%E6%99%BA%E9%94%90%E6%B5%81%E7%A8%8B/" title="网配蔡司智锐流程" target="_blank">网配蔡司智锐流程</a>
-    </li>
-    
-    <li>
         <a href="https://forrestsu.github.io/posts/developerguide/algorithm/leetcode/cross-merge/" title="优雅的递归算法（二）交叉合并" target="_blank">优雅的递归算法（二）交叉合并</a>
     </li>
     
@@ -806,6 +792,10 @@ update-cache show-diff init-db write-tree read-tree commit-tree    cat-file fsck
         <a href="https://forrestsu.github.io/posts/developerguide/git/git-rebase-reserve-commit-date/" title="git rebase 保留提交者原始日期?" target="_blank">git rebase 保留提交者原始日期?</a>
     </li>
     
+    <li>
+        <a href="https://forrestsu.github.io/posts/life/health/%E8%BF%87%E6%95%8F%E6%80%A7%E9%BC%BB%E7%82%8E-%E5%A4%87%E5%BF%98%E5%BD%95/" title="过敏性鼻炎用药-备忘录" target="_blank">过敏性鼻炎用药-备忘录</a>
+    </li>
+    
 </ul>
     </section>
 
@@ -823,7 +813,7 @@ update-cache show-diff init-db write-tree read-tree commit-tree    cat-file fsck
     
     <li><a href="https://forrestsu.github.io/categories/diary/">Diary (4)</a></li>
     
-    <li><a href="https://forrestsu.github.io/categories/life/">Life (15)</a></li>
+    <li><a href="https://forrestsu.github.io/categories/life/">Life (14)</a></li>
     
     <li><a href="https://forrestsu.github.io/categories/tools/">Tools (9)</a></li>
     
@@ -1163,15 +1153,9 @@ update-cache show-diff init-db write-tree read-tree commit-tree    cat-file fsck
     
     <a href="https://forrestsu.github.io/tags/%E8%83%8C%E5%8C%85%E9%97%AE%E9%A2%98/">背包问题(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/%E8%94%A1%E5%8F%B8/">蔡司(1)</a>
-    
     <a href="https://forrestsu.github.io/tags/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记(8)</a>
     
-    <a href="https://forrestsu.github.io/tags/%E8%BF%91%E8%A7%86%E9%85%8D%E9%95%9C/">近视配镜(1)</a>
-    
     <a href="https://forrestsu.github.io/tags/%E9%A6%99%E6%B8%AF%E7%AD%BE%E6%B3%A8/">香港签注(1)</a>
-    
-    <a href="https://forrestsu.github.io/tags/%E9%AA%8C%E5%85%89/">验光(1)</a>
     
     <a href="https://forrestsu.github.io/tags/%E9%AB%98%E5%8F%AF%E7%94%A8/">高可用(2)</a>
     

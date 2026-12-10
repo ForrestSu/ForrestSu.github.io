@@ -108,55 +108,6 @@
     <article class="post">
         <header>
             <h1 class="post-title">
-                <a href="https://forrestsu.github.io/posts/developerguide/library/redis-%E5%85%A5%E9%97%A8/" title="Redis 入门" target="_blank">Redis 入门</a>
-            </h1>
-        </header>
-        
-  <time datetime="2017-05-16T07:19:29Z" class="post-meta meta-date dt-published">
-    2017年5月16日
-  </time>
-
-<div class="post-meta">
-  <span>| 字数 </span>
-  254
-</div>
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/%E5%BC%80%E5%8F%91%E8%80%85%E6%89%8B%E5%86%8C' target="_blank">开发者手册</a>
-  
-</div>
-
-
-        <div class="post-content">
-            <h2 id="1-登陆">1 登陆</h2>
-<p><code>redis-cli</code>
-远程访问：</p>
-<blockquote>
-<p>$ redis-cli -h host -p port -a password</p>
-</blockquote>
-<h2 id="2-常用命令">2 常用命令</h2>
-<p>redis 127.0.0.1:6379&gt; COMMAND KEY_NAME
-(1) 查找key的类型
-<code>type key</code></p>
-<h2 id="查找">查找</h2>
-<p>keys *oob*    列出所有包含oob的key</p>
-<ol>
-<li>hash 集合</li>
-</ol>
-<blockquote>
-<p>HMSET sqkey name &ldquo;redis tutorial&rdquo; description &ldquo;redis basic commands for caching&rdquo; likes 20 visitors 23000</p>
-</blockquote>……
-        </div>
-        <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/library/redis-%E5%85%A5%E9%97%A8/" target="_blank">阅读全文</a></p>
-    </article>
-    
-    
-    
-    <article class="post">
-        <header>
-            <h1 class="post-title">
                 <a href="https://forrestsu.github.io/posts/life/talk-with-yuanyuan/" title="talk with Yuanyuan" target="_blank">talk with Yuanyuan</a>
             </h1>
         </header>
@@ -778,6 +729,96 @@ wget <a href="https://github.com/zeromq/libzmq/releases/download/v4.2.1/zeromq-4
     
     
     
+    <article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https://forrestsu.github.io/posts/developerguide/cpp/posix-process-vs-thread/" title="posix 进程 vs. 线程 " target="_blank">posix 进程 vs. 线程 </a>
+            </h1>
+        </header>
+        
+  <time datetime="2017-03-22T09:48:27Z" class="post-meta meta-date dt-published">
+    2017年3月22日
+  </time>
+
+<div class="post-meta">
+  <span>| 字数 </span>
+  296
+</div>
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/%E5%BC%80%E5%8F%91%E8%80%85%E6%89%8B%E5%86%8C' target="_blank">开发者手册</a>
+  
+</div>
+
+
+        <div class="post-content">
+            <h3 id="进程和线程api对比">进程和线程api对比</h3>
+<table>
+	<thead>
+			<tr>
+					<th>进程</th>
+					<th style="text-align: center">线程</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>pid_t</td>
+					<td style="text-align: center">thread_t</td>
+			</tr>
+			<tr>
+					<td>fork</td>
+					<td style="text-align: center">pthread_create</td>
+			</tr>
+			<tr>
+					<td>waitpid</td>
+					<td style="text-align: center">pthread_jion</td>
+			</tr>
+			<tr>
+					<td>exit</td>
+					<td style="text-align: center">pthread_exit</td>
+			</tr>
+			<tr>
+					<td>在main函数中调用return</td>
+					<td style="text-align: center">在线程函数中调用return</td>
+			</tr>
+			<tr>
+					<td>僵进程</td>
+					<td style="text-align: center">僵线程</td>
+			</tr>
+			<tr>
+					<td>wait_pid</td>
+					<td style="text-align: center">pthread_jion</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td style="text-align: center">pthread_detach</td>
+			</tr>
+			<tr>
+					<td>kill</td>
+					<td style="text-align: center">pthread_cancel</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="知识点">知识点</h3>
+<p>1 使用pthread_detach  方法脱离一个线程就不会产生僵线程。
+2 获取当前县城id
+
+        <a data-fancybox="gallery" href="/images/pthread_self.png">
+            <img class="mx-auto" alt="pthread_self" src="/images/pthread_self.png" />
+        </a>
+    </p>
+<p>3 pthread_cancel可以杀死一个执行中的线程。</p>
+<h3 id="线程结束">线程结束</h3>
+<p>自杀： pthread_exit ,在线程入口函数中调用return.
+他杀： pthread_cancel</p>……
+        </div>
+        <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/cpp/posix-process-vs-thread/" target="_blank">阅读全文</a></p>
+    </article>
+    
+    
+    
 
 
 
@@ -926,10 +967,6 @@ wget <a href="https://github.com/zeromq/libzmq/releases/download/v4.2.1/zeromq-4
     </li>
     
     <li>
-        <a href="https://forrestsu.github.io/posts/life/health/%E7%BD%91%E9%85%8D%E6%99%BA%E9%94%90%E6%B5%81%E7%A8%8B/" title="网配蔡司智锐流程" target="_blank">网配蔡司智锐流程</a>
-    </li>
-    
-    <li>
         <a href="https://forrestsu.github.io/posts/developerguide/algorithm/leetcode/cross-merge/" title="优雅的递归算法（二）交叉合并" target="_blank">优雅的递归算法（二）交叉合并</a>
     </li>
     
@@ -949,6 +986,10 @@ wget <a href="https://github.com/zeromq/libzmq/releases/download/v4.2.1/zeromq-4
         <a href="https://forrestsu.github.io/posts/developerguide/git/git-rebase-reserve-commit-date/" title="git rebase 保留提交者原始日期?" target="_blank">git rebase 保留提交者原始日期?</a>
     </li>
     
+    <li>
+        <a href="https://forrestsu.github.io/posts/life/health/%E8%BF%87%E6%95%8F%E6%80%A7%E9%BC%BB%E7%82%8E-%E5%A4%87%E5%BF%98%E5%BD%95/" title="过敏性鼻炎用药-备忘录" target="_blank">过敏性鼻炎用药-备忘录</a>
+    </li>
+    
 </ul>
     </section>
 
@@ -966,7 +1007,7 @@ wget <a href="https://github.com/zeromq/libzmq/releases/download/v4.2.1/zeromq-4
     
     <li><a href="https://forrestsu.github.io/categories/diary/">Diary (4)</a></li>
     
-    <li><a href="https://forrestsu.github.io/categories/life/">Life (15)</a></li>
+    <li><a href="https://forrestsu.github.io/categories/life/">Life (14)</a></li>
     
     <li><a href="https://forrestsu.github.io/categories/tools/">Tools (9)</a></li>
     
@@ -1306,15 +1347,9 @@ wget <a href="https://github.com/zeromq/libzmq/releases/download/v4.2.1/zeromq-4
     
     <a href="https://forrestsu.github.io/tags/%E8%83%8C%E5%8C%85%E9%97%AE%E9%A2%98/">背包问题(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/%E8%94%A1%E5%8F%B8/">蔡司(1)</a>
-    
     <a href="https://forrestsu.github.io/tags/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/">读书笔记(8)</a>
     
-    <a href="https://forrestsu.github.io/tags/%E8%BF%91%E8%A7%86%E9%85%8D%E9%95%9C/">近视配镜(1)</a>
-    
     <a href="https://forrestsu.github.io/tags/%E9%A6%99%E6%B8%AF%E7%AD%BE%E6%B3%A8/">香港签注(1)</a>
-    
-    <a href="https://forrestsu.github.io/tags/%E9%AA%8C%E5%85%89/">验光(1)</a>
     
     <a href="https://forrestsu.github.io/tags/%E9%AB%98%E5%8F%AF%E7%94%A8/">高可用(2)</a>
     
