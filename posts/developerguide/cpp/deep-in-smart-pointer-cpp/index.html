@@ -25,6 +25,18 @@
     <meta property="og:url" content="https://forrestsu.github.io/posts/developerguide/cpp/deep-in-smart-pointer-cpp/">
     <link rel="shortcut icon" href='/favicon.ico'  type="image/x-icon">
 
+    <script type="text/javascript">
+        (function () {
+            var storedTheme = null;
+            try {
+                storedTheme = localStorage.getItem('theme');
+            } catch (e) {}
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var theme = (storedTheme === 'dark' || storedTheme === 'light') ? storedTheme : (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
     <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
@@ -45,15 +57,31 @@
         <div class="col-group">
             <div class="site-name ">
                 
-                    <a id="logo" href="https://forrestsu.github.io">
+                    <a id="logo" href="https://forrestsu.github.io/">
                         程序员的冷浪漫
                     </a>
                 
                 <p class="description">专注于垂直行业 &#43; AI 应用落地、分布式微服务(异步, 高并发, 低延时, 高吞吐)、DDD软件架构</p>
             </div>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换黑白模式" title="切换黑白模式">
+                <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
             <div>
                 <nav id="nav-menu" class="clearfix">
-                    <a class="current" href="https://forrestsu.github.io">首页</a>
+                    <a class="current" href="https://forrestsu.github.io/">首页</a>
                     
                     <a  href="https://forrestsu.github.io/archives/" title="归档">归档</a>
                     
@@ -149,12 +177,12 @@
 <h2 id="2-原理分析">2 原理分析</h2>
 <h3 id="21-shared_ptr">2.1 shared_ptr</h3>
 <p>直接用 shared_ptr 管理一个堆上的裸指针对象：</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
 <table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>std<span style="color:#f92672">::</span>shared_ptr<span style="color:#f92672">&lt;</span>Good<span style="color:#f92672">&gt;</span> gp1(<span style="color:#66d9ef">new</span> Good());
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>std<span style="color:#f92672">::</span>shared_ptr<span style="color:#f92672">&lt;</span>Good<span style="color:#f92672">&gt;</span> gp1(<span style="color:#66d9ef">new</span> Good());
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>
@@ -180,30 +208,30 @@
 shared_ptr 管理 <code>T*对象</code>的生命周期，而 weak_ptr 管理 <code>ctrl_block_t*</code> 的生命周期。</p>
 <p>(3) 不对称<br>
 shared_ptr 可以构造对象产生(make_shared<T>() 或 shared_ptr(T*))，或者通过 weak_ptr 提升。</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
 <table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>weak_ptr<span style="color:#f92672">&lt;</span>T<span style="color:#f92672">&gt;</span> wp;
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>weak_ptr<span style="color:#f92672">&lt;</span>T<span style="color:#f92672">&gt;</span> wp;
 </span></span><span style="display:flex;"><span>shared_ptr<span style="color:#f92672">&lt;</span>T<span style="color:#f92672">&gt;</span> sp <span style="color:#f92672">=</span> wp.lock(); <span style="color:#75715e">//提升
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>weak_ptr<T> 通过拷贝 shared_ptr<T> 构造得到，或者直接拷贝(或移动构造)其他的 weak_ptr<T>。<br>
 <strong>也就是说, 第一个<code>有效的</code>weak_ptr<T> 一定从 shared_ptr<T> 拷贝得到的。</strong></p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
 <table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>shared_ptr<span style="color:#f92672">&lt;</span>T<span style="color:#f92672">&gt;</span> sp;
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>shared_ptr<span style="color:#f92672">&lt;</span>T<span style="color:#f92672">&gt;</span> sp;
 </span></span><span style="display:flex;"><span>weak_ptr<span style="color:#f92672">&lt;</span>T<span style="color:#f92672">&gt;</span> wp <span style="color:#f92672">=</span> sp;  <span style="color:#75715e">// 拷贝 shared_ptr 构造
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>weak_ptr<span style="color:#f92672">&lt;</span>T<span style="color:#f92672">&gt;</span> wp1 <span style="color:#f92672">=</span> wp; <span style="color:#75715e">// 拷贝 weak_ptr 构造 
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>weak_ptr<span style="color:#f92672">&lt;</span>T<span style="color:#f92672">&gt;</span> wp2 <span style="color:#f92672">=</span> std<span style="color:#f92672">::</span>move(wp1); <span style="color:#75715e">//weak_ptr move构造
+</span></span></span><span style="display:flex;"><span>weak_ptr<span style="color:#f92672">&lt;</span>T<span style="color:#f92672">&gt;</span> wp1 <span style="color:#f92672">=</span> wp; <span style="color:#75715e">// 拷贝 weak_ptr 构造 
+</span></span></span><span style="display:flex;"><span>weak_ptr<span style="color:#f92672">&lt;</span>T<span style="color:#f92672">&gt;</span> wp2 <span style="color:#f92672">=</span> std<span style="color:#f92672">::</span>move(wp1); <span style="color:#75715e">//weak_ptr move构造
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><h3 id="23-make_sharedt">2.3 make_shared&lt;T&gt;()</h3>
@@ -211,12 +239,12 @@ shared_ptr 可以构造对象产生(make_shared<T>() 或 shared_ptr(T*))，或�
 <p>好处1: 把指针计数器和对象一次性<code>一起分配</code>；提高内存分配效率。<br>
 好处2: 提高数据的局部性，引用计数和对象可能在同一内存页中(甚至是 same cache line)。</p>
 <p>所以, 一般来说, 我们推荐使用 make_shared 来创建shared_ptr对象, 能够有效的减少一次堆的小对象分配。</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
 <table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>std<span style="color:#f92672">::</span>shared_ptr<span style="color:#f92672">&lt;</span>Good<span style="color:#f92672">&gt;</span> gp1 <span style="color:#f92672">=</span> std<span style="color:#f92672">::</span>make_shared<span style="color:#f92672">&lt;</span>Good<span style="color:#f92672">&gt;</span>();
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>std<span style="color:#f92672">::</span>shared_ptr<span style="color:#f92672">&lt;</span>Good<span style="color:#f92672">&gt;</span> gp1 <span style="color:#f92672">=</span> std<span style="color:#f92672">::</span>make_shared<span style="color:#f92672">&lt;</span>Good<span style="color:#f92672">&gt;</span>();
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>
@@ -225,9 +253,9 @@ shared_ptr 可以构造对象产生(make_shared<T>() 或 shared_ptr(T*))，或�
         </a>
     </p>
 <h3 id="24-enable_shared_from_this">2.4 enable_shared_from_this</h3>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
 <table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
@@ -242,8 +270,8 @@ shared_ptr 可以构造对象产生(make_shared<T>() 或 shared_ptr(T*))，或�
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Good</span> <span style="color:#f92672">:</span> <span style="color:#66d9ef">public</span> std<span style="color:#f92672">::</span>enable_shared_from_this<span style="color:#f92672">&lt;</span>Good<span style="color:#f92672">&gt;</span> <span style="color:#75715e">// public 继承
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>{
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">Good</span> <span style="color:#f92672">:</span> <span style="color:#66d9ef">public</span> std<span style="color:#f92672">::</span>enable_shared_from_this<span style="color:#f92672">&lt;</span>Good<span style="color:#f92672">&gt;</span> <span style="color:#75715e">// public 继承
+</span></span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">public</span><span style="color:#f92672">:</span>
 </span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>shared_ptr<span style="color:#f92672">&lt;</span>Good<span style="color:#f92672">&gt;</span> getInstance() {
 </span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">shared_from_this</span>();
@@ -252,7 +280,7 @@ shared_ptr 可以构造对象产生(make_shared<T>() 或 shared_ptr(T*))，或�
 </span></span><span style="display:flex;"><span>};
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">// Good: the two shared_ptr&#39;s share the same object
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>std<span style="color:#f92672">::</span>shared_ptr<span style="color:#f92672">&lt;</span>Good<span style="color:#f92672">&gt;</span> gp1 <span style="color:#f92672">=</span> std<span style="color:#f92672">::</span>make_shared<span style="color:#f92672">&lt;</span>Good<span style="color:#f92672">&gt;</span>();
+</span></span></span><span style="display:flex;"><span>std<span style="color:#f92672">::</span>shared_ptr<span style="color:#f92672">&lt;</span>Good<span style="color:#f92672">&gt;</span> gp1 <span style="color:#f92672">=</span> std<span style="color:#f92672">::</span>make_shared<span style="color:#f92672">&lt;</span>Good<span style="color:#f92672">&gt;</span>();
 </span></span><span style="display:flex;"><span>std<span style="color:#f92672">::</span>shared_ptr<span style="color:#f92672">&lt;</span>Good<span style="color:#f92672">&gt;</span> gp2 <span style="color:#f92672">=</span> gp1<span style="color:#f92672">-&gt;</span>getInstance();
 </span></span><span style="display:flex;"><span>std<span style="color:#f92672">::</span>cout <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#34;gp2.use_count() = &#34;</span> <span style="color:#f92672">&lt;&lt;</span> gp2.use_count() <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#39;\n&#39;</span>; <span style="color:#75715e">// output 2
 </span></span></span></code></pre></td></tr></table>
@@ -334,9 +362,9 @@ delete ptr;
 问题来了, weak_ptr 会保持控制块(强引用, 以及弱引用的信息)的生命周期, 而因此连带着保持了对象分配的内存, 只有最后一个 weak_ptr 离开作用域时, 内存才会被释放. 原本强引用减为 0 时就可以释放的内存, 现在变为了强引用, 弱引用都减为 0 时才能释放, 意外的延迟了内存释放的时间. 这对于内存要求高的场景来说, 是一个需要注意的问题. 关于这个问题可以看这里 <a href="http://lanzkron.wordpress.com/2012/04/22/make_shared-almost-a-silver-bullet">make_shared, almost a silver bullet</a></p>
 <h2 id="附录">附录</h2>
 <p>测试代码:</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
 <table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
@@ -382,10 +410,10 @@ delete ptr;
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">44
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#75715e">#pragma pack(1)
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#75715e">#pragma pack(1)
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;memory&gt;</span><span style="color:#75715e">
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;iostream&gt;</span><span style="color:#75715e">
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+</span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">main</span>()
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>shared_ptr<span style="color:#f92672">&lt;</span>std<span style="color:#f92672">::</span>string<span style="color:#f92672">&gt;</span> sp <span style="color:#f92672">=</span> std<span style="color:#f92672">::</span>make_shared<span style="color:#f92672">&lt;</span>std<span style="color:#f92672">::</span>string<span style="color:#f92672">&gt;</span>(<span style="color:#e6db74">&#34;123&#34;</span>);
@@ -415,23 +443,23 @@ delete ptr;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>unique_ptr<span style="color:#f92672">&lt;</span>std<span style="color:#f92672">::</span>string<span style="color:#f92672">&gt;</span> up <span style="color:#f92672">=</span> std<span style="color:#f92672">::</span>make_unique<span style="color:#f92672">&lt;</span>std<span style="color:#f92672">::</span>string<span style="color:#f92672">&gt;</span>(<span style="color:#e6db74">&#34;hello&#34;</span>);
 </span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>cout <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#34;</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74"> sizeof(up) :&#34;</span> <span style="color:#f92672">&lt;&lt;</span> <span style="color:#66d9ef">sizeof</span> (up); <span style="color:#75715e">// 8 bytes
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+</span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>__uniq_ptr_impl<span style="color:#f92672">&lt;</span>std<span style="color:#f92672">::</span>string, std<span style="color:#f92672">::</span>default_delete<span style="color:#f92672">&lt;</span>std<span style="color:#f92672">::</span>string<span style="color:#f92672">&gt;&gt;</span> unique_imp;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>cout <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#34;</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74"> sizeof(unique_imp) :&#34;</span> <span style="color:#f92672">&lt;&lt;</span> <span style="color:#66d9ef">sizeof</span> (unique_imp); <span style="color:#75715e">// 8 bytes
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+</span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>tuple<span style="color:#f92672">&lt;</span>std<span style="color:#f92672">::</span>string<span style="color:#f92672">*</span>, std<span style="color:#f92672">::</span>default_delete<span style="color:#f92672">&lt;</span>std<span style="color:#f92672">::</span>string<span style="color:#f92672">&gt;&gt;</span> tup;
 </span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>cout <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#34;</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74"> sizeof(tuple&lt;pointer, deleter()&gt;) :&#34;</span> <span style="color:#f92672">&lt;&lt;</span> <span style="color:#66d9ef">sizeof</span> (tup); <span style="color:#75715e">// 8 bytes
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    std<span style="color:#f92672">::</span>cout <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#34;</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>;
+</span></span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>cout <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#34;</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>;
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span>  <span style="color:#ae81ff">0</span>;
 </span></span><span style="display:flex;"><span>}
 </span></span><span style="display:flex;"><span><span style="color:#75715e">#pragma pack()
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>输出结果：</p>
-<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
 <table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
@@ -449,7 +477,7 @@ delete ptr;
 </span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
 </span></code></pre></td>
 <td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
-<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#75715e">/**
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#75715e">/**
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e"> * # g++ -g -Wall main.cpp -o a.out
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e"> * # ./a.out
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">sizeof  std::shared_ptr&lt;string&gt; 16
@@ -486,10 +514,6 @@ delete ptr;
         
         <li><a href="/posts/developerguide/cpp/about-null-0-nullptr/">C&#43;&#43;关于NULL、0、nullptr</a></li>
         
-        <li><a href="/posts/work/hundsun2015/%E6%81%92%E7%94%9F%E4%B8%80%E5%B9%B4%E5%8D%8A%E5%B7%A5%E4%BD%9C%E4%BD%93%E9%AA%8C/">恒生一年半工作体验</a></li>
-        
-        <li><a href="/posts/developerguide/library/zeromq-%E5%85%A5%E9%97%A8/">zeromq 入门</a></li>
-        
     </ul>
 </div>
 
@@ -517,13 +541,23 @@ delete ptr;
 
     
     
-    <div class="post bg-white">
-      <script src="https://utteranc.es/client.js"
-            repo= "ForrestSu/ForrestSu.github.io"
-            issue-term="title"
-            theme="github-light"
-            crossorigin="anonymous"
-            async>
+    <div class="post bg-white" id="utterances-container">
+      <script type="text/javascript">
+        (function () {
+          var container = document.getElementById('utterances-container');
+          if (!container) return;
+          var currentTheme = document.documentElement.getAttribute('data-theme');
+          var defaultLight = 'github-light';
+          var utterancTheme = currentTheme === 'dark' ? 'github-dark' : defaultLight;
+          var script = document.createElement('script');
+          script.src = 'https://utteranc.es/client.js';
+          script.setAttribute('repo', 'ForrestSu\/ForrestSu.github.io');
+          script.setAttribute('issue-term', 'title');
+          script.setAttribute('theme', utterancTheme);
+          script.setAttribute('crossorigin', 'anonymous');
+          script.async = true;
+          container.appendChild(script);
+        })();
       </script>
     </div>
     
@@ -534,7 +568,7 @@ delete ptr;
 
                     <footer id="footer">
     <div>
-        &copy; 2026 <a href="https://forrestsu.github.io">程序员的冷浪漫 By ForrestSun</a>
+        &copy; 2026 <a href="https://forrestsu.github.io/">程序员的冷浪漫 By ForrestSun</a>
         .Powered by <a rel="nofollow noreferer noopener" href="https://blog.csdn.net/sunquana" target="_blank">sunquan</a>.
         
     </div>
@@ -554,6 +588,7 @@ delete ptr;
     <script src='//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML' async></script><script src="//cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"></script>
 
 <a id="rocket" href="#top"></a>
+<script type="text/javascript" src='/js/theme.js?v=0.0.1' defer></script>
 <script type="text/javascript" src='/js/totop.js?v=0.0.0' async=""></script>
 <style type="text/css">
 div.highlight {
@@ -643,7 +678,7 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
         <form id="search" action='//www.google.com/search' method="get" accept-charset="utf-8" target="_blank" _lpchecked="1">
       
       <input type="text" name="q" maxlength="20" placeholder="Search">
-      <input type="hidden" name="sitesearch" value="https://forrestsu.github.io">
+      <input type="hidden" name="sitesearch" value="https://forrestsu.github.io/">
       <button type="submit" class="submit icon-search"></button>
 </form>
     </section>
@@ -773,7 +808,7 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
     
     <a href="https://forrestsu.github.io/tags/2023/">2023(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/about/">about(1)</a>
+    <a href="https://forrestsu.github.io/tags/about/">About(1)</a>
     
     <a href="https://forrestsu.github.io/tags/ac%E8%87%AA%E5%8A%A8%E6%9C%BA/">AC自动机(1)</a>
     
@@ -781,33 +816,33 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
     
     <a href="https://forrestsu.github.io/tags/ai%E5%88%86%E8%BA%AB/">AI分身(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/algorithm/">algorithm(3)</a>
+    <a href="https://forrestsu.github.io/tags/algorithm/">Algorithm(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/atomic/">atomic(1)</a>
+    <a href="https://forrestsu.github.io/tags/atomic/">Atomic(1)</a>
     
     <a href="https://forrestsu.github.io/tags/bigdata/">BigData(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/busy/">busy(1)</a>
+    <a href="https://forrestsu.github.io/tags/busy/">Busy(1)</a>
     
     <a href="https://forrestsu.github.io/tags/c&#43;&#43;11/">C&#43;&#43;11(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/cache/">cache(3)</a>
+    <a href="https://forrestsu.github.io/tags/cache/">Cache(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/chrome/">chrome(1)</a>
+    <a href="https://forrestsu.github.io/tags/chrome/">Chrome(1)</a>
     
     <a href="https://forrestsu.github.io/tags/circuit-breaker/">Circuit Breaker(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/cluster/">cluster(1)</a>
+    <a href="https://forrestsu.github.io/tags/cluster/">Cluster(1)</a>
     
     <a href="https://forrestsu.github.io/tags/cmake/">CMake(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/cmd/">cmd(1)</a>
+    <a href="https://forrestsu.github.io/tags/cmd/">Cmd(1)</a>
     
     <a href="https://forrestsu.github.io/tags/code-review/">Code Review(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/communication/">communication(1)</a>
+    <a href="https://forrestsu.github.io/tags/communication/">Communication(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/core/">core(1)</a>
+    <a href="https://forrestsu.github.io/tags/core/">Core(1)</a>
     
     <a href="https://forrestsu.github.io/tags/cpa/">CPA(1)</a>
     
@@ -833,19 +868,19 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
     
     <a href="https://forrestsu.github.io/tags/dp/">DP(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/duck-type/">duck-type(1)</a>
+    <a href="https://forrestsu.github.io/tags/duck-type/">Duck-Type(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/echarts/">echarts(1)</a>
+    <a href="https://forrestsu.github.io/tags/echarts/">Echarts(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/epoll/">epoll(1)</a>
+    <a href="https://forrestsu.github.io/tags/epoll/">Epoll(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/etcd/">etcd(1)</a>
+    <a href="https://forrestsu.github.io/tags/etcd/">Etcd(1)</a>
     
     <a href="https://forrestsu.github.io/tags/eureka/">Eureka(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/event/">event(1)</a>
+    <a href="https://forrestsu.github.io/tags/event/">Event(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/eventfd/">eventfd(1)</a>
+    <a href="https://forrestsu.github.io/tags/eventfd/">Eventfd(1)</a>
     
     <a href="https://forrestsu.github.io/tags/feeling/">Feeling(1)</a>
     
@@ -853,37 +888,37 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
     
     <a href="https://forrestsu.github.io/tags/gerrit/">Gerrit(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/git/">git(6)</a>
+    <a href="https://forrestsu.github.io/tags/git/">Git(6)</a>
     
-    <a href="https://forrestsu.github.io/tags/github/">github(1)</a>
+    <a href="https://forrestsu.github.io/tags/github/">Github(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/go/">go(3)</a>
+    <a href="https://forrestsu.github.io/tags/go/">Go(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/go-cmp/">go-cmp(1)</a>
+    <a href="https://forrestsu.github.io/tags/go-cmp/">Go-Cmp(1)</a>
     
     <a href="https://forrestsu.github.io/tags/golang/">Golang(7)</a>
     
-    <a href="https://forrestsu.github.io/tags/hardware/">hardware(1)</a>
+    <a href="https://forrestsu.github.io/tags/hardware/">Hardware(1)</a>
     
     <a href="https://forrestsu.github.io/tags/hundsun/">Hundsun(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/intersection/">intersection(1)</a>
+    <a href="https://forrestsu.github.io/tags/intersection/">Intersection(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/iphone/">iPhone(1)</a>
+    <a href="https://forrestsu.github.io/tags/iphone/">IPhone(1)</a>
     
     <a href="https://forrestsu.github.io/tags/java/">Java(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/js/">js(1)</a>
+    <a href="https://forrestsu.github.io/tags/js/">Js(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/kafka/">kafka(2)</a>
+    <a href="https://forrestsu.github.io/tags/kafka/">Kafka(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/lambda/">lambda(1)</a>
+    <a href="https://forrestsu.github.io/tags/lambda/">Lambda(1)</a>
     
     <a href="https://forrestsu.github.io/tags/languages/">Languages(2)</a>
     
     <a href="https://forrestsu.github.io/tags/leetcode/">LeetCode(4)</a>
     
-    <a href="https://forrestsu.github.io/tags/libuv/">libuv(1)</a>
+    <a href="https://forrestsu.github.io/tags/libuv/">Libuv(1)</a>
     
     <a href="https://forrestsu.github.io/tags/life/">Life(12)</a>
     
@@ -893,107 +928,107 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
     
     <a href="https://forrestsu.github.io/tags/logreplay/">LogReplay(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/lua/">lua(3)</a>
+    <a href="https://forrestsu.github.io/tags/lua/">Lua(3)</a>
     
     <a href="https://forrestsu.github.io/tags/macos/">MacOS(1)</a>
     
     <a href="https://forrestsu.github.io/tags/mysql/">MySQL(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/mysqldump/">mysqldump(1)</a>
+    <a href="https://forrestsu.github.io/tags/mysqldump/">Mysqldump(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/narrow-cast/">narrow cast(1)</a>
+    <a href="https://forrestsu.github.io/tags/narrow-cast/">Narrow Cast(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/nullptr/">nullptr(1)</a>
+    <a href="https://forrestsu.github.io/tags/nullptr/">Nullptr(1)</a>
     
     <a href="https://forrestsu.github.io/tags/obsidian/">Obsidian(1)</a>
     
     <a href="https://forrestsu.github.io/tags/okr/">OKR(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/oneof/">oneof(1)</a>
+    <a href="https://forrestsu.github.io/tags/oneof/">Oneof(1)</a>
     
     <a href="https://forrestsu.github.io/tags/opentelemetry/">OpenTelemetry(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/owners/">owners(1)</a>
+    <a href="https://forrestsu.github.io/tags/owners/">Owners(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/pkg/">pkg(2)</a>
+    <a href="https://forrestsu.github.io/tags/pkg/">Pkg(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/plan/">plan(1)</a>
+    <a href="https://forrestsu.github.io/tags/plan/">Plan(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/plugin/">plugin(2)</a>
+    <a href="https://forrestsu.github.io/tags/plugin/">Plugin(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/plugins/">plugins(1)</a>
+    <a href="https://forrestsu.github.io/tags/plugins/">Plugins(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/poll/">poll(1)</a>
+    <a href="https://forrestsu.github.io/tags/poll/">Poll(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/postman/">postman(1)</a>
+    <a href="https://forrestsu.github.io/tags/postman/">Postman(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/promise/">promise(1)</a>
+    <a href="https://forrestsu.github.io/tags/promise/">Promise(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/proto3/">proto3(1)</a>
+    <a href="https://forrestsu.github.io/tags/proto3/">Proto3(1)</a>
     
     <a href="https://forrestsu.github.io/tags/protobuf/">Protobuf(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/raft/">raft(1)</a>
+    <a href="https://forrestsu.github.io/tags/raft/">Raft(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/rb-tree/">rb-tree(1)</a>
+    <a href="https://forrestsu.github.io/tags/rb-tree/">Rb-Tree(1)</a>
     
     <a href="https://forrestsu.github.io/tags/reactive/">Reactive(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/ready_future/">ready_future(1)</a>
+    <a href="https://forrestsu.github.io/tags/ready_future/">Ready_future(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/rebase/">rebase(1)</a>
+    <a href="https://forrestsu.github.io/tags/rebase/">Rebase(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/recommend/">recommend(2)</a>
+    <a href="https://forrestsu.github.io/tags/recommend/">Recommend(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/recursive/">recursive(2)</a>
+    <a href="https://forrestsu.github.io/tags/recursive/">Recursive(2)</a>
     
     <a href="https://forrestsu.github.io/tags/redis/">Redis(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/reflection/">reflection(3)</a>
+    <a href="https://forrestsu.github.io/tags/reflection/">Reflection(3)</a>
     
     <a href="https://forrestsu.github.io/tags/registry-center/">Registry Center(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/resume/">resume(1)</a>
+    <a href="https://forrestsu.github.io/tags/resume/">Resume(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/rpm/">rpm(1)</a>
+    <a href="https://forrestsu.github.io/tags/rpm/">Rpm(1)</a>
     
     <a href="https://forrestsu.github.io/tags/sdd/">SDD(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/seastar/">seastar(4)</a>
+    <a href="https://forrestsu.github.io/tags/seastar/">Seastar(4)</a>
     
-    <a href="https://forrestsu.github.io/tags/select/">select(2)</a>
+    <a href="https://forrestsu.github.io/tags/select/">Select(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/set/">set(1)</a>
+    <a href="https://forrestsu.github.io/tags/set/">Set(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/shared_ptr/">shared_ptr(1)</a>
+    <a href="https://forrestsu.github.io/tags/shared_ptr/">Shared_ptr(1)</a>
     
     <a href="https://forrestsu.github.io/tags/sigabrt/">SIGABRT(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/sql/">sql(2)</a>
+    <a href="https://forrestsu.github.io/tags/sql/">Sql(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/stdthread/">std::thread(1)</a>
+    <a href="https://forrestsu.github.io/tags/stdthread/">Std::thread(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/syscall/">syscall(1)</a>
+    <a href="https://forrestsu.github.io/tags/syscall/">Syscall(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/tcp/">tcp(1)</a>
+    <a href="https://forrestsu.github.io/tags/tcp/">Tcp(1)</a>
     
     <a href="https://forrestsu.github.io/tags/thinking/">Thinking(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/timeout/">timeout(1)</a>
+    <a href="https://forrestsu.github.io/tags/timeout/">Timeout(1)</a>
     
     <a href="https://forrestsu.github.io/tags/todolist/">TodoList(1)</a>
     
     <a href="https://forrestsu.github.io/tags/tools/">Tools(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/tracing/">tracing(1)</a>
+    <a href="https://forrestsu.github.io/tags/tracing/">Tracing(1)</a>
     
     <a href="https://forrestsu.github.io/tags/travel/">Travel(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/unique_ptr/">unique_ptr(1)</a>
+    <a href="https://forrestsu.github.io/tags/unique_ptr/">Unique_ptr(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/unwound-stack/">unwound stack(1)</a>
+    <a href="https://forrestsu.github.io/tags/unwound-stack/">Unwound Stack(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/weak_ptr/">weak_ptr(1)</a>
+    <a href="https://forrestsu.github.io/tags/weak_ptr/">Weak_ptr(1)</a>
     
     <a href="https://forrestsu.github.io/tags/web/">Web(2)</a>
     
@@ -1001,11 +1036,11 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
     
     <a href="https://forrestsu.github.io/tags/work/">Work(9)</a>
     
-    <a href="https://forrestsu.github.io/tags/zeromq/">zeromq(2)</a>
+    <a href="https://forrestsu.github.io/tags/zeromq/">Zeromq(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/zookeeper/">zookeeper(2)</a>
+    <a href="https://forrestsu.github.io/tags/zookeeper/">Zookeeper(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/zsh/">zsh(1)</a>
+    <a href="https://forrestsu.github.io/tags/zsh/">Zsh(1)</a>
     
     <a href="https://forrestsu.github.io/tags/%E4%B8%AA%E4%BA%BA%E6%97%85%E6%B8%B8/">个人旅游(1)</a>
     

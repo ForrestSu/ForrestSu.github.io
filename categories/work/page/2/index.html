@@ -13,6 +13,10 @@
     <meta property="og:title" content="Work - 程序员的冷浪漫">
     <meta property="og:type" content="article">
         
+    <meta property="article:published_time" content='2023-01-03T14:39:00&#43;08:00'>
+        
+        
+    <meta property="article:modified_time" content='2023-01-03T14:39:00&#43;08:00'>
         
     <meta name="Keywords" content="Go, C&#43;&#43;, zeromq, libuv, seastar">
     <meta name="description" content="Work">
@@ -20,6 +24,18 @@
     <meta name="author" content="ForrestSun">
     <meta property="og:url" content="https://forrestsu.github.io/categories/work/">
     <link rel="shortcut icon" href='/favicon.ico'  type="image/x-icon">
+
+    <script type="text/javascript">
+        (function () {
+            var storedTheme = null;
+            try {
+                storedTheme = localStorage.getItem('theme');
+            } catch (e) {}
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var theme = (storedTheme === 'dark' || storedTheme === 'light') ? storedTheme : (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
@@ -42,15 +58,31 @@
         <div class="col-group">
             <div class="site-name ">
                 
-                    <a id="logo" href="https://forrestsu.github.io">
+                    <a id="logo" href="https://forrestsu.github.io/">
                         程序员的冷浪漫
                     </a>
                 
                 <p class="description">专注于垂直行业 &#43; AI 应用落地、分布式微服务(异步, 高并发, 低延时, 高吞吐)、DDD软件架构</p>
             </div>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换黑白模式" title="切换黑白模式">
+                <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
             <div>
                 <nav id="nav-menu" class="clearfix">
-                    <a class="" href="https://forrestsu.github.io">首页</a>
+                    <a class="" href="https://forrestsu.github.io/">首页</a>
                     
                     <a  href="https://forrestsu.github.io/archives/" title="归档">归档</a>
                     
@@ -105,7 +137,18 @@
 
 
         <div class="post-content">
-            2017-07-28 Preface 今天是我参加公司的第二次全体会议，每次 Boss 都会讲很多东西，虽然有很多不理解，但是潜意识里面还是非常认同，很多观点能产生共鸣。 我是 2017年 4 月 10 日入职一个40人左右的小型创业公司，到今天(20170608)差不多快2个月，创业公司能迫使你成长的更加快 :)。 有时候，很多事需要你自己去 handle ！ 1 Business Driven 公司都是由业务驱动的，而且是那些赚钱的业务决定了这个公司成长有多快，走多远。 技术往往是第一生产力，我们要能够 Perceive (感知)新技术，看是否能够对当下的业务有提升。 (1) 不要为追求新技术而用新技术，要以业务需求为主导来……
+            <p><code>2017-07-28</code></p>
+<h3 id="preface">Preface</h3>
+<p>  　今天是我参加公司的第二次全体会议，每次 Boss 都会讲很多东西，虽然有很多不理解，但是潜意识里面还是非常认同，很多观点能产生共鸣。
+　　我是 2017年 4 月 10 日入职一个40人左右的小型创业公司，到今天(20170608)差不多快2个月，创业公司能迫使你成长的更加快 :)。 <code>有时候，很多事需要你自己去 handle ！</code></p>
+<h3 id="1-business-driven">1 Business Driven</h3>
+<p>　　公司都是由业务驱动的，而且是那些赚钱的业务决定了这个公司成长有多快，走多远。 技术往往是第一生产力，我们要能够 Perceive (感知)新技术，看是否能够对当下的业务有提升。</p>
+<blockquote>
+<p>(1) 不要为追求新技术而用新技术，要以业务需求为主导来采用新技术。
+(2) 新技术层出不穷，还没等我们掌握，又有新的技术出现了，感觉handle不过来。
+(3) 工作中有时间要去了解新技术，新思路，新方法，要敢于尝试，去做一些事。
+(4) 业余时间参加 <strong>技术沙龙</strong>、<strong>开发者大会</strong> 也是极好的。</p>
+</blockquote>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/work/toptrade2017/%E8%B0%88%E5%88%9B%E4%B8%9A%E5%85%AC%E5%8F%B8%E7%9A%84%E4%BE%8B%E4%BC%9A/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -135,7 +178,73 @@
 
 
         <div class="post-content">
-            1 目前的工作模块划分data-20170609 Team1 : z(Teamleader) (10人左右) Module front-developers backend developers 1 T0Service huoyanfeng、liuchengbo sunquan 2 Risk liuwei、zhangyue liuwei、zhangyue 3 Account Management guoyuzhen guoyuzhen 4 Quotes konghairong lizhijian 期货高频 yantao yantao 衍生数据计算 - lizhijian 测试：1人 HR&amp;财务：1人 Team2 : App(Andriod &amp;&amp; IOS) Team (4~5 人) Team3 : Trading Team (5人左右) Team4 : 金工数据 Team (4人左右) 2 2017下半年的工作重心 近期已经完成的 Task List： 1 ZMQ 消息1帧改为2帧，第1帧 改为主题，第2帧传递数据。（需要考虑smooth migration） 2 银河策略宝： 客户端c……
+            <h2 id="1-目前的工作模块划分data-20170609">1 目前的工作模块划分<code>data-20170609</code></h2>
+<p>Team1 : z(Teamleader) (10人左右)</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">Module</th>
+					<th style="text-align: center">front-developers</th>
+					<th style="text-align: center">backend developers</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left">1 T0Service</td>
+					<td style="text-align: center">huoyanfeng、liuchengbo</td>
+					<td style="text-align: center">sunquan</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">2  Risk</td>
+					<td style="text-align: center">liuwei、zhangyue</td>
+					<td style="text-align: center">liuwei、zhangyue</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">3  Account Management</td>
+					<td style="text-align: center">guoyuzhen</td>
+					<td style="text-align: center">guoyuzhen</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">4 Quotes</td>
+					<td style="text-align: center">konghairong</td>
+					<td style="text-align: center"><strong>lizhijian</strong></td>
+			</tr>
+			<tr>
+					<td style="text-align: left">　  期货高频</td>
+					<td style="text-align: center">yantao</td>
+					<td style="text-align: center">yantao</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">　  衍生数据计算</td>
+					<td style="text-align: center">-</td>
+					<td style="text-align: center"><strong>lizhijian</strong></td>
+			</tr>
+			<tr>
+					<td style="text-align: left">测试：1人　　HR&amp;财务：1人</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td style="text-align: left">Team2 : App(Andriod &amp;&amp; IOS) Team (4~5 人)</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td style="text-align: left">Team3 : Trading Team (5人左右)</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td style="text-align: left">Team4 : 金工数据 Team (4人左右)</td>
+					<td></td>
+					<td></td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="2--2017下半年的工作重心">2  2017下半年的工作重心</h2>
+<p>近期已经完成的 Task List：
+　　1 ZMQ 消息1帧改为2帧，第1帧 改为主题，第2帧传递数据。（<code>需要考虑smooth migration</code>）
+　　2 银河策略宝： 客户端cache 优化，需要考虑去除中间件。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/work/toptrade2017/%E5%B7%A5%E4%BD%9C%E9%87%8D%E5%BF%83%E6%A2%B3%E7%90%86/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -165,7 +274,12 @@
 
 
         <div class="post-content">
-            前言 我是2015年6月毕业就来到恒生电子工作，算上3个月实习期，到今天(2017-02-21)将近有2年光景。 先简单介绍下我这边的工作情况：我工作的部门是恒生起步比较早的部门—资产管理事业部（隶属于资产管理事业部&lt;下面有研发一二三四、投资一部、投资二部共6个子部门&gt;）。 每个部门都有一个到多个产品，一个产品即一个BU。比如我所在的投资二部目前有4个小BU（资管SQL版本，非标1.0，非标2.0，QDII境外投资）资管SQL是逐渐被O32的替换的产品，QDII也是拿了O32一个版本来独立……
+            <h2 id="前言">前言</h2>
+<p>  　 我是2015年6月毕业就来到恒生电子工作，算上3个月实习期，到今天(<code>2017-02-21</code>)将近有2年光景。
+先简单介绍下我这边的工作情况：我工作的部门是恒生起步比较早的部门—资产管理事业部（隶属于资产管理事业部&lt;下面有研发一二三四、投资一部、投资二部共6个子部门&gt;）。
+　　每个部门都有一个到多个产品，一个产品即一个BU。比如我所在的投资二部目前有4个小BU（资管SQL版本，非标1.0，非标2.0，QDII境外投资）资管SQL是逐渐被O32的替换的产品，QDII也是拿了O32一个版本来独立开发的。
+　　我所在的团队，主要包含以下小组: 风控、日终、交易、报盘、查询、周边。 我这边主要负责：<strong>报盘+部分交易+部分周边</strong>。
+　　周边主要包括 UFX/EI统一接入（C++编写）。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/work/hundsun2015/%E6%81%92%E7%94%9F%E4%B8%80%E5%B9%B4%E5%8D%8A%E5%B7%A5%E4%BD%9C%E4%BD%93%E9%AA%8C/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -195,7 +309,17 @@
 
 
         <div class="post-content">
-            工作流程 一、 梳理工作流程 售前去聊客户，看客户有没有新的业务需求，具体是哪家券商，然后达到对应的券商的业务接口。 业务人员 通过网络或者咨询客户业务部门等渠道了解，具体的业务流程，业务属性，以及想要实现的功能。 经过一轮业务分析，然后找客户确认功能需求。 开发拿到业务需求，确认信息是否足够，然后制定相应的修改方案。并进行修改方案评审，评审通过则分配到具体开发，进行修改。 开发修改完成然后递交集成，然后分发到测试，测试验证完毕。 最后客户测试环境线上测试通过，部署到生产。 二、 还需要熟悉的模块 消息机制、主推，共享……
+            <h2 id="工作流程">工作流程</h2>
+<h2 id="一-梳理工作流程">一、 梳理工作流程</h2>
+<p>　　售前去聊客户，看客户有没有新的业务需求，具体是哪家券商，然后达到对应的券商的业务接口。
+　　业务人员 通过网络或者咨询客户业务部门等渠道了解，具体的业务流程，业务属性，以及想要实现的功能。
+经过一轮业务分析，然后找客户确认功能需求。
+　　开发拿到业务需求，确认信息是否足够，然后制定相应的修改方案。并进行修改方案评审，评审通过则分配到具体开发，进行修改。
+　　开发修改完成然后递交集成，然后分发到测试，测试验证完毕。
+　　最后客户测试环境线上测试通过，部署到生产。</p>
+<h2 id="二-还需要熟悉的模块">二、 还需要熟悉的模块</h2>
+<p>　 消息机制、主推，共享内存插件。</p>
+<p>　 后续会涉及消息主推，UFX消息插件的开发。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/work/hundsun2015/%E6%81%92%E7%94%9F%E5%B7%A5%E4%BD%9C%E6%A2%B3%E7%90%86/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -225,7 +349,30 @@
 
 
         <div class="post-content">
-            1 概述 目前，我主要负责QDII的报盘，涉及证券代码的资讯、行情、交易报盘等任务。 操作手册《QDII操作手册－转换机部分.docx》 1 、设计文档 2。清单如下: qdii_archivehq (境外行情归档，境外业务日期自动切换) qdii_baseinfo (一系列彭博行情文件转换任务) qdii_fix (FIX转换任务) qdii_futhsfix (境外FIX期货报盘) qdii_hsfix (恒生FIX转换任务) qdii_realhq (彭博实时行情任务，聚源行情转换任务) qdii_reuterhq (路透Xtra3000行情转换) qdii_spfut (境外统一期货委托、 境外统一期货成交 、 境外统一期货行情) 下面有 √ 的任务需要代码走读。 2 转换任务逻辑 境外行情归档/ 境外业务日期自动……
+            <h2 id="1-概述">1 概述</h2>
+<p> 　目前，我主要负责QDII的报盘，涉及证券代码的资讯、行情、交易报盘等任务。<br>
+操作手册《QDII操作手册－转换机部分.docx》 <sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> 、设计文档 <sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>。清单如下:</p>
+<ul>
+<li>qdii_archivehq (<code>境外行情归档</code>，<code>境外业务日期自动切换</code>)</li>
+<li>qdii_baseinfo  (一系列<code>彭博行情文件转换任务</code>)</li>
+<li>qdii_fix (<code>FIX转换任务</code>)</li>
+<li>qdii_futhsfix (<code>境外FIX期货报盘</code>)</li>
+<li>qdii_hsfix  (<code>恒生FIX转换任务</code>)</li>
+<li>qdii_realhq (<code>彭博实时行情任务</code>，<code>聚源行情转换任务</code>)</li>
+<li>qdii_reuterhq  (<code>路透Xtra3000行情转换</code>)</li>
+<li>qdii_spfut  (<code>境外统一期货委托</code>、 <code>境外统一期货成交</code> 、 <code>境外统一期货行情</code>)</li>
+</ul>
+<blockquote>
+<p>下面有 <code>√</code> 的任务需要代码走读。</p>
+</blockquote>
+<h2 id="2-转换任务逻辑">2 转换任务逻辑</h2>
+<h3 id="境外行情归档-境外业务日期自动切换">境外行情归档/ 境外业务日期自动切换</h3>
+<p><strong>境外行情归档</strong><br>
+首次启动检查境外非期货市场是否有历史行情（tstockinfo每个市场只保留一天的行情数据），有历史行情则进行行情填充（sp_qdii_makeup_stockinfo）。<br>
+然后任务一直检查是否有市场闭市，然后执行行情归档操作（sp_qdii_market_store）<br>
+<strong>境外业务日期自动切换</strong><br>
+线程1 负责循环调用存储过程：sp_qdii_marketbusintrance（根据市场和品种进行业务日期的切换）<br>
+线程2 负责循环调用存储过程：sp_qdii_businentrancefuture（期货基金业务初始化）</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/work/hundsun2015/qdii%E8%BD%AC%E6%8D%A2%E6%9C%BA%E5%B7%A5%E4%BD%9C%E6%B1%87%E6%80%BB/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -255,7 +402,8 @@
 
 
         <div class="post-content">
-            前言 今年是来恒生的第二年（如果算上实习的话）……
+            <h2 id="前言">前言</h2>
+<p>　　今年是来恒生的第二年（如果算上实习的话）</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/work/%E8%AE%A1%E5%88%92%E4%B8%8E%E6%80%BB%E7%BB%93/2016-%E4%B8%AA%E4%BA%BA%E6%80%BB%E7%BB%93/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -285,7 +433,21 @@
 
 
         <div class="post-content">
-            时间：2017年1月26~ 2017年2月3日 1月26日 计划和同学聚会 1月27日 除夕 1月28日 初一，在家呆着。 1月29日 时间：2017年1月26~ 2017年2月3日 1月26日 计划和同学聚会 1月27日 除夕 1月28日 初一，在家呆着。 1月29日……
+            <p>时间：2017年1月26~ 2017年2月3日</p>
+<p>1月26日  计划和同学聚会</p>
+<p>1月27日 除夕</p>
+<p>1月28日 初一，在家呆着。</p>
+<p>1月29日
+时间：2017年1月26~ 2017年2月3日</p>
+<p>1月26日  计划和同学聚会</p>
+<p>1月27日 除夕</p>
+<p>1月28日 初一，在家呆着。</p>
+<p>1月29日</p>
+<p>
+        <a data-fancybox="gallery" href="/images/java-stack-component.png">
+            <img class="mx-auto" alt="java-stack-component" src="/images/java-stack-component.png" />
+        </a>
+    </p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/work/%E8%AE%A1%E5%88%92%E4%B8%8E%E6%80%BB%E7%BB%93/2017-%E6%96%B0%E5%B9%B4%E8%AE%A1%E5%88%92/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -315,7 +477,20 @@
 
 
         <div class="post-content">
-            我的优点 好像还没发现什么优点&hellip; &gt;_&lt; 我的不足之处 1 演讲或者给别人分享的时候：&lt;我声音太小&gt; 2017-02-08 声音要大一点。（不然声音太小，会显得很没有底气） 2 &lt;不够谦逊&gt; 2017-08-07 (1) 务必时刻保持一颗谦虚的心，背后多言他人的溢美之词，我只需取其善者而从之，不善者而改之。 (2) 也不能自己的想法强加给别人，我只需要管好我自己。(己所不欲，勿施于人; 穷则独善其身) (3) 毕竟写点业务代码也没啥难的，都有成熟的解决方案，我的眼光应该放的更长远，有发牢骚的时间，还不如看看框架和底层 (发挥算法还没荒废了)。 (4)……
+            <h2 id="我的优点">我的优点</h2>
+<p>好像还没发现什么优点&hellip; &gt;_&lt;</p>
+<h2 id="我的不足之处">我的不足之处</h2>
+<p>1  演讲或者给别人分享的时候：<strong>&lt;我声音太小&gt;</strong> 2017-02-08</p>
+<blockquote>
+<p>声音要大一点。（不然声音太小，会显得很没有底气）</p>
+</blockquote>
+<p>2 <strong>&lt;不够谦逊&gt;</strong> 2017-08-07</p>
+<blockquote>
+<p>(1) 务必时刻保持一颗谦虚的心，背后多言他人的溢美之词，我只需取其善者而从之，不善者而改之。
+(2) 也不能自己的想法强加给别人，我只需要管好我自己。(己所不欲，勿施于人; 穷则独善其身)
+(3) 毕竟写点业务代码也没啥难的，都有成熟的解决方案，我的眼光应该放的更长远，有发牢骚的时间，还不如看看框架和底层 (发挥算法还没荒废了)。
+(4) 时常反思自己的一言一行，换位思考。(慎言笃行)</p>
+</blockquote>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/work/%E8%AE%A1%E5%88%92%E4%B8%8E%E6%80%BB%E7%BB%93/2017-%E4%B8%AA%E4%BA%BA%E7%9A%84%E4%BC%98%E7%82%B9%E4%B8%8E%E4%B8%8D%E8%B6%B3/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -333,7 +508,7 @@
 
 <div class="post-meta">
   <span>| 字数 </span>
-  337
+  335
 </div>
 
 <div class="post-meta meta-category">
@@ -345,7 +520,15 @@
 
 
         <div class="post-content">
-            我今年23岁，从毕业到今天(2016-08-18)，大约来杭州工作也有一年时间了。 工作上 今天晚上7:30领导半年度谈话，浑浑噩噩又过了半年，没有了寒暑假的日子感觉就是度年如日，自从我导师离职，加入到QD小组快有3～4月了，感觉工作任务有点多，但是整体还好。后续还需要提高工作效率。凌总问我以后是想走业务路线还是技术路线？答曰：还没想好！应该是时候规划一下了。 下半年主要是境外期货业务。 生活上 生活上整体还好，这半年都宅在房子里，西湖都没去几次～说来惭愧。体重长胖了几斤。大约每两周用微信给爷爷打一次电话……
+            <p>我今年23岁，从毕业到今天(2016-08-18)，大约来杭州工作也有一年时间了。</p>
+<h2 id="工作上">工作上</h2>
+<p>今天晚上7:30领导半年度谈话，浑浑噩噩又过了半年，没有了寒暑假的日子感觉就是度年如日，自从我导师离职，加入到QD小组快有3～4月了，感觉工作任务有点多，但是整体还好。后续还需要提高工作效率。凌总问我以后是想走业务路线还是技术路线？答曰：还没想好！应该是时候规划一下了。
+下半年主要是境外期货业务。</p>
+<h2 id="生活上">生活上</h2>
+<p>生活上整体还好，这半年都宅在房子里，西湖都没去几次～说来惭愧。体重长胖了几斤。大约每两周用微信给爷爷打一次电话。</p>
+<h2 id="学习上">学习上</h2>
+<p>计划看十本书 现在大约看了5本，每周计划写一次的博客只写了几篇，计划旅游还没有着落。看了一部美剧(囧)。后面得规划下时间。
+<del>记于江畔云庐 2016-08-19 00:28</del></p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/work/%E8%AE%A1%E5%88%92%E4%B8%8E%E6%80%BB%E7%BB%93/2016-%E5%B9%B4%E4%B8%AD%E6%80%BB%E7%BB%93/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -381,7 +564,7 @@
 
                     <footer id="footer">
     <div>
-        &copy; 2026 <a href="https://forrestsu.github.io">程序员的冷浪漫 By ForrestSun</a>
+        &copy; 2026 <a href="https://forrestsu.github.io/">程序员的冷浪漫 By ForrestSun</a>
         .Powered by <a rel="nofollow noreferer noopener" href="https://blog.csdn.net/sunquana" target="_blank">sunquan</a>.
         
     </div>
@@ -390,6 +573,7 @@
 
 
 <a id="rocket" href="#top"></a>
+<script type="text/javascript" src='/js/theme.js?v=0.0.1' defer></script>
 <script type="text/javascript" src='/js/totop.js?v=0.0.0' async=""></script>
 
 
@@ -405,7 +589,7 @@
         <form id="search" action='//www.google.com/search' method="get" accept-charset="utf-8" target="_blank" _lpchecked="1">
       
       <input type="text" name="q" maxlength="20" placeholder="Search">
-      <input type="hidden" name="sitesearch" value="https://forrestsu.github.io">
+      <input type="hidden" name="sitesearch" value="https://forrestsu.github.io/">
       <button type="submit" class="submit icon-search"></button>
 </form>
     </section>
@@ -535,7 +719,7 @@
     
     <a href="https://forrestsu.github.io/tags/2023/">2023(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/about/">about(1)</a>
+    <a href="https://forrestsu.github.io/tags/about/">About(1)</a>
     
     <a href="https://forrestsu.github.io/tags/ac%E8%87%AA%E5%8A%A8%E6%9C%BA/">AC自动机(1)</a>
     
@@ -543,33 +727,33 @@
     
     <a href="https://forrestsu.github.io/tags/ai%E5%88%86%E8%BA%AB/">AI分身(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/algorithm/">algorithm(3)</a>
+    <a href="https://forrestsu.github.io/tags/algorithm/">Algorithm(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/atomic/">atomic(1)</a>
+    <a href="https://forrestsu.github.io/tags/atomic/">Atomic(1)</a>
     
     <a href="https://forrestsu.github.io/tags/bigdata/">BigData(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/busy/">busy(1)</a>
+    <a href="https://forrestsu.github.io/tags/busy/">Busy(1)</a>
     
     <a href="https://forrestsu.github.io/tags/c&#43;&#43;11/">C&#43;&#43;11(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/cache/">cache(3)</a>
+    <a href="https://forrestsu.github.io/tags/cache/">Cache(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/chrome/">chrome(1)</a>
+    <a href="https://forrestsu.github.io/tags/chrome/">Chrome(1)</a>
     
     <a href="https://forrestsu.github.io/tags/circuit-breaker/">Circuit Breaker(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/cluster/">cluster(1)</a>
+    <a href="https://forrestsu.github.io/tags/cluster/">Cluster(1)</a>
     
     <a href="https://forrestsu.github.io/tags/cmake/">CMake(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/cmd/">cmd(1)</a>
+    <a href="https://forrestsu.github.io/tags/cmd/">Cmd(1)</a>
     
     <a href="https://forrestsu.github.io/tags/code-review/">Code Review(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/communication/">communication(1)</a>
+    <a href="https://forrestsu.github.io/tags/communication/">Communication(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/core/">core(1)</a>
+    <a href="https://forrestsu.github.io/tags/core/">Core(1)</a>
     
     <a href="https://forrestsu.github.io/tags/cpa/">CPA(1)</a>
     
@@ -595,19 +779,19 @@
     
     <a href="https://forrestsu.github.io/tags/dp/">DP(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/duck-type/">duck-type(1)</a>
+    <a href="https://forrestsu.github.io/tags/duck-type/">Duck-Type(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/echarts/">echarts(1)</a>
+    <a href="https://forrestsu.github.io/tags/echarts/">Echarts(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/epoll/">epoll(1)</a>
+    <a href="https://forrestsu.github.io/tags/epoll/">Epoll(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/etcd/">etcd(1)</a>
+    <a href="https://forrestsu.github.io/tags/etcd/">Etcd(1)</a>
     
     <a href="https://forrestsu.github.io/tags/eureka/">Eureka(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/event/">event(1)</a>
+    <a href="https://forrestsu.github.io/tags/event/">Event(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/eventfd/">eventfd(1)</a>
+    <a href="https://forrestsu.github.io/tags/eventfd/">Eventfd(1)</a>
     
     <a href="https://forrestsu.github.io/tags/feeling/">Feeling(1)</a>
     
@@ -615,37 +799,37 @@
     
     <a href="https://forrestsu.github.io/tags/gerrit/">Gerrit(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/git/">git(6)</a>
+    <a href="https://forrestsu.github.io/tags/git/">Git(6)</a>
     
-    <a href="https://forrestsu.github.io/tags/github/">github(1)</a>
+    <a href="https://forrestsu.github.io/tags/github/">Github(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/go/">go(3)</a>
+    <a href="https://forrestsu.github.io/tags/go/">Go(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/go-cmp/">go-cmp(1)</a>
+    <a href="https://forrestsu.github.io/tags/go-cmp/">Go-Cmp(1)</a>
     
     <a href="https://forrestsu.github.io/tags/golang/">Golang(7)</a>
     
-    <a href="https://forrestsu.github.io/tags/hardware/">hardware(1)</a>
+    <a href="https://forrestsu.github.io/tags/hardware/">Hardware(1)</a>
     
     <a href="https://forrestsu.github.io/tags/hundsun/">Hundsun(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/intersection/">intersection(1)</a>
+    <a href="https://forrestsu.github.io/tags/intersection/">Intersection(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/iphone/">iPhone(1)</a>
+    <a href="https://forrestsu.github.io/tags/iphone/">IPhone(1)</a>
     
     <a href="https://forrestsu.github.io/tags/java/">Java(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/js/">js(1)</a>
+    <a href="https://forrestsu.github.io/tags/js/">Js(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/kafka/">kafka(2)</a>
+    <a href="https://forrestsu.github.io/tags/kafka/">Kafka(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/lambda/">lambda(1)</a>
+    <a href="https://forrestsu.github.io/tags/lambda/">Lambda(1)</a>
     
     <a href="https://forrestsu.github.io/tags/languages/">Languages(2)</a>
     
     <a href="https://forrestsu.github.io/tags/leetcode/">LeetCode(4)</a>
     
-    <a href="https://forrestsu.github.io/tags/libuv/">libuv(1)</a>
+    <a href="https://forrestsu.github.io/tags/libuv/">Libuv(1)</a>
     
     <a href="https://forrestsu.github.io/tags/life/">Life(12)</a>
     
@@ -655,107 +839,107 @@
     
     <a href="https://forrestsu.github.io/tags/logreplay/">LogReplay(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/lua/">lua(3)</a>
+    <a href="https://forrestsu.github.io/tags/lua/">Lua(3)</a>
     
     <a href="https://forrestsu.github.io/tags/macos/">MacOS(1)</a>
     
     <a href="https://forrestsu.github.io/tags/mysql/">MySQL(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/mysqldump/">mysqldump(1)</a>
+    <a href="https://forrestsu.github.io/tags/mysqldump/">Mysqldump(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/narrow-cast/">narrow cast(1)</a>
+    <a href="https://forrestsu.github.io/tags/narrow-cast/">Narrow Cast(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/nullptr/">nullptr(1)</a>
+    <a href="https://forrestsu.github.io/tags/nullptr/">Nullptr(1)</a>
     
     <a href="https://forrestsu.github.io/tags/obsidian/">Obsidian(1)</a>
     
     <a href="https://forrestsu.github.io/tags/okr/">OKR(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/oneof/">oneof(1)</a>
+    <a href="https://forrestsu.github.io/tags/oneof/">Oneof(1)</a>
     
     <a href="https://forrestsu.github.io/tags/opentelemetry/">OpenTelemetry(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/owners/">owners(1)</a>
+    <a href="https://forrestsu.github.io/tags/owners/">Owners(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/pkg/">pkg(2)</a>
+    <a href="https://forrestsu.github.io/tags/pkg/">Pkg(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/plan/">plan(1)</a>
+    <a href="https://forrestsu.github.io/tags/plan/">Plan(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/plugin/">plugin(2)</a>
+    <a href="https://forrestsu.github.io/tags/plugin/">Plugin(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/plugins/">plugins(1)</a>
+    <a href="https://forrestsu.github.io/tags/plugins/">Plugins(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/poll/">poll(1)</a>
+    <a href="https://forrestsu.github.io/tags/poll/">Poll(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/postman/">postman(1)</a>
+    <a href="https://forrestsu.github.io/tags/postman/">Postman(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/promise/">promise(1)</a>
+    <a href="https://forrestsu.github.io/tags/promise/">Promise(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/proto3/">proto3(1)</a>
+    <a href="https://forrestsu.github.io/tags/proto3/">Proto3(1)</a>
     
     <a href="https://forrestsu.github.io/tags/protobuf/">Protobuf(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/raft/">raft(1)</a>
+    <a href="https://forrestsu.github.io/tags/raft/">Raft(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/rb-tree/">rb-tree(1)</a>
+    <a href="https://forrestsu.github.io/tags/rb-tree/">Rb-Tree(1)</a>
     
     <a href="https://forrestsu.github.io/tags/reactive/">Reactive(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/ready_future/">ready_future(1)</a>
+    <a href="https://forrestsu.github.io/tags/ready_future/">Ready_future(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/rebase/">rebase(1)</a>
+    <a href="https://forrestsu.github.io/tags/rebase/">Rebase(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/recommend/">recommend(2)</a>
+    <a href="https://forrestsu.github.io/tags/recommend/">Recommend(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/recursive/">recursive(2)</a>
+    <a href="https://forrestsu.github.io/tags/recursive/">Recursive(2)</a>
     
     <a href="https://forrestsu.github.io/tags/redis/">Redis(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/reflection/">reflection(3)</a>
+    <a href="https://forrestsu.github.io/tags/reflection/">Reflection(3)</a>
     
     <a href="https://forrestsu.github.io/tags/registry-center/">Registry Center(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/resume/">resume(1)</a>
+    <a href="https://forrestsu.github.io/tags/resume/">Resume(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/rpm/">rpm(1)</a>
+    <a href="https://forrestsu.github.io/tags/rpm/">Rpm(1)</a>
     
     <a href="https://forrestsu.github.io/tags/sdd/">SDD(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/seastar/">seastar(4)</a>
+    <a href="https://forrestsu.github.io/tags/seastar/">Seastar(4)</a>
     
-    <a href="https://forrestsu.github.io/tags/select/">select(2)</a>
+    <a href="https://forrestsu.github.io/tags/select/">Select(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/set/">set(1)</a>
+    <a href="https://forrestsu.github.io/tags/set/">Set(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/shared_ptr/">shared_ptr(1)</a>
+    <a href="https://forrestsu.github.io/tags/shared_ptr/">Shared_ptr(1)</a>
     
     <a href="https://forrestsu.github.io/tags/sigabrt/">SIGABRT(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/sql/">sql(2)</a>
+    <a href="https://forrestsu.github.io/tags/sql/">Sql(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/stdthread/">std::thread(1)</a>
+    <a href="https://forrestsu.github.io/tags/stdthread/">Std::thread(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/syscall/">syscall(1)</a>
+    <a href="https://forrestsu.github.io/tags/syscall/">Syscall(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/tcp/">tcp(1)</a>
+    <a href="https://forrestsu.github.io/tags/tcp/">Tcp(1)</a>
     
     <a href="https://forrestsu.github.io/tags/thinking/">Thinking(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/timeout/">timeout(1)</a>
+    <a href="https://forrestsu.github.io/tags/timeout/">Timeout(1)</a>
     
     <a href="https://forrestsu.github.io/tags/todolist/">TodoList(1)</a>
     
     <a href="https://forrestsu.github.io/tags/tools/">Tools(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/tracing/">tracing(1)</a>
+    <a href="https://forrestsu.github.io/tags/tracing/">Tracing(1)</a>
     
     <a href="https://forrestsu.github.io/tags/travel/">Travel(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/unique_ptr/">unique_ptr(1)</a>
+    <a href="https://forrestsu.github.io/tags/unique_ptr/">Unique_ptr(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/unwound-stack/">unwound stack(1)</a>
+    <a href="https://forrestsu.github.io/tags/unwound-stack/">Unwound Stack(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/weak_ptr/">weak_ptr(1)</a>
+    <a href="https://forrestsu.github.io/tags/weak_ptr/">Weak_ptr(1)</a>
     
     <a href="https://forrestsu.github.io/tags/web/">Web(2)</a>
     
@@ -763,11 +947,11 @@
     
     <a href="https://forrestsu.github.io/tags/work/">Work(9)</a>
     
-    <a href="https://forrestsu.github.io/tags/zeromq/">zeromq(2)</a>
+    <a href="https://forrestsu.github.io/tags/zeromq/">Zeromq(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/zookeeper/">zookeeper(2)</a>
+    <a href="https://forrestsu.github.io/tags/zookeeper/">Zookeeper(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/zsh/">zsh(1)</a>
+    <a href="https://forrestsu.github.io/tags/zsh/">Zsh(1)</a>
     
     <a href="https://forrestsu.github.io/tags/%E4%B8%AA%E4%BA%BA%E6%97%85%E6%B8%B8/">个人旅游(1)</a>
     

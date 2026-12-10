@@ -1,38 +1,38 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Tools on 程序员的冷浪漫</title>
-    <link>https://forrestsu.github.io/tags/tools/</link>
-    <description>Recent content in Tools on 程序员的冷浪漫</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>zh-Hans</language>
-    <lastBuildDate>Sun, 10 Oct 2021 10:40:28 +0800</lastBuildDate><atom:link href="https://forrestsu.github.io/tags/tools/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Xcode 编译 swift 项目</title>
-      <link>https://forrestsu.github.io/posts/tools/macos/xcode-compile-swift-project/</link>
-      <pubDate>Sun, 10 Oct 2021 10:40:28 +0800</pubDate>
-      
-      <guid>https://forrestsu.github.io/posts/tools/macos/xcode-compile-swift-project/</guid>
-      <description>常见问题 1 如何调整依赖的系统版本macOS Deployment Target? A: 双击编辑器的项目名，然后调整。 ctrl+b 编译 2 Debug Or Release 编译？ 选择 Product-&amp;gt;Scheme-&amp;gt;Edit Scheme，将编译配置改为 Release。 3 编译后，输出的App路径？ 输出目录：~/Library/Developer/Xcode/DerivedData + 项目名。 比如： ~/Library/Developer/Xcode/DerivedData/Hidden_Bar-xxxx/Build/Products/Debug</description>
-    </item>
-    
-    <item>
-      <title>Git 如何查看 pptx，docx，xlsx 文件的差异？</title>
-      <link>https://forrestsu.github.io/posts/tools/git-diff-ms-office/</link>
-      <pubDate>Thu, 26 Mar 2020 16:22:28 +0800</pubDate>
-      
-      <guid>https://forrestsu.github.io/posts/tools/git-diff-ms-office/</guid>
-      <description>1 MS Office 如果作为开发人员，工作场合需要经常使用 MS Office，那么在尝试比较 MS Office 文件时会遇到一些问题。 也许你在问自己：这有什么问题？ 这是：MS Office 将生成 Git 无法比较的二进制文件。 之前在 Windows 平台下，我们使用的文本转换工具，将二进制文件转化为text，然后再diff。 catdoc（用于 Word） xls2csv（用于 Excel） catppt（用于幻灯片） 2 寻找新的方案 目前主要使用MacOS系统，想看看有没有更好的方案？ 通过搜索，发现一个更通用的文本转换工具：textract。它不仅支持Office全家桶，还支</description>
-    </item>
-    
-    <item>
-      <title>推荐-小工具</title>
-      <link>https://forrestsu.github.io/posts/tools/%E6%8E%A8%E8%8D%90-%E5%B0%8F%E5%B7%A5%E5%85%B7/</link>
-      <pubDate>Tue, 10 Oct 2017 10:40:28 +0800</pubDate>
-      
-      <guid>https://forrestsu.github.io/posts/tools/%E6%8E%A8%E8%8D%90-%E5%B0%8F%E5%B7%A5%E5%85%B7/</guid>
-      <description>推荐个人最常用的Top10 便携自由(Free)的小软件。 Windows cmder 一个类*nix的控制台,支持Git/ssh/常用的linux命令,炒鸡强大。 AutoHotkey 自定义全局热键 clover 资源管理器像浏览器一样显示多窗口 everything 快速查找磁盘文件(支持正则) (V1.3.4.686) Ditto 可以选择的粘贴板工具 GifCam Gif动画录制工具 chrome 及一系列插件 待补充&amp;hellip; 大家如果需要留言，可以直接回复*_*</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Tools on 程序员的冷浪漫</title>
+		<link>https://forrestsu.github.io/tags/tools/</link>
+		<description>Recent content in Tools on 程序员的冷浪漫</description>
+		<generator>Hugo</generator>
+		<language>zh-Hans</language>
+		
+		
+		
+		
+			<lastBuildDate>Sun, 10 Oct 2021 10:40:28 +0800</lastBuildDate>
+		
+			<atom:link href="https://forrestsu.github.io/tags/tools/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Xcode 编译 swift 项目</title>
+				<link>https://forrestsu.github.io/posts/tools/macos/xcode-compile-swift-project/</link>
+				<pubDate>Sun, 10 Oct 2021 10:40:28 +0800</pubDate>
+				<guid>https://forrestsu.github.io/posts/tools/macos/xcode-compile-swift-project/</guid>
+				<description>&lt;h2 id=&#34;常见问题&#34;&gt;常见问题&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;1 如何调整依赖的系统版本&lt;code&gt;macOS Deployment Target&lt;/code&gt;?&lt;/p&gt;&#xA;&lt;p&gt;A: 双击编辑器的项目名，然后调整。 ctrl+b 编译&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;2 Debug Or Release 编译？&lt;/p&gt;&#xA;&lt;p&gt;选择 Product-&amp;gt;Scheme-&amp;gt;Edit Scheme，将编译配置改为 Release。&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;3 编译后，输出的App路径？&#xA;输出目录：&lt;code&gt;~/Library/Developer/Xcode/DerivedData&lt;/code&gt; + 项目名。&#xA;比如： ~/Library/Developer/Xcode/DerivedData/Hidden_Bar-xxxx/Build/Products/Debug&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+			</item>
+			<item>
+				<title>Git 如何查看 pptx，docx，xlsx 文件的差异？</title>
+				<link>https://forrestsu.github.io/posts/tools/git-diff-ms-office/</link>
+				<pubDate>Thu, 26 Mar 2020 16:22:28 +0800</pubDate>
+				<guid>https://forrestsu.github.io/posts/tools/git-diff-ms-office/</guid>
+				<description>&lt;h2 id=&#34;1-ms-office&#34;&gt;1 MS Office&lt;/h2&gt;&#xA;&lt;p&gt;如果作为开发人员，工作场合需要经常使用 MS Office，那么在尝试比较 MS Office 文件时会遇到一些问题。&lt;/p&gt;&#xA;&lt;p&gt;也许你在问自己：这有什么问题？&lt;/p&gt;&#xA;&lt;p&gt;这是：MS Office 将生成 Git 无法比较的二进制文件。&lt;/p&gt;&#xA;&lt;p&gt;之前在 Windows 平台下，我们使用的&lt;a href=&#34;http://www.wagner.pp.ru/~vitus/software/catdoc/&#34;&gt;文本转换工具&lt;/a&gt;，将二进制文件转化为text，然后再diff。&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;catdoc（用于 Word）&lt;/li&gt;&#xA;&lt;li&gt;xls2csv（用于 Excel）&lt;/li&gt;&#xA;&lt;li&gt;catppt（用于幻灯片）&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;2-寻找新的方案&#34;&gt;2 寻找新的方案&lt;/h2&gt;&#xA;&lt;p&gt;目前主要使用MacOS系统，想看看有没有更好的方案？&lt;/p&gt;&#xA;&lt;p&gt;通过搜索，发现一个更通用的文本转换工具：&lt;a href=&#34;https://www.npmjs.com/package/textract&#34;&gt;textract&lt;/a&gt;。它不仅支持Office全家桶，还支持pdf，图片(png, jpg)等。&#xA;真可谓是，集各派武功之大成。&lt;/p&gt;&#xA;&lt;p&gt;textract 是采用 node.js 编写，我们可以使用 npm 工具安装。&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&#xA;&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;&#xA;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34;&gt;1&#xA;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&#xA;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;&#xA;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;npm install --global textract&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&#xA;&lt;/div&gt;&#xA;&lt;/div&gt;&lt;h2 id=&#34;3-配置-git&#34;&gt;3 配置 Git&lt;/h2&gt;&#xA;&lt;h2 id=&#34;31-配置-diff-工具&#34;&gt;3.1 配置 diff 工具&lt;/h2&gt;&#xA;&lt;p&gt;修改 Git 项目配置 &lt;code&gt;vim .git/config&lt;/code&gt;（全局配置: &lt;code&gt;~/.gitconfig&lt;/code&gt;）, 追加如下内容：&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>推荐-小工具</title>
+				<link>https://forrestsu.github.io/posts/tools/%E6%8E%A8%E8%8D%90-%E5%B0%8F%E5%B7%A5%E5%85%B7/</link>
+				<pubDate>Tue, 10 Oct 2017 10:40:28 +0800</pubDate>
+				<guid>https://forrestsu.github.io/posts/tools/%E6%8E%A8%E8%8D%90-%E5%B0%8F%E5%B7%A5%E5%85%B7/</guid>
+				<description>&lt;p&gt;推荐个人最常用的Top10 便携自由(Free)的小软件。&lt;/p&gt;&#xA;&lt;h2 id=&#34;windows&#34;&gt;Windows&lt;/h2&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;cmder 一个类*nix的控制台,支持Git/ssh/常用的linux命令,炒鸡强大。&lt;/li&gt;&#xA;&lt;li&gt;AutoHotkey 自定义全局热键&lt;/li&gt;&#xA;&lt;li&gt;clover 资源管理器像浏览器一样显示多窗口&lt;/li&gt;&#xA;&lt;li&gt;everything 快速查找磁盘文件(支持正则)  (V1.3.4.686)&lt;/li&gt;&#xA;&lt;li&gt;Ditto 可以选择的粘贴板工具&lt;/li&gt;&#xA;&lt;li&gt;GifCam Gif动画录制工具&lt;/li&gt;&#xA;&lt;li&gt;chrome 及一系列插件&#xA;待补充&amp;hellip;&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;大家如果需要留言，可以直接回复*_*&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

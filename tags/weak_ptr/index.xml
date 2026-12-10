@@ -1,20 +1,24 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>weak_ptr on 程序员的冷浪漫</title>
-    <link>https://forrestsu.github.io/tags/weak_ptr/</link>
-    <description>Recent content in weak_ptr on 程序员的冷浪漫</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>zh-Hans</language>
-    <lastBuildDate>Fri, 07 Apr 2017 20:54:00 +0800</lastBuildDate><atom:link href="https://forrestsu.github.io/tags/weak_ptr/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>深入理解C&#43;&#43;11智能指针</title>
-      <link>https://forrestsu.github.io/posts/developerguide/cpp/deep-in-smart-pointer-cpp/</link>
-      <pubDate>Fri, 07 Apr 2017 20:54:00 +0800</pubDate>
-      
-      <guid>https://forrestsu.github.io/posts/developerguide/cpp/deep-in-smart-pointer-cpp/</guid>
-      <description>1 Preface 软件工程遇到的问题都可以通过增加一个中间层来解决, 智能指针也是基于这样的思想； C++ 11 包含了以下 3 种常用的智能指针： std::unique_ptr std::shared_ptr std::weak_ptr 包含头文件 #include &amp;lt;memory&amp;gt; 即可 2 原理分析 2.1 shared_ptr 直接用 shared_ptr 管理一个堆上的裸指针对象： 1 std::shared_ptr&amp;lt;Good&amp;gt; gp1(new Good()); 2.2 weak_ptr weak_ptr类 和 shared_ptr类 的成员变量相同。 为什么需要 weak_ptr? 因为 shared_ptr 是对象的强引用, 一旦发生循环引用,对象就无法析构, 所以 weak_ptr 出现就是为了解决循环引用的问题。 打个不恰当的比喻：weak_ptr就像寄生虫，shared_ptr就是宿主。 weak_ptr 和 shared_ptr 内存结构相同(1 个原始对象指针 + ctrl_block_t 指针)； 不同之处在于</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Weak_ptr on 程序员的冷浪漫</title>
+		<link>https://forrestsu.github.io/tags/weak_ptr/</link>
+		<description>Recent content in Weak_ptr on 程序员的冷浪漫</description>
+		<generator>Hugo</generator>
+		<language>zh-Hans</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 07 Apr 2017 20:54:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://forrestsu.github.io/tags/weak_ptr/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>深入理解C&#43;&#43;11智能指针</title>
+				<link>https://forrestsu.github.io/posts/developerguide/cpp/deep-in-smart-pointer-cpp/</link>
+				<pubDate>Fri, 07 Apr 2017 20:54:00 +0800</pubDate>
+				<guid>https://forrestsu.github.io/posts/developerguide/cpp/deep-in-smart-pointer-cpp/</guid>
+				<description>&lt;h2 id=&#34;1-preface&#34;&gt;1 Preface&lt;/h2&gt;&#xA;&lt;p&gt;软件工程遇到的问题都可以通过增加一个&lt;code&gt;中间层&lt;/code&gt;来解决, 智能指针也是基于这样的思想；&lt;/p&gt;&#xA;&lt;p&gt;C++ 11 包含了以下 3 种常用的智能指针：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;std::unique_ptr&lt;/li&gt;&#xA;&lt;li&gt;std::shared_ptr&lt;/li&gt;&#xA;&lt;li&gt;std::weak_ptr&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;包含头文件 &lt;code&gt;#include &amp;lt;memory&amp;gt;&lt;/code&gt; 即可&lt;/p&gt;&#xA;&lt;h2 id=&#34;2-原理分析&#34;&gt;2 原理分析&lt;/h2&gt;&#xA;&lt;h3 id=&#34;21-shared_ptr&#34;&gt;2.1 shared_ptr&lt;/h3&gt;&#xA;&lt;p&gt;直接用 shared_ptr 管理一个堆上的裸指针对象：&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&#xA;&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;&#xA;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34;&gt;1&#xA;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&#xA;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;&#xA;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-cpp&#34; data-lang=&#34;cpp&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;std&lt;span style=&#34;color:#f92672&#34;&gt;::&lt;/span&gt;shared_ptr&lt;span style=&#34;color:#f92672&#34;&gt;&amp;lt;&lt;/span&gt;Good&lt;span style=&#34;color:#f92672&#34;&gt;&amp;gt;&lt;/span&gt; gp1(&lt;span style=&#34;color:#66d9ef&#34;&gt;new&lt;/span&gt; Good());&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&#xA;&lt;/div&gt;&#xA;&lt;/div&gt;&lt;p&gt;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://forrestsu.github.io/images/cpp/shared_ptr.jpg&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;shared_ptr&#34; src=&#34;https://forrestsu.github.io/images/cpp/shared_ptr.jpg&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;&#xA;&lt;h3 id=&#34;22-weak_ptr&#34;&gt;2.2 weak_ptr&lt;/h3&gt;&#xA;&lt;p&gt;weak_ptr类 和 shared_ptr类 的成员变量相同。&lt;/p&gt;&#xA;&lt;p&gt;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://forrestsu.github.io/images/cpp/weak_ptr.jpg&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;weak_ptr&#34; src=&#34;https://forrestsu.github.io/images/cpp/weak_ptr.jpg&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;为什么需要 weak_ptr?&lt;/strong&gt;&lt;br&gt;&#xA;因为 shared_ptr 是对象的强引用, 一旦发生循环引用,对象就无法析构, 所以 weak_ptr 出现就是为了&lt;strong&gt;解决循环引用&lt;/strong&gt;的问题。&lt;br&gt;&#xA;打个不恰当的比喻：weak_ptr就像寄生虫，shared_ptr就是宿主。&lt;/p&gt;&#xA;&lt;p&gt;weak_ptr 和 shared_ptr 内存结构相同(1 个原始对象指针 + ctrl_block_t 指针)；&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;不同之处在于：&lt;/strong&gt;&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

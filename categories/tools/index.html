@@ -13,6 +13,10 @@
     <meta property="og:title" content="Tools - 程序员的冷浪漫">
     <meta property="og:type" content="article">
         
+    <meta property="article:published_time" content='2025-03-26T16:22:28&#43;08:00'>
+        
+        
+    <meta property="article:modified_time" content='2025-03-26T16:22:28&#43;08:00'>
         
     <meta name="Keywords" content="Go, C&#43;&#43;, zeromq, libuv, seastar">
     <meta name="description" content="Tools">
@@ -20,6 +24,18 @@
     <meta name="author" content="ForrestSun">
     <meta property="og:url" content="https://forrestsu.github.io/categories/tools/">
     <link rel="shortcut icon" href='/favicon.ico'  type="image/x-icon">
+
+    <script type="text/javascript">
+        (function () {
+            var storedTheme = null;
+            try {
+                storedTheme = localStorage.getItem('theme');
+            } catch (e) {}
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var theme = (storedTheme === 'dark' || storedTheme === 'light') ? storedTheme : (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
@@ -42,15 +58,31 @@
         <div class="col-group">
             <div class="site-name ">
                 
-                    <a id="logo" href="https://forrestsu.github.io">
+                    <a id="logo" href="https://forrestsu.github.io/">
                         程序员的冷浪漫
                     </a>
                 
                 <p class="description">专注于垂直行业 &#43; AI 应用落地、分布式微服务(异步, 高并发, 低延时, 高吞吐)、DDD软件架构</p>
             </div>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换黑白模式" title="切换黑白模式">
+                <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
             <div>
                 <nav id="nav-menu" class="clearfix">
-                    <a class="" href="https://forrestsu.github.io">首页</a>
+                    <a class="" href="https://forrestsu.github.io/">首页</a>
                     
                     <a  href="https://forrestsu.github.io/archives/" title="归档">归档</a>
                     
@@ -105,7 +137,24 @@
 
 
         <div class="post-content">
-            笔记托管在 GitHub，电脑端用 Git 同步没问题；iPhone 上则借助 Obsidian Git 插件完成 pull / commit / push。 1 申请 Personal Access Token GitHub → Settings → Personal access tokens，创建 Fine-grained token。 个人笔记仓库多为私有项目，建议只对该 repo 授权 Contents: Read and write。Token 创建后保存好，后面配置插件要用。 2 电脑上 clone 仓库 iPhone 不支持 SSH，建议用 HTTPS： 1 git clone https://github.com/&lt;your-username&gt;/&lt;your-notes-repo&gt;.git 3 拷贝到 iPhone 把整个仓库压缩成 zip 包 ，传到手机后解压，移动到 On My iPhone → Obsidian，用 Obsidian 打开即可。 4 配置 Obsidian Git 安装并启用 Obsidian Git，在插件设置里填入 GitHub 用户名和上面的 PAT，然后 Pull / Commit / Push 验证一下就行……
+            <p>笔记托管在 GitHub，电脑端用 Git 同步没问题；iPhone 上则借助 <a href="https://github.com/Vinzent03/obsidian-git">Obsidian Git</a> 插件完成 pull / commit / push。</p>
+<h2 id="1-申请-personal-access-token">1 申请 Personal Access Token</h2>
+<p>GitHub → <strong>Settings</strong> → <strong>Personal access tokens</strong>，创建 Fine-grained token。</p>
+<p>个人笔记仓库多为私有项目，建议只对该 repo 授权 <strong>Contents: Read and write</strong>。Token 创建后保存好，后面配置插件要用。</p>
+<h2 id="2-电脑上-clone-仓库">2 电脑上 clone 仓库</h2>
+<p>iPhone 不支持 SSH，建议用 HTTPS：</p>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>git clone https://github.com/&lt;your-username&gt;/&lt;your-notes-repo&gt;.git
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="3-拷贝到-iphone">3 拷贝到 iPhone</h2>
+<p>把整个仓库压缩成 zip 包 ，传到手机后解压，移动到 <strong>On My iPhone → Obsidian</strong>，用 Obsidian 打开即可。</p>
+<h2 id="4-配置-obsidian-git">4 配置 Obsidian Git</h2>
+<p>安装并启用 <strong>Obsidian Git</strong>，在插件设置里填入 GitHub 用户名和上面的 PAT，然后 Pull / Commit / Push 验证一下就行。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/tools/iphone-obsidian-with-github/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -135,7 +184,42 @@
 
 
         <div class="post-content">
-            1 准备工作 先安装 oh-my-zsh 配置管理工具 2 zsh常用插件 命名补全：zsh-completions brew install zsh-completions 如果自动补全不生效，将以下2个目录，追加到FPATH路径中即可。 在.zshrc 文件中，添加如下内容： 1 2 3 4 5 6 if type brew &amp;&gt;/dev/null; then FPATH=$(brew --prefix)/share/zsh-completions:$(brew --prefix)/share/zsh/site-functions:$FPATH autoload -Uz compinit compinit fi 3 扩展 其他第三方工具，自动补全脚本（比如goup）保存在如下路径即可。 goup completion zsh &gt; $(brew &ndash;prefix)/share/zsh/site-functions/_goup……
+            <h2 id="1-准备工作">1 准备工作</h2>
+<p>先安装 <code>oh-my-zsh</code> 配置管理工具</p>
+<h2 id="2-zsh常用插件">2 zsh常用插件</h2>
+<ul>
+<li>命名补全：zsh-completions</li>
+</ul>
+<blockquote>
+<p>brew install zsh-completions</p>
+</blockquote>
+<ol>
+<li>如果自动补全不生效，将以下2个目录，追加到<code>FPATH</code>路径中即可。</li>
+</ol>
+<p>在<code>.zshrc</code> 文件中，添加如下内容：</p>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> type brew &amp;&gt;/dev/null; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>  FPATH<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>brew --prefix<span style="color:#66d9ef">)</span>/share/zsh-completions:<span style="color:#66d9ef">$(</span>brew --prefix<span style="color:#66d9ef">)</span>/share/zsh/site-functions:$FPATH
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  autoload -Uz compinit
+</span></span><span style="display:flex;"><span>  compinit
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="3-扩展">3 扩展</h2>
+<p>其他第三方工具，自动补全脚本（比如<code>goup</code>）保存在如下路径即可。</p>
+<blockquote>
+<p>goup completion zsh &gt; $(brew &ndash;prefix)/share/zsh/site-functions/_goup</p>
+</blockquote>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/tools/macos/zsh-plugins/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -165,7 +249,56 @@
 
 
         <div class="post-content">
-            前言 Gerrit 是一个免费的、基于网络的团队代码协作(code review)工具。 常用快捷键 快捷键 作用 ? 显示所有快捷键手册 c 快速评论 cmd+s 保存评论 [ 上一个文件 ] 下一个文件 h 显示/隐藏所有评论 f 展开cr文件列表 r 勾选/取消文件的审阅标志 📢注意：因为gerrit提供了丰富的快捷键，如果 chrome 使用了 Vimium 插件， 方法： 点击Vimium插件图标，即可对对应站点禁用 (Keys为空表示该链接下禁用)……
+            <h2 id="前言">前言</h2>
+<p><a href="https://en.wikipedia.org/wiki/Gerrit_%28software%29">Gerrit</a>
+是一个免费的、基于网络的团队代码协作(code review)工具。</p>
+<h2 id="常用快捷键">常用快捷键</h2>
+<table>
+	<thead>
+			<tr>
+					<th>快捷键</th>
+					<th>作用</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>?</td>
+					<td>显示所有快捷键手册</td>
+			</tr>
+			<tr>
+					<td>c</td>
+					<td>快速评论</td>
+			</tr>
+			<tr>
+					<td>cmd+s</td>
+					<td>保存评论</td>
+			</tr>
+			<tr>
+					<td>[</td>
+					<td>上一个文件</td>
+			</tr>
+			<tr>
+					<td>]</td>
+					<td>下一个文件</td>
+			</tr>
+			<tr>
+					<td>h</td>
+					<td>显示/隐藏所有评论</td>
+			</tr>
+			<tr>
+					<td>f</td>
+					<td>展开cr文件列表</td>
+			</tr>
+			<tr>
+					<td>r</td>
+					<td>勾选/取消文件的审阅标志</td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p>📢注意：因为gerrit提供了丰富的快捷键，如果 chrome 使用了 <code>Vimium</code> 插件，
+方法： 点击Vimium插件图标，即可对对应站点禁用 (Keys为空表示该链接下禁用)</p>
+</blockquote>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/tools/gerrit-usage/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -195,7 +328,33 @@
 
 
         <div class="post-content">
-            0 数码测色计（MacOS 自带的取色器） 菜单：改为RGB，16进制显示。 拷贝颜色值： 快捷键（Shift-Command-C）。 1 从终端打开文件 如果您想从终端打开文件，您可以使用该 open 命令。 1 open file.txt 这将在该文件类型的默认应用程序中打开该文件，就像您在 Finder 中双击它一样。 链接： https://ss64.com/mac/open.html 2 复制和粘贴 pbcopy和pbpaste命令行实用程序允许您将文本复制并粘贴到剪贴板（其他操作系统可能称之为“剪贴板”）。 pbcopy获取标准输入中给出的任何内容，并将其放置在剪贴板中。 1 echo &#34;Hello, world!&#34; | pbcopy; pbpaste将剪贴板中的所有内容打……
+            <h2 id="0-数码测色计macos-自带的取色器">0 数码测色计（MacOS 自带的取色器）</h2>
+<p>菜单：改为RGB，16进制显示。
+拷贝颜色值： 快捷键（Shift-Command-C）。</p>
+<h2 id="1-从终端打开文件">1 从终端打开文件</h2>
+<p>如果您想从终端打开文件，您可以使用该 <code>open</code> 命令。</p>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span> open file.txt
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这将在该文件类型的默认应用程序中打开该文件，就像您在 Finder 中双击它一样。</p>
+<p>链接： <a href="https://ss64.com/mac/open.html">https://ss64.com/mac/open.html</a></p>
+<h2 id="2-复制和粘贴">2 复制和粘贴</h2>
+<p>pbcopy和pbpaste命令行实用程序允许您将文本复制并粘贴到剪贴板（其他操作系统可能称之为“剪贴板”）。</p>
+<p>pbcopy获取标准输入中给出的任何内容，并将其放置在剪贴板中。</p>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span> echo <span style="color:#e6db74">&#34;Hello, world!&#34;</span> | pbcopy;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>pbpaste将剪贴板中的所有内容打印到标准输出。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/tools/macos/macos-usage/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -225,7 +384,22 @@
 
 
         <div class="post-content">
-            常见问题 1 如何调整依赖的系统版本macOS Deployment Target? A: 双击编辑器的项目名，然后调整。 ctrl+b 编译 2 Debug Or Release 编译？ 选择 Product-&gt;Scheme-&gt;Edit Scheme，将编译配置改为 Release。 3 编译后，输出的App路径？ 输出目录：~/Library/Developer/Xcode/DerivedData + 项目名。 比如： ~/Library/Developer/Xcode/DerivedData/Hidden_Bar-xxxx/Build/Products/Debug……
+            <h2 id="常见问题">常见问题</h2>
+<ul>
+<li>
+<p>1 如何调整依赖的系统版本<code>macOS Deployment Target</code>?</p>
+<p>A: 双击编辑器的项目名，然后调整。 ctrl+b 编译</p>
+</li>
+<li>
+<p>2 Debug Or Release 编译？</p>
+<p>选择 Product-&gt;Scheme-&gt;Edit Scheme，将编译配置改为 Release。</p>
+</li>
+<li>
+<p>3 编译后，输出的App路径？
+输出目录：<code>~/Library/Developer/Xcode/DerivedData</code> + 项目名。
+比如： ~/Library/Developer/Xcode/DerivedData/Hidden_Bar-xxxx/Build/Products/Debug</p>
+</li>
+</ul>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/tools/macos/xcode-compile-swift-project/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -290,7 +464,32 @@
 
 
         <div class="post-content">
-            1 MS Office 如果作为开发人员，工作场合需要经常使用 MS Office，那么在尝试比较 MS Office 文件时会遇到一些问题。 也许你在问自己：这有什么问题？ 这是：MS Office 将生成 Git 无法比较的二进制文件。 之前在 Windows 平台下，我们使用的文本转换工具，将二进制文件转化为text，然后再diff。 catdoc（用于 Word） xls2csv（用于 Excel） catppt（用于幻灯片） 2 寻找新的方案 目前主要使用MacOS系统，想看看有没有更好的方案？ 通过搜索，发现一个更通用的文本转换工具：textract。它不仅支持Office全家桶，还支……
+            <h2 id="1-ms-office">1 MS Office</h2>
+<p>如果作为开发人员，工作场合需要经常使用 MS Office，那么在尝试比较 MS Office 文件时会遇到一些问题。</p>
+<p>也许你在问自己：这有什么问题？</p>
+<p>这是：MS Office 将生成 Git 无法比较的二进制文件。</p>
+<p>之前在 Windows 平台下，我们使用的<a href="http://www.wagner.pp.ru/~vitus/software/catdoc/">文本转换工具</a>，将二进制文件转化为text，然后再diff。</p>
+<ul>
+<li>catdoc（用于 Word）</li>
+<li>xls2csv（用于 Excel）</li>
+<li>catppt（用于幻灯片）</li>
+</ul>
+<h2 id="2-寻找新的方案">2 寻找新的方案</h2>
+<p>目前主要使用MacOS系统，想看看有没有更好的方案？</p>
+<p>通过搜索，发现一个更通用的文本转换工具：<a href="https://www.npmjs.com/package/textract">textract</a>。它不仅支持Office全家桶，还支持pdf，图片(png, jpg)等。
+真可谓是，集各派武功之大成。</p>
+<p>textract 是采用 node.js 编写，我们可以使用 npm 工具安装。</p>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>npm install --global textract
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="3-配置-git">3 配置 Git</h2>
+<h2 id="31-配置-diff-工具">3.1 配置 diff 工具</h2>
+<p>修改 Git 项目配置 <code>vim .git/config</code>（全局配置: <code>~/.gitconfig</code>）, 追加如下内容：</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/tools/git-diff-ms-office/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -320,7 +519,19 @@
 
 
         <div class="post-content">
-            推荐个人最常用的Top10 便携自由(Free)的小软件。 Windows cmder 一个类*nix的控制台,支持Git/ssh/常用的linux命令,炒鸡强大。 AutoHotkey 自定义全局热键 clover 资源管理器像浏览器一样显示多窗口 everything 快速查找磁盘文件(支持正则) (V1.3.4.686) Ditto 可以选择的粘贴板工具 GifCam Gif动画录制工具 chrome 及一系列插件 待补充&hellip; 大家如果需要留言，可以直接回复*_*……
+            <p>推荐个人最常用的Top10 便携自由(Free)的小软件。</p>
+<h2 id="windows">Windows</h2>
+<ol>
+<li>cmder 一个类*nix的控制台,支持Git/ssh/常用的linux命令,炒鸡强大。</li>
+<li>AutoHotkey 自定义全局热键</li>
+<li>clover 资源管理器像浏览器一样显示多窗口</li>
+<li>everything 快速查找磁盘文件(支持正则)  (V1.3.4.686)</li>
+<li>Ditto 可以选择的粘贴板工具</li>
+<li>GifCam Gif动画录制工具</li>
+<li>chrome 及一系列插件
+待补充&hellip;</li>
+</ol>
+<p>大家如果需要留言，可以直接回复*_*</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/tools/%E6%8E%A8%E8%8D%90-%E5%B0%8F%E5%B7%A5%E5%85%B7/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -350,7 +561,164 @@
 
 
         <div class="post-content">
-            1 推荐插件 广告拦截 隐私保护 文档查看 写邮件 书签查找 网页截图工具 Github代码查看 标签页管理 如何将OneTab数据同步到另一台电脑? chrome 插件数据目录： Library/Application Support/Google/Chrome/Default/Local Extension Settings/chphlpgkkbolifaimnlloiipkdnihall 将对应插件的数据 Scroll To Top (offered by AlphaTr) 官网地址 SimpleUndoClose Todoist：待办事项列表及任务管理器 2 chrome 网页截图 基本操作步骤 打开 Chrome 浏览器，进入您想要截图的网页。 按下 F12 键打开开发者工具（Developer Tools）。 使用快捷键调出命令面板： 1 2 Windows/Linux: Ctrl + Shift + P Mac: Command + Shift + P 在弹出的命令面板中，输入以下命令： 1 Capture full size screenshot 2.1 其他常用截图命令 除了全页面截图，Chrome 还提供了其……
+            <h2 id="1-推荐插件">1 推荐插件</h2>
+<ol>
+<li>
+<p>广告拦截
+
+        <a data-fancybox="gallery" href="/images/chrome/plugin-adblock-plus.png">
+            <img class="mx-auto" alt="chrome-plugin-adblock-Plus" src="/images/chrome/plugin-adblock-plus.png" />
+        </a>
+    </p>
+</li>
+<li>
+<p>隐私保护
+
+        <a data-fancybox="gallery" href="/images/chrome/plugin-ghostery.png">
+            <img class="mx-auto" alt="chrome-plugin-Ghostery" src="/images/chrome/plugin-ghostery.png" />
+        </a>
+    </p>
+</li>
+<li>
+<p>文档查看
+
+        <a data-fancybox="gallery" href="/images/chrome/plugin-docs.png">
+            <img class="mx-auto" alt="chrome-plugin-docs" src="/images/chrome/plugin-docs.png" />
+        </a>
+    </p>
+</li>
+<li>
+<p>写邮件
+
+        <a data-fancybox="gallery" href="/images/chrome/plugin-markdown-here.png">
+            <img class="mx-auto" alt="chrome-plugin-Markdown-Here" src="/images/chrome/plugin-markdown-here.png" />
+        </a>
+    </p>
+</li>
+<li>
+<p>书签查找
+
+        <a data-fancybox="gallery" href="/images/chrome/plugin-neater-bookmarks.png">
+            <img class="mx-auto" alt="chrome-plugin-Neater-Bookmarks" src="/images/chrome/plugin-neater-bookmarks.png" />
+        </a>
+    </p>
+</li>
+<li>
+<p>网页截图工具
+
+        <a data-fancybox="gallery" href="/images/chrome/plugin-nimbus-screenshot-and-screencast.png">
+            <img class="mx-auto" alt="chrome-plugin-Nimbus-Screenshot-and-Screencast" src="/images/chrome/plugin-nimbus-screenshot-and-screencast.png" />
+        </a>
+    </p>
+</li>
+<li>
+<p>Github代码查看
+
+        <a data-fancybox="gallery" href="/images/chrome/plugin-octotree.png">
+            <img class="mx-auto" alt="chrome-plugin-Octotree" src="/images/chrome/plugin-octotree.png" />
+        </a>
+    </p>
+</li>
+<li>
+<p>标签页管理
+
+        <a data-fancybox="gallery" href="/images/chrome/plugin-onetab.png">
+            <img class="mx-auto" alt="chrome-plugin-OneTab" src="/images/chrome/plugin-onetab.png" />
+        </a>
+    </p>
+</li>
+</ol>
+<p>如何将OneTab数据同步到另一台电脑?
+chrome 插件数据目录：
+<code>Library/Application Support/Google/Chrome/Default/Local Extension Settings/chphlpgkkbolifaimnlloiipkdnihall</code>
+将对应插件的数据</p>
+<p>
+        <a data-fancybox="gallery" href="/images/chrome/plugin-word-translation.png">
+            <img class="mx-auto" alt="chrome-plugin-Word-translation" src="/images/chrome/plugin-word-translation.png" />
+        </a>
+    </p>
+<p>
+        <a data-fancybox="gallery" href="/images/chrome/plugin-high-contrast-mode.png">
+            <img class="mx-auto" alt="chrome-plugin-high-contrast-mode" src="/images/chrome/plugin-high-contrast-mode.png" />
+        </a>
+    </p>
+<p>Scroll To Top (offered by <strong>AlphaTr</strong>)</p>
+<p>
+        <a data-fancybox="gallery" href="/images/chrome/plugin-scroll-to-top.png">
+            <img class="mx-auto" alt="chrome-plugin-scroll-to-top" src="/images/chrome/plugin-scroll-to-top.png" />
+        </a>
+    </p>
+<p>
+        <a data-fancybox="gallery" href="/images/chrome/plugin-sexy-undo-close-tab.png">
+            <img class="mx-auto" alt="SimpleUndoClose" src="/images/chrome/plugin-sexy-undo-close-tab.png" />
+        </a>
+    
+官网地址 <a href="https://chrome.google.com/webstore/detail/simpleundoclose/emhohdghchmjepmigjojkehidlielknj/related?hl=zh-CN">SimpleUndoClose</a></p>
+<p>
+        <a data-fancybox="gallery" href="/images/chrome/plugin-postman.png">
+            <img class="mx-auto" alt="chrome-plugin-postman" src="/images/chrome/plugin-postman.png" />
+        </a>
+    </p>
+<p>
+        <a data-fancybox="gallery" href="/images/chrome/plugin-validity.png">
+            <img class="mx-auto" alt="chrome-plugin-validity" src="/images/chrome/plugin-validity.png" />
+        </a>
+    </p>
+<p>Todoist：待办事项列表及任务管理器</p>
+<p>
+        <a data-fancybox="gallery" href="/images/chrome/plugin-todolist.png">
+            <img class="mx-auto" alt="chrome-plugin-todolist" src="/images/chrome/plugin-todolist.png" />
+        </a>
+    </p>
+<p>
+        <a data-fancybox="gallery" href="/images/chrome/plugin-save-to-pocket.png">
+            <img class="mx-auto" alt="chrome-plugin-save-to-pocket" src="/images/chrome/plugin-save-to-pocket.png" />
+        </a>
+    </p>
+<p>
+        <a data-fancybox="gallery" href="/images/chrome/plugin-theme-anna-sui.png">
+            <img class="mx-auto" alt="chrome-plugin-theme-anna-sui" src="/images/chrome/plugin-theme-anna-sui.png" />
+        </a>
+    </p>
+<h2 id="2-chrome-网页截图">2 chrome 网页截图</h2>
+<p>基本操作步骤</p>
+<ol>
+<li>
+<p>打开 Chrome 浏览器，进入您想要截图的网页。</p>
+</li>
+<li>
+<p>按下 F12 键打开开发者工具（Developer Tools）。</p>
+</li>
+<li>
+<p>使用快捷键调出命令面板：</p>
+</li>
+</ol>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>Windows/Linux: Ctrl + Shift + P
+</span></span><span style="display:flex;"><span>Mac: Command + Shift + P
+</span></span></code></pre></td></tr></table>
+</div>
+</div><ol start="4">
+<li>在弹出的命令面板中，输入以下命令：</li>
+</ol>
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>Capture full size screenshot
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>
+        <a data-fancybox="gallery" href="/images/chrome/chrome-screenshot.png">
+            <img class="mx-auto" alt="chrome-screenshot" src="/images/chrome/chrome-screenshot.png" />
+        </a>
+    </p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/tools/my-chrome-plugin/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -366,7 +734,7 @@
 
                     <footer id="footer">
     <div>
-        &copy; 2026 <a href="https://forrestsu.github.io">程序员的冷浪漫 By ForrestSun</a>
+        &copy; 2026 <a href="https://forrestsu.github.io/">程序员的冷浪漫 By ForrestSun</a>
         .Powered by <a rel="nofollow noreferer noopener" href="https://blog.csdn.net/sunquana" target="_blank">sunquan</a>.
         
     </div>
@@ -375,6 +743,7 @@
 
 
 <a id="rocket" href="#top"></a>
+<script type="text/javascript" src='/js/theme.js?v=0.0.1' defer></script>
 <script type="text/javascript" src='/js/totop.js?v=0.0.0' async=""></script>
 
 
@@ -390,7 +759,7 @@
         <form id="search" action='//www.google.com/search' method="get" accept-charset="utf-8" target="_blank" _lpchecked="1">
       
       <input type="text" name="q" maxlength="20" placeholder="Search">
-      <input type="hidden" name="sitesearch" value="https://forrestsu.github.io">
+      <input type="hidden" name="sitesearch" value="https://forrestsu.github.io/">
       <button type="submit" class="submit icon-search"></button>
 </form>
     </section>
@@ -520,7 +889,7 @@
     
     <a href="https://forrestsu.github.io/tags/2023/">2023(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/about/">about(1)</a>
+    <a href="https://forrestsu.github.io/tags/about/">About(1)</a>
     
     <a href="https://forrestsu.github.io/tags/ac%E8%87%AA%E5%8A%A8%E6%9C%BA/">AC自动机(1)</a>
     
@@ -528,33 +897,33 @@
     
     <a href="https://forrestsu.github.io/tags/ai%E5%88%86%E8%BA%AB/">AI分身(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/algorithm/">algorithm(3)</a>
+    <a href="https://forrestsu.github.io/tags/algorithm/">Algorithm(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/atomic/">atomic(1)</a>
+    <a href="https://forrestsu.github.io/tags/atomic/">Atomic(1)</a>
     
     <a href="https://forrestsu.github.io/tags/bigdata/">BigData(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/busy/">busy(1)</a>
+    <a href="https://forrestsu.github.io/tags/busy/">Busy(1)</a>
     
     <a href="https://forrestsu.github.io/tags/c&#43;&#43;11/">C&#43;&#43;11(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/cache/">cache(3)</a>
+    <a href="https://forrestsu.github.io/tags/cache/">Cache(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/chrome/">chrome(1)</a>
+    <a href="https://forrestsu.github.io/tags/chrome/">Chrome(1)</a>
     
     <a href="https://forrestsu.github.io/tags/circuit-breaker/">Circuit Breaker(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/cluster/">cluster(1)</a>
+    <a href="https://forrestsu.github.io/tags/cluster/">Cluster(1)</a>
     
     <a href="https://forrestsu.github.io/tags/cmake/">CMake(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/cmd/">cmd(1)</a>
+    <a href="https://forrestsu.github.io/tags/cmd/">Cmd(1)</a>
     
     <a href="https://forrestsu.github.io/tags/code-review/">Code Review(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/communication/">communication(1)</a>
+    <a href="https://forrestsu.github.io/tags/communication/">Communication(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/core/">core(1)</a>
+    <a href="https://forrestsu.github.io/tags/core/">Core(1)</a>
     
     <a href="https://forrestsu.github.io/tags/cpa/">CPA(1)</a>
     
@@ -580,19 +949,19 @@
     
     <a href="https://forrestsu.github.io/tags/dp/">DP(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/duck-type/">duck-type(1)</a>
+    <a href="https://forrestsu.github.io/tags/duck-type/">Duck-Type(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/echarts/">echarts(1)</a>
+    <a href="https://forrestsu.github.io/tags/echarts/">Echarts(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/epoll/">epoll(1)</a>
+    <a href="https://forrestsu.github.io/tags/epoll/">Epoll(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/etcd/">etcd(1)</a>
+    <a href="https://forrestsu.github.io/tags/etcd/">Etcd(1)</a>
     
     <a href="https://forrestsu.github.io/tags/eureka/">Eureka(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/event/">event(1)</a>
+    <a href="https://forrestsu.github.io/tags/event/">Event(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/eventfd/">eventfd(1)</a>
+    <a href="https://forrestsu.github.io/tags/eventfd/">Eventfd(1)</a>
     
     <a href="https://forrestsu.github.io/tags/feeling/">Feeling(1)</a>
     
@@ -600,37 +969,37 @@
     
     <a href="https://forrestsu.github.io/tags/gerrit/">Gerrit(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/git/">git(6)</a>
+    <a href="https://forrestsu.github.io/tags/git/">Git(6)</a>
     
-    <a href="https://forrestsu.github.io/tags/github/">github(1)</a>
+    <a href="https://forrestsu.github.io/tags/github/">Github(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/go/">go(3)</a>
+    <a href="https://forrestsu.github.io/tags/go/">Go(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/go-cmp/">go-cmp(1)</a>
+    <a href="https://forrestsu.github.io/tags/go-cmp/">Go-Cmp(1)</a>
     
     <a href="https://forrestsu.github.io/tags/golang/">Golang(7)</a>
     
-    <a href="https://forrestsu.github.io/tags/hardware/">hardware(1)</a>
+    <a href="https://forrestsu.github.io/tags/hardware/">Hardware(1)</a>
     
     <a href="https://forrestsu.github.io/tags/hundsun/">Hundsun(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/intersection/">intersection(1)</a>
+    <a href="https://forrestsu.github.io/tags/intersection/">Intersection(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/iphone/">iPhone(1)</a>
+    <a href="https://forrestsu.github.io/tags/iphone/">IPhone(1)</a>
     
     <a href="https://forrestsu.github.io/tags/java/">Java(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/js/">js(1)</a>
+    <a href="https://forrestsu.github.io/tags/js/">Js(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/kafka/">kafka(2)</a>
+    <a href="https://forrestsu.github.io/tags/kafka/">Kafka(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/lambda/">lambda(1)</a>
+    <a href="https://forrestsu.github.io/tags/lambda/">Lambda(1)</a>
     
     <a href="https://forrestsu.github.io/tags/languages/">Languages(2)</a>
     
     <a href="https://forrestsu.github.io/tags/leetcode/">LeetCode(4)</a>
     
-    <a href="https://forrestsu.github.io/tags/libuv/">libuv(1)</a>
+    <a href="https://forrestsu.github.io/tags/libuv/">Libuv(1)</a>
     
     <a href="https://forrestsu.github.io/tags/life/">Life(12)</a>
     
@@ -640,107 +1009,107 @@
     
     <a href="https://forrestsu.github.io/tags/logreplay/">LogReplay(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/lua/">lua(3)</a>
+    <a href="https://forrestsu.github.io/tags/lua/">Lua(3)</a>
     
     <a href="https://forrestsu.github.io/tags/macos/">MacOS(1)</a>
     
     <a href="https://forrestsu.github.io/tags/mysql/">MySQL(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/mysqldump/">mysqldump(1)</a>
+    <a href="https://forrestsu.github.io/tags/mysqldump/">Mysqldump(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/narrow-cast/">narrow cast(1)</a>
+    <a href="https://forrestsu.github.io/tags/narrow-cast/">Narrow Cast(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/nullptr/">nullptr(1)</a>
+    <a href="https://forrestsu.github.io/tags/nullptr/">Nullptr(1)</a>
     
     <a href="https://forrestsu.github.io/tags/obsidian/">Obsidian(1)</a>
     
     <a href="https://forrestsu.github.io/tags/okr/">OKR(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/oneof/">oneof(1)</a>
+    <a href="https://forrestsu.github.io/tags/oneof/">Oneof(1)</a>
     
     <a href="https://forrestsu.github.io/tags/opentelemetry/">OpenTelemetry(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/owners/">owners(1)</a>
+    <a href="https://forrestsu.github.io/tags/owners/">Owners(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/pkg/">pkg(2)</a>
+    <a href="https://forrestsu.github.io/tags/pkg/">Pkg(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/plan/">plan(1)</a>
+    <a href="https://forrestsu.github.io/tags/plan/">Plan(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/plugin/">plugin(2)</a>
+    <a href="https://forrestsu.github.io/tags/plugin/">Plugin(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/plugins/">plugins(1)</a>
+    <a href="https://forrestsu.github.io/tags/plugins/">Plugins(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/poll/">poll(1)</a>
+    <a href="https://forrestsu.github.io/tags/poll/">Poll(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/postman/">postman(1)</a>
+    <a href="https://forrestsu.github.io/tags/postman/">Postman(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/promise/">promise(1)</a>
+    <a href="https://forrestsu.github.io/tags/promise/">Promise(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/proto3/">proto3(1)</a>
+    <a href="https://forrestsu.github.io/tags/proto3/">Proto3(1)</a>
     
     <a href="https://forrestsu.github.io/tags/protobuf/">Protobuf(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/raft/">raft(1)</a>
+    <a href="https://forrestsu.github.io/tags/raft/">Raft(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/rb-tree/">rb-tree(1)</a>
+    <a href="https://forrestsu.github.io/tags/rb-tree/">Rb-Tree(1)</a>
     
     <a href="https://forrestsu.github.io/tags/reactive/">Reactive(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/ready_future/">ready_future(1)</a>
+    <a href="https://forrestsu.github.io/tags/ready_future/">Ready_future(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/rebase/">rebase(1)</a>
+    <a href="https://forrestsu.github.io/tags/rebase/">Rebase(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/recommend/">recommend(2)</a>
+    <a href="https://forrestsu.github.io/tags/recommend/">Recommend(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/recursive/">recursive(2)</a>
+    <a href="https://forrestsu.github.io/tags/recursive/">Recursive(2)</a>
     
     <a href="https://forrestsu.github.io/tags/redis/">Redis(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/reflection/">reflection(3)</a>
+    <a href="https://forrestsu.github.io/tags/reflection/">Reflection(3)</a>
     
     <a href="https://forrestsu.github.io/tags/registry-center/">Registry Center(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/resume/">resume(1)</a>
+    <a href="https://forrestsu.github.io/tags/resume/">Resume(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/rpm/">rpm(1)</a>
+    <a href="https://forrestsu.github.io/tags/rpm/">Rpm(1)</a>
     
     <a href="https://forrestsu.github.io/tags/sdd/">SDD(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/seastar/">seastar(4)</a>
+    <a href="https://forrestsu.github.io/tags/seastar/">Seastar(4)</a>
     
-    <a href="https://forrestsu.github.io/tags/select/">select(2)</a>
+    <a href="https://forrestsu.github.io/tags/select/">Select(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/set/">set(1)</a>
+    <a href="https://forrestsu.github.io/tags/set/">Set(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/shared_ptr/">shared_ptr(1)</a>
+    <a href="https://forrestsu.github.io/tags/shared_ptr/">Shared_ptr(1)</a>
     
     <a href="https://forrestsu.github.io/tags/sigabrt/">SIGABRT(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/sql/">sql(2)</a>
+    <a href="https://forrestsu.github.io/tags/sql/">Sql(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/stdthread/">std::thread(1)</a>
+    <a href="https://forrestsu.github.io/tags/stdthread/">Std::thread(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/syscall/">syscall(1)</a>
+    <a href="https://forrestsu.github.io/tags/syscall/">Syscall(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/tcp/">tcp(1)</a>
+    <a href="https://forrestsu.github.io/tags/tcp/">Tcp(1)</a>
     
     <a href="https://forrestsu.github.io/tags/thinking/">Thinking(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/timeout/">timeout(1)</a>
+    <a href="https://forrestsu.github.io/tags/timeout/">Timeout(1)</a>
     
     <a href="https://forrestsu.github.io/tags/todolist/">TodoList(1)</a>
     
     <a href="https://forrestsu.github.io/tags/tools/">Tools(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/tracing/">tracing(1)</a>
+    <a href="https://forrestsu.github.io/tags/tracing/">Tracing(1)</a>
     
     <a href="https://forrestsu.github.io/tags/travel/">Travel(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/unique_ptr/">unique_ptr(1)</a>
+    <a href="https://forrestsu.github.io/tags/unique_ptr/">Unique_ptr(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/unwound-stack/">unwound stack(1)</a>
+    <a href="https://forrestsu.github.io/tags/unwound-stack/">Unwound Stack(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/weak_ptr/">weak_ptr(1)</a>
+    <a href="https://forrestsu.github.io/tags/weak_ptr/">Weak_ptr(1)</a>
     
     <a href="https://forrestsu.github.io/tags/web/">Web(2)</a>
     
@@ -748,11 +1117,11 @@
     
     <a href="https://forrestsu.github.io/tags/work/">Work(9)</a>
     
-    <a href="https://forrestsu.github.io/tags/zeromq/">zeromq(2)</a>
+    <a href="https://forrestsu.github.io/tags/zeromq/">Zeromq(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/zookeeper/">zookeeper(2)</a>
+    <a href="https://forrestsu.github.io/tags/zookeeper/">Zookeeper(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/zsh/">zsh(1)</a>
+    <a href="https://forrestsu.github.io/tags/zsh/">Zsh(1)</a>
     
     <a href="https://forrestsu.github.io/tags/%E4%B8%AA%E4%BA%BA%E6%97%85%E6%B8%B8/">个人旅游(1)</a>
     

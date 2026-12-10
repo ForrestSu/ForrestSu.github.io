@@ -13,6 +13,10 @@
     <meta property="og:title" content="Posts - 程序员的冷浪漫">
     <meta property="og:type" content="article">
         
+    <meta property="article:published_time" content='2026-12-10T20:22:00&#43;08:00'>
+        
+        
+    <meta property="article:modified_time" content='2026-12-10T20:22:00&#43;08:00'>
         
     <meta name="Keywords" content="Go, C&#43;&#43;, zeromq, libuv, seastar">
     <meta name="description" content="Posts">
@@ -20,6 +24,18 @@
     <meta name="author" content="ForrestSun">
     <meta property="og:url" content="https://forrestsu.github.io/posts/">
     <link rel="shortcut icon" href='/favicon.ico'  type="image/x-icon">
+
+    <script type="text/javascript">
+        (function () {
+            var storedTheme = null;
+            try {
+                storedTheme = localStorage.getItem('theme');
+            } catch (e) {}
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var theme = (storedTheme === 'dark' || storedTheme === 'light') ? storedTheme : (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
@@ -42,15 +58,31 @@
         <div class="col-group">
             <div class="site-name ">
                 
-                    <a id="logo" href="https://forrestsu.github.io">
+                    <a id="logo" href="https://forrestsu.github.io/">
                         程序员的冷浪漫
                     </a>
                 
                 <p class="description">专注于垂直行业 &#43; AI 应用落地、分布式微服务(异步, 高并发, 低延时, 高吞吐)、DDD软件架构</p>
             </div>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换黑白模式" title="切换黑白模式">
+                <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
             <div>
                 <nav id="nav-menu" class="clearfix">
-                    <a class="current" href="https://forrestsu.github.io">首页</a>
+                    <a class="current" href="https://forrestsu.github.io/">首页</a>
                     
                     <a  href="https://forrestsu.github.io/archives/" title="归档">归档</a>
                     
@@ -98,7 +130,12 @@
 
 
         <div class="post-content">
-            Raft 协议是一种为了提高易理解性（Understandability）和易实现性而设计的分布式共识算法（Consensus Algorithm）。 在分布式系统中，为了保证“数据不丢、服务不挂”，通常会将数据复制到多台服务器上。但如果某台机器宕机或网络发生抖动，如何让所有机器对某个数据更改“达成一致”？这就是分布式共识要解决的问题。著名的 Paxos 协议虽然严谨，但极其晦涩且难以工程落地；Raft 就是为了替代 Paxos 而诞生的。 理解 Raft 协议，核心只需要抓住 “1 个目标、3 种角色、2 个核心机制”。 一、 核心思想：强 Leader 模型 Raft 采用了……
+            <p>Raft 协议是一种为了提高<strong>易理解性（Understandability）<strong>和</strong>易实现性</strong>而设计的<strong>分布式共识算法（Consensus Algorithm）</strong>。</p>
+<p>在分布式系统中，为了保证“数据不丢、服务不挂”，通常会将数据复制到多台服务器上。但如果某台机器宕机或网络发生抖动，如何让所有机器对某个数据更改“达成一致”？这就是分布式共识要解决的问题。著名的 Paxos 协议虽然严谨，但极其晦涩且难以工程落地；Raft 就是为了替代 Paxos 而诞生的。</p>
+<p>理解 Raft 协议，核心只需要抓住 <strong>“1 个目标、3 种角色、2 个核心机制”</strong>。</p>
+<hr>
+<h3 id="一-核心思想强-leader-模型">一、 核心思想：强 Leader 模型</h3>
+<p>Raft 采用了<strong>强 Leader（Leader-Driven）<strong>的设计。简单来说，就是</strong>“一个集群，一个老大，听老大的”</strong>：</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/architecture/raft/raft%E5%8D%8F%E8%AE%AE%E6%80%8E%E4%B9%88%E7%90%86%E8%A7%A3/" target="_blank">阅读全文</a></p>
     </article>
@@ -130,7 +167,9 @@
 
 
         <div class="post-content">
-            什么是RAII ? RAII即“Resource Acquisition Is Initialization”，也称为“资源获取即初始化”。是C++语言的一种管理资源、避免泄漏的惯用法。利用的就是C++构造的对象最终会被销毁的原则。 RAII的做法是使用一个对象，在其构造时获取对应的资源，在对象生命期内控制对资源的访问，使之始终保持有效，最后在对象析构的时候，释放构造时获取的资源。……
+            <h2 id="什么是raii-">什么是RAII ?</h2>
+<p>　 RAII即“Resource Acquisition Is Initialization”，也称为“资源获取即初始化”。是C++语言的一种管理资源、避免泄漏的惯用法。利用的就是C++构造的对象最终会被销毁的原则。
+　 RAII的做法是使用一个对象，在其构造时获取对应的资源，在对象生命期内控制对资源的访问，使之始终保持有效，最后在对象析构的时候，释放构造时获取的资源。</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/cpp/raii-in-cpp/" target="_blank">阅读全文</a></p>
     </article>
@@ -162,7 +201,18 @@
 
 
         <div class="post-content">
-            plan 1 如果你是CEO或 CTO, 2018你想做什么？ 说出你有创意的idea, 可以异想天开。 平行世界，未来已来。 区块链，比特币 1 我们现在在做的 ems2.0 Al 日常运维。 正准备做的 ems3.0 seastar dpdk coroutine&hellip; 我想做 ： 理财平台 智能投顾 大数据 语言的技巧很重要，很多时候用言语表达出来的都是浅薄的，很多时候说的多反而起不到好的效果。 通过这一次年会，我也发现了一些我不喜欢的……
+            <h2 id="plan">plan</h2>
+<p>1 如果你是CEO或 CTO, 2018你想做什么？ 说出你有创意的idea, 可以异想天开。</p>
+<p>平行世界，未来已来。</p>
+<p>区块链，比特币</p>
+<p>1 我们现在在做的 ems2.0 Al 日常运维。</p>
+<p>正准备做的 ems3.0 seastar dpdk coroutine&hellip;</p>
+<p>我想做 ：</p>
+<p>理财平台</p>
+<p>智能投顾</p>
+<p>大数据</p>
+<p>语言的技巧很重要，很多时候用言语表达出来的都是浅薄的，很多时候说的多反而起不到好的效果。</p>
+<p>通过这一次年会，我也发现了一些我不喜欢的</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/work/toptrade2017/2018-%E5%B9%B4%E4%BC%9A-plan/" target="_blank">阅读全文</a></p>
     </article>
@@ -194,7 +244,19 @@
 
 
         <div class="post-content">
-            2018-03-09 记于十三陵 1 如果你是CEO或 CTO, 2018你想做什么？ 说出你有创意的idea, 可以异想天开。 平行世界，未来已来。 区块链，比特币 1 我们现在在做的 ems2.0 Al 日常运维。 正准备做的 ems3.0 seastar dpdk coroutine&hellip; 我想做 ： 理财平台 智能投顾 大数据 语言的技巧很重要，很多时候用言语表达出来的都是浅薄的，很多时候说的多反而起不到好的效果。 通过这一次年会，我也发现了一些我不喜欢的。……
+            <h2 id="2018-03-09-记于十三陵">2018-03-09 记于十三陵</h2>
+<p>1  如果你是CEO或 CTO, 2018你想做什么？ 说出你有创意的idea, 可以异想天开。</p>
+<p>平行世界，未来已来。</p>
+<p>区块链，比特币</p>
+<p>1  我们现在在做的 ems2.0  Al 日常运维。</p>
+<p>正准备做的 ems3.0 seastar dpdk coroutine&hellip;</p>
+<p>我想做 ：</p>
+<p>理财平台</p>
+<p>智能投顾</p>
+<p>大数据</p>
+<h1></h1>
+<p>语言的技巧很重要，很多时候用言语表达出来的都是浅薄的，很多时候说的多反而起不到好的效果。</p>
+<p>通过这一次年会，我也发现了一些我不喜欢的。</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/work/toptrade2017/2018%E5%B9%B4%E4%BC%9A/" target="_blank">阅读全文</a></p>
     </article>
@@ -226,7 +288,9 @@
 
 
         <div class="post-content">
-            preface 最近Boss 开了例会，谈了下公司的发展史。听着挺有意思，于是决定记录下来。……
+            <h2 id="preface">preface</h2>
+<p>最近Boss 开了例会，谈了下公司的发展史。听着挺有意思，于是决定记录下来。</p>
+<h2></h2>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/work/toptrade2017/%E5%85%AC%E5%8F%B8%E7%9A%84%E6%88%90%E9%95%BF%E5%8F%B2/" target="_blank">阅读全文</a></p>
     </article>
@@ -258,7 +322,12 @@
 
 
         <div class="post-content">
-            1 what is Seastar 这篇文章将介绍一下 Seastar : 一个在现在多核机器上编写高效复杂的服务器应用程序的 C++ 库。 有些框架非常高效，但只允许构建简单的应用程序（eg: DPDK 允许单独处理数据包的应用程序）, 而其他框架则允许构建极其复杂的应用程序，代价是运行时效率。Seastar 是我们尝试获得两全其美的方法：创建一个允许构建高度复杂的服务器应用程序并实现最佳性能的库。 2 起源 Seastar 的灵感和首例使用案例是ScyllaDB，重写了Apache Cassandra，Cassandra 是一个分厂复杂的应用，同时通过 Seastar，我们能够重新实现……
+            <h2 id="1-what-is-seastar">1 what is Seastar</h2>
+<p>这篇文章将介绍一下 Seastar : 一个在现在多核机器上编写高效复杂的服务器应用程序的 C++ 库。</p>
+<p>有些框架非常高效，但只允许构建简单的应用程序（eg: DPDK 允许单独处理数据包的应用程序）, 而其他框架则允许构建极其复杂的应用程序，代价是运行时效率。Seastar 是我们尝试获得两全其美的方法：创建一个允许构建高度复杂的服务器应用程序并实现最佳性能的库。</p>
+<h2 id="2-起源">2 起源</h2>
+<p>Seastar 的灵感和首例使用案例是ScyllaDB，重写了Apache Cassandra，Cassandra 是一个分厂复杂的应用，同时通过 Seastar，我们能够重新实现吞吐量提高10倍，以及显着降低和更一致的延迟。
+Seastar提供了一个完整的异步编程框架，它使用两个概念 - 期货和延续 - 统一表示和处理每种类型的异步事件，包括网络I/O，磁盘 I/O 以及其他事件的复杂组合。</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/architecture/archi-seastar/seastar-started/" target="_blank">阅读全文</a></p>
     </article>
@@ -290,7 +359,18 @@
 
 
         <div class="post-content">
-            1990年4月24日 Hubble Space Telescope Preface 和往常一样，今天又领到一笔资本主义安慰，一切都很安逸。CTO 会上开玩笑说：&ldquo;软件不出Bug，每个月领着固定的薪水，生活就这样保持现状，多好！ 最好什么都不要变，生活就保持现状！如果说,把每个人的薪资都提高一倍，我想就没人干活了，生活太安逸了。 反过来，如果把每个人的薪资都降到5k，我想大家一定拼命写！写简历&hellip;(哈哈)&rdquo; 很有同感，之前在HS的时候，感觉自己用的东西太low，偶尔夜里做恶梦跟不上技术的革新，用着大家都淘汰的东西，失落就像坠……
+            <p>
+        <a data-fancybox="gallery" href="/images/hubble-telescope.jpg">
+            <img class="mx-auto" alt="hubble-telescope" src="/images/hubble-telescope.jpg" />
+        </a>
+    </p>
+<p><code>1990年4月24日 Hubble Space Telescope</code></p>
+<h3 id="preface">Preface</h3>
+<p>和往常一样，今天又领到一笔资本主义安慰，一切都很安逸。CTO 会上开玩笑说：&ldquo;软件不出Bug，每个月领着固定的薪水，生活就这样保持现状，多好！ 最好什么都不要变，生活就保持现状！如果说,把每个人的薪资都提高一倍，我想就没人干活了，生活太安逸了。
+反过来，如果把每个人的薪资都降到5k，我想大家一定拼命写！写简历&hellip;(哈哈)&rdquo;<br>
+很有同感，之前在HS的时候，感觉自己用的东西太low，偶尔夜里做恶梦跟不上技术的革新，用着大家都淘汰的东西，失落就像坠落悬崖。涉及生存的时候，会拼命努力，去追求。<br>
+现在环境好了，每天都睡的很好，但是越是需要危机感。做技术是需要有存量的，就像爬山，觉得洪水只能淹没到山脚，爬到半山腰就好了；如果爬到山顶，那么洪水淹到半山腰也行；如果还有余力,造一架直升飞机也行。技术没有止境，尽力追求完美。<br>
+那么，2018 需要做点什么呢？是的，我们需要做一个亚毫秒级的高性能交易系统。</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/work/toptrade2017/2018-vision-hubble/" target="_blank">阅读全文</a></p>
     </article>
@@ -322,7 +402,15 @@
 
 
         <div class="post-content">
-            Preface 欠缺架构方面的能力，又困于实现业务需求，数据可视化感觉是锦上添花的需求。但是这方面的能力还是很欠缺，最近看了AlphaGo 2017的电影，发现 DeepMind team 数据可视化做的很不错，特别是李世乭 第三局 赢了AlphaGo 的时候，后台 AlphaGo 呈现各个 state 输赢的概率一目了然(不清楚 state 的童鞋可以看下之前写的一篇 MCTS 的译文) 。真正做AI的基础还是数据分析，神经网络可以在海量数据里面寻找 和 发现规律， 但是人类还是很难理解； 如果用把数据 图表或者 投射高维空间，应该能让我们有直观的感受。 Problem 实现一个简单的需求，实时动态展示 一只股票的价格和……
+            <p>
+        <a data-fancybox="gallery" href="/images/web-price-prediction-wave-gif.gif">
+            <img class="mx-auto" alt="web-price-prediction-wave-gif" src="/images/web-price-prediction-wave-gif.gif" />
+        </a>
+    </p>
+<h3 id="preface">Preface</h3>
+<p>　欠缺架构方面的能力，又困于实现业务需求，数据可视化感觉是锦上添花的需求。但是这方面的能力还是很欠缺，最近看了AlphaGo 2017的电影，发现 DeepMind team 数据可视化做的很不错，特别是李世乭 第三局 赢了AlphaGo 的时候，后台 AlphaGo 呈现各个 state 输赢的概率一目了然(<code>不清楚 state 的童鞋可以看下之前写的一篇 MCTS 的译文</code>) 。真正做AI的基础还是数据分析，神经网络可以在海量数据里面寻找 和 发现规律， 但是人类还是很难理解； 如果用把数据 图表或者 投射高维空间，应该能让我们有直观的感受。</p>
+<h3 id="problem">Problem</h3>
+<p>实现一个简单的需求，实时动态展示 一只股票的价格和预测价格，预测价格采用最简单的深度神经网络模型(DNN) 。</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/web/echarts-%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96-%E5%88%9D%E4%BD%93%E9%AA%8C/" target="_blank">阅读全文</a></p>
     </article>
@@ -354,7 +442,10 @@
 
 
         <div class="post-content">
-            1 不用goto 原因： (1) 可能会破坏程序的局部性原理，会导致cache失效，从而降低执行效率。 (2) 程序的逻辑变得混乱，不利于程序的维护和bug排查。……
+            <h2 id="1--不用goto">1  不用goto</h2>
+<p>原因：
+(1) 可能会破坏程序的局部性原理，会导致cache失效，从而降低执行效率。
+(2)  程序的逻辑变得混乱，不利于程序的维护和bug排查。</p>……
         </div>
         <p class="readmore"><a href="https://forrestsu.github.io/posts/cs/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E7%BB%84%E6%88%90/" target="_blank">阅读全文</a></p>
     </article>
@@ -490,7 +581,7 @@
 
                     <footer id="footer">
     <div>
-        &copy; 2026 <a href="https://forrestsu.github.io">程序员的冷浪漫 By ForrestSun</a>
+        &copy; 2026 <a href="https://forrestsu.github.io/">程序员的冷浪漫 By ForrestSun</a>
         .Powered by <a rel="nofollow noreferer noopener" href="https://blog.csdn.net/sunquana" target="_blank">sunquan</a>.
         
     </div>
@@ -499,6 +590,7 @@
 
 
 <a id="rocket" href="#top"></a>
+<script type="text/javascript" src='/js/theme.js?v=0.0.1' defer></script>
 <script type="text/javascript" src='/js/totop.js?v=0.0.0' async=""></script>
 
 
@@ -514,7 +606,7 @@
         <form id="search" action='//www.google.com/search' method="get" accept-charset="utf-8" target="_blank" _lpchecked="1">
       
       <input type="text" name="q" maxlength="20" placeholder="Search">
-      <input type="hidden" name="sitesearch" value="https://forrestsu.github.io">
+      <input type="hidden" name="sitesearch" value="https://forrestsu.github.io/">
       <button type="submit" class="submit icon-search"></button>
 </form>
     </section>
@@ -644,7 +736,7 @@
     
     <a href="https://forrestsu.github.io/tags/2023/">2023(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/about/">about(1)</a>
+    <a href="https://forrestsu.github.io/tags/about/">About(1)</a>
     
     <a href="https://forrestsu.github.io/tags/ac%E8%87%AA%E5%8A%A8%E6%9C%BA/">AC自动机(1)</a>
     
@@ -652,33 +744,33 @@
     
     <a href="https://forrestsu.github.io/tags/ai%E5%88%86%E8%BA%AB/">AI分身(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/algorithm/">algorithm(3)</a>
+    <a href="https://forrestsu.github.io/tags/algorithm/">Algorithm(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/atomic/">atomic(1)</a>
+    <a href="https://forrestsu.github.io/tags/atomic/">Atomic(1)</a>
     
     <a href="https://forrestsu.github.io/tags/bigdata/">BigData(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/busy/">busy(1)</a>
+    <a href="https://forrestsu.github.io/tags/busy/">Busy(1)</a>
     
     <a href="https://forrestsu.github.io/tags/c&#43;&#43;11/">C&#43;&#43;11(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/cache/">cache(3)</a>
+    <a href="https://forrestsu.github.io/tags/cache/">Cache(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/chrome/">chrome(1)</a>
+    <a href="https://forrestsu.github.io/tags/chrome/">Chrome(1)</a>
     
     <a href="https://forrestsu.github.io/tags/circuit-breaker/">Circuit Breaker(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/cluster/">cluster(1)</a>
+    <a href="https://forrestsu.github.io/tags/cluster/">Cluster(1)</a>
     
     <a href="https://forrestsu.github.io/tags/cmake/">CMake(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/cmd/">cmd(1)</a>
+    <a href="https://forrestsu.github.io/tags/cmd/">Cmd(1)</a>
     
     <a href="https://forrestsu.github.io/tags/code-review/">Code Review(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/communication/">communication(1)</a>
+    <a href="https://forrestsu.github.io/tags/communication/">Communication(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/core/">core(1)</a>
+    <a href="https://forrestsu.github.io/tags/core/">Core(1)</a>
     
     <a href="https://forrestsu.github.io/tags/cpa/">CPA(1)</a>
     
@@ -704,19 +796,19 @@
     
     <a href="https://forrestsu.github.io/tags/dp/">DP(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/duck-type/">duck-type(1)</a>
+    <a href="https://forrestsu.github.io/tags/duck-type/">Duck-Type(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/echarts/">echarts(1)</a>
+    <a href="https://forrestsu.github.io/tags/echarts/">Echarts(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/epoll/">epoll(1)</a>
+    <a href="https://forrestsu.github.io/tags/epoll/">Epoll(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/etcd/">etcd(1)</a>
+    <a href="https://forrestsu.github.io/tags/etcd/">Etcd(1)</a>
     
     <a href="https://forrestsu.github.io/tags/eureka/">Eureka(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/event/">event(1)</a>
+    <a href="https://forrestsu.github.io/tags/event/">Event(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/eventfd/">eventfd(1)</a>
+    <a href="https://forrestsu.github.io/tags/eventfd/">Eventfd(1)</a>
     
     <a href="https://forrestsu.github.io/tags/feeling/">Feeling(1)</a>
     
@@ -724,37 +816,37 @@
     
     <a href="https://forrestsu.github.io/tags/gerrit/">Gerrit(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/git/">git(6)</a>
+    <a href="https://forrestsu.github.io/tags/git/">Git(6)</a>
     
-    <a href="https://forrestsu.github.io/tags/github/">github(1)</a>
+    <a href="https://forrestsu.github.io/tags/github/">Github(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/go/">go(3)</a>
+    <a href="https://forrestsu.github.io/tags/go/">Go(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/go-cmp/">go-cmp(1)</a>
+    <a href="https://forrestsu.github.io/tags/go-cmp/">Go-Cmp(1)</a>
     
     <a href="https://forrestsu.github.io/tags/golang/">Golang(7)</a>
     
-    <a href="https://forrestsu.github.io/tags/hardware/">hardware(1)</a>
+    <a href="https://forrestsu.github.io/tags/hardware/">Hardware(1)</a>
     
     <a href="https://forrestsu.github.io/tags/hundsun/">Hundsun(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/intersection/">intersection(1)</a>
+    <a href="https://forrestsu.github.io/tags/intersection/">Intersection(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/iphone/">iPhone(1)</a>
+    <a href="https://forrestsu.github.io/tags/iphone/">IPhone(1)</a>
     
     <a href="https://forrestsu.github.io/tags/java/">Java(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/js/">js(1)</a>
+    <a href="https://forrestsu.github.io/tags/js/">Js(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/kafka/">kafka(2)</a>
+    <a href="https://forrestsu.github.io/tags/kafka/">Kafka(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/lambda/">lambda(1)</a>
+    <a href="https://forrestsu.github.io/tags/lambda/">Lambda(1)</a>
     
     <a href="https://forrestsu.github.io/tags/languages/">Languages(2)</a>
     
     <a href="https://forrestsu.github.io/tags/leetcode/">LeetCode(4)</a>
     
-    <a href="https://forrestsu.github.io/tags/libuv/">libuv(1)</a>
+    <a href="https://forrestsu.github.io/tags/libuv/">Libuv(1)</a>
     
     <a href="https://forrestsu.github.io/tags/life/">Life(12)</a>
     
@@ -764,107 +856,107 @@
     
     <a href="https://forrestsu.github.io/tags/logreplay/">LogReplay(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/lua/">lua(3)</a>
+    <a href="https://forrestsu.github.io/tags/lua/">Lua(3)</a>
     
     <a href="https://forrestsu.github.io/tags/macos/">MacOS(1)</a>
     
     <a href="https://forrestsu.github.io/tags/mysql/">MySQL(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/mysqldump/">mysqldump(1)</a>
+    <a href="https://forrestsu.github.io/tags/mysqldump/">Mysqldump(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/narrow-cast/">narrow cast(1)</a>
+    <a href="https://forrestsu.github.io/tags/narrow-cast/">Narrow Cast(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/nullptr/">nullptr(1)</a>
+    <a href="https://forrestsu.github.io/tags/nullptr/">Nullptr(1)</a>
     
     <a href="https://forrestsu.github.io/tags/obsidian/">Obsidian(1)</a>
     
     <a href="https://forrestsu.github.io/tags/okr/">OKR(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/oneof/">oneof(1)</a>
+    <a href="https://forrestsu.github.io/tags/oneof/">Oneof(1)</a>
     
     <a href="https://forrestsu.github.io/tags/opentelemetry/">OpenTelemetry(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/owners/">owners(1)</a>
+    <a href="https://forrestsu.github.io/tags/owners/">Owners(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/pkg/">pkg(2)</a>
+    <a href="https://forrestsu.github.io/tags/pkg/">Pkg(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/plan/">plan(1)</a>
+    <a href="https://forrestsu.github.io/tags/plan/">Plan(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/plugin/">plugin(2)</a>
+    <a href="https://forrestsu.github.io/tags/plugin/">Plugin(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/plugins/">plugins(1)</a>
+    <a href="https://forrestsu.github.io/tags/plugins/">Plugins(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/poll/">poll(1)</a>
+    <a href="https://forrestsu.github.io/tags/poll/">Poll(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/postman/">postman(1)</a>
+    <a href="https://forrestsu.github.io/tags/postman/">Postman(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/promise/">promise(1)</a>
+    <a href="https://forrestsu.github.io/tags/promise/">Promise(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/proto3/">proto3(1)</a>
+    <a href="https://forrestsu.github.io/tags/proto3/">Proto3(1)</a>
     
     <a href="https://forrestsu.github.io/tags/protobuf/">Protobuf(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/raft/">raft(1)</a>
+    <a href="https://forrestsu.github.io/tags/raft/">Raft(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/rb-tree/">rb-tree(1)</a>
+    <a href="https://forrestsu.github.io/tags/rb-tree/">Rb-Tree(1)</a>
     
     <a href="https://forrestsu.github.io/tags/reactive/">Reactive(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/ready_future/">ready_future(1)</a>
+    <a href="https://forrestsu.github.io/tags/ready_future/">Ready_future(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/rebase/">rebase(1)</a>
+    <a href="https://forrestsu.github.io/tags/rebase/">Rebase(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/recommend/">recommend(2)</a>
+    <a href="https://forrestsu.github.io/tags/recommend/">Recommend(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/recursive/">recursive(2)</a>
+    <a href="https://forrestsu.github.io/tags/recursive/">Recursive(2)</a>
     
     <a href="https://forrestsu.github.io/tags/redis/">Redis(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/reflection/">reflection(3)</a>
+    <a href="https://forrestsu.github.io/tags/reflection/">Reflection(3)</a>
     
     <a href="https://forrestsu.github.io/tags/registry-center/">Registry Center(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/resume/">resume(1)</a>
+    <a href="https://forrestsu.github.io/tags/resume/">Resume(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/rpm/">rpm(1)</a>
+    <a href="https://forrestsu.github.io/tags/rpm/">Rpm(1)</a>
     
     <a href="https://forrestsu.github.io/tags/sdd/">SDD(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/seastar/">seastar(4)</a>
+    <a href="https://forrestsu.github.io/tags/seastar/">Seastar(4)</a>
     
-    <a href="https://forrestsu.github.io/tags/select/">select(2)</a>
+    <a href="https://forrestsu.github.io/tags/select/">Select(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/set/">set(1)</a>
+    <a href="https://forrestsu.github.io/tags/set/">Set(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/shared_ptr/">shared_ptr(1)</a>
+    <a href="https://forrestsu.github.io/tags/shared_ptr/">Shared_ptr(1)</a>
     
     <a href="https://forrestsu.github.io/tags/sigabrt/">SIGABRT(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/sql/">sql(2)</a>
+    <a href="https://forrestsu.github.io/tags/sql/">Sql(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/stdthread/">std::thread(1)</a>
+    <a href="https://forrestsu.github.io/tags/stdthread/">Std::thread(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/syscall/">syscall(1)</a>
+    <a href="https://forrestsu.github.io/tags/syscall/">Syscall(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/tcp/">tcp(1)</a>
+    <a href="https://forrestsu.github.io/tags/tcp/">Tcp(1)</a>
     
     <a href="https://forrestsu.github.io/tags/thinking/">Thinking(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/timeout/">timeout(1)</a>
+    <a href="https://forrestsu.github.io/tags/timeout/">Timeout(1)</a>
     
     <a href="https://forrestsu.github.io/tags/todolist/">TodoList(1)</a>
     
     <a href="https://forrestsu.github.io/tags/tools/">Tools(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/tracing/">tracing(1)</a>
+    <a href="https://forrestsu.github.io/tags/tracing/">Tracing(1)</a>
     
     <a href="https://forrestsu.github.io/tags/travel/">Travel(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/unique_ptr/">unique_ptr(1)</a>
+    <a href="https://forrestsu.github.io/tags/unique_ptr/">Unique_ptr(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/unwound-stack/">unwound stack(1)</a>
+    <a href="https://forrestsu.github.io/tags/unwound-stack/">Unwound Stack(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/weak_ptr/">weak_ptr(1)</a>
+    <a href="https://forrestsu.github.io/tags/weak_ptr/">Weak_ptr(1)</a>
     
     <a href="https://forrestsu.github.io/tags/web/">Web(2)</a>
     
@@ -872,11 +964,11 @@
     
     <a href="https://forrestsu.github.io/tags/work/">Work(9)</a>
     
-    <a href="https://forrestsu.github.io/tags/zeromq/">zeromq(2)</a>
+    <a href="https://forrestsu.github.io/tags/zeromq/">Zeromq(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/zookeeper/">zookeeper(2)</a>
+    <a href="https://forrestsu.github.io/tags/zookeeper/">Zookeeper(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/zsh/">zsh(1)</a>
+    <a href="https://forrestsu.github.io/tags/zsh/">Zsh(1)</a>
     
     <a href="https://forrestsu.github.io/tags/%E4%B8%AA%E4%BA%BA%E6%97%85%E6%B8%B8/">个人旅游(1)</a>
     

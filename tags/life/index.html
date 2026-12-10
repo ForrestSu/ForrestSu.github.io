@@ -13,6 +13,10 @@
     <meta property="og:title" content="Life - 程序员的冷浪漫">
     <meta property="og:type" content="article">
         
+    <meta property="article:published_time" content='2018-06-09T20:29:57&#43;08:00'>
+        
+        
+    <meta property="article:modified_time" content='2018-06-09T20:29:57&#43;08:00'>
         
     <meta name="Keywords" content="Go, C&#43;&#43;, zeromq, libuv, seastar">
     <meta name="description" content="Life">
@@ -20,6 +24,18 @@
     <meta name="author" content="ForrestSun">
     <meta property="og:url" content="https://forrestsu.github.io/tags/life/">
     <link rel="shortcut icon" href='/favicon.ico'  type="image/x-icon">
+
+    <script type="text/javascript">
+        (function () {
+            var storedTheme = null;
+            try {
+                storedTheme = localStorage.getItem('theme');
+            } catch (e) {}
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var theme = (storedTheme === 'dark' || storedTheme === 'light') ? storedTheme : (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
 
     <link rel="stylesheet" href='/css/normalize.css'>
     <link rel="stylesheet" href='/css/style.css'>
@@ -42,15 +58,31 @@
         <div class="col-group">
             <div class="site-name ">
                 
-                    <a id="logo" href="https://forrestsu.github.io">
+                    <a id="logo" href="https://forrestsu.github.io/">
                         程序员的冷浪漫
                     </a>
                 
                 <p class="description">专注于垂直行业 &#43; AI 应用落地、分布式微服务(异步, 高并发, 低延时, 高吞吐)、DDD软件架构</p>
             </div>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换黑白模式" title="切换黑白模式">
+                <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
             <div>
                 <nav id="nav-menu" class="clearfix">
-                    <a class="" href="https://forrestsu.github.io">首页</a>
+                    <a class="" href="https://forrestsu.github.io/">首页</a>
                     
                     <a  href="https://forrestsu.github.io/archives/" title="归档">归档</a>
                     
@@ -105,7 +137,7 @@
 
 
         <div class="post-content">
-            金融系统通过发送大量不同格式的消息进行通信。当人们使用类似“巨量的”这一类术语时，我正常会想 “真的..是多少？” 因此，让我们为金融行业量化“巨大”。……
+            <p>金融系统通过发送大量不同格式的消息进行通信。当人们使用类似“巨量的”这一类术语时，我正常会想 “真的..是多少？” 因此，让我们为金融行业量化“巨大”。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/architecture/simple-binary-encoding/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -135,7 +167,13 @@
 
 
         <div class="post-content">
-            1 你真正想要的是什么？这个问题一直在我身边，挥之不去，甚至在你做一些决策时，还挡在你面前，寸步难行。 摩西奶奶 说：人生只有一次，去做自己喜欢的事。……
+            <p>1 你真正想要的是什么？这个问题一直在我身边，挥之不去，甚至在你做一些决策时，还挡在你面前，寸步难行。</p>
+<p>摩西奶奶 说：人生只有一次，去做自己喜欢的事。</p>
+<p>
+        <a data-fancybox="gallery" href="/images/the-meaning-of-life.png">
+            <img class="mx-auto" alt="the-meaning-of-life" src="/images/the-meaning-of-life.png" />
+        </a>
+    </p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/life/what-do-you-want/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -165,7 +203,16 @@
 
 
         <div class="post-content">
-            20171121 星期二 生活杂感 Efficiency 有时候给了别人很大期望，展现在别人面前你很能干，那是你全身心投入做一件事的时候，开足了120码，你就会发现你的效率很高。 一旦你分心去忙其他的事的时候(炒股)，你就会发现开始力不从心，分配的工作开始不能按期完成，一拖再拖。最近一个很厉害的同事离职，去了一家做 Ｍanless Driving 的创业公司，很多事都得我去handle，不能像以前，上面有个人替你扛着，安静的“划水”了。 Just Alive 外卖，快递小哥，这群活在底层的“工人”，他们在北京一无所有，只有一条命把握在自己手上，但是他们维持着整个北京城的光鲜……
+            <p>
+        <a data-fancybox="gallery" href="/images/city-effect-img.jpg">
+            <img class="mx-auto" alt="city-effect-img" src="/images/city-effect-img.jpg" />
+        </a>
+    
+20171121 星期二 生活杂感　</p>
+<h2 id="efficiency">Efficiency</h2>
+<p>　 　有时候给了别人很大期望，展现在别人面前你很能干，那是你全身心投入做一件事的时候，开足了120码，你就会发现你的效率很高。 一旦你分心去忙其他的事的时候(炒股)，你就会发现开始力不从心，分配的工作开始不能按期完成，一拖再拖。最近一个很厉害的同事离职，去了一家做 Ｍanless Driving 的创业公司，很多事都得我去handle，不能像以前，上面有个人替你扛着，安静的“划水”了。</p>
+<h2 id="just-alive">Just Alive</h2>
+<p>　 　外卖，快递小哥，这群活在底层的“工人”，他们在北京一无所有，只有一条命把握在自己手上，但是他们维持着整个北京城的光鲜，让我们感觉幸福的活着。等到下次 20 大召开的时候，他们还是被“禁止进入”北京城。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/life/%E5%B8%9D%E9%83%BD%E7%94%9F%E6%B4%BB%E6%9D%82%E6%84%9F2/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -195,7 +242,16 @@
 
 
         <div class="post-content">
-            We need some magic moments! 好久不开的例会上周终于开了，Luke提了一个问题：我们小公司为什么能够活下来？因为我们能够不断创造一些 Magic Moments，就像生活需要一些仪式感一样。我们不要过早定义自己以后就是做什么的，生活在于体验不一样的人生。 有很多事觉得不可思议，但是慢慢就变成的现实。我来的时候觉得公司是一个做量化投资，用金融数学来做交易艺术。现在要开始做 AI 基金! 确实挺有意思(当初入职恒生后，做了一个 PPT, 用大数据来预测分析股票的创意)。 诚然 AI 基金看起来很难，毕竟不是自然规律和自然现象，这是人在股市上博弈，并且大家都在……
+            <p>We need some magic moments!</p>
+<p>
+        <a data-fancybox="gallery" href="/images/by-necker-from-goodfon-ru.jpg">
+            <img class="mx-auto" alt="by-necker-from-goodfon-ru" src="/images/by-necker-from-goodfon-ru.jpg" />
+        </a>
+    </p>
+<p>　　好久不开的例会上周终于开了，Luke提了一个问题：我们小公司为什么能够活下来？因为我们能够不断创造一些 Magic Moments，就像生活需要一些仪式感一样。我们不要过早定义自己以后就是做什么的，生活在于体验不一样的人生。
+　　有很多事觉得不可思议，但是慢慢就变成的现实。我来的时候觉得公司是一个做量化投资，用金融数学来做交易艺术。现在要开始做 AI 基金!  确实挺有意思(当初入职恒生后，做了一个 PPT, 用大数据来预测分析股票的创意)。 诚然 AI 基金看起来很难，毕竟不是自然规律和自然现象，这是人在股市上博弈，并且大家都在吸取教训，不断进步!  <code>有个笑话说：散户只有7秒钟的记忆:)  (围笑)</code>
+　　在小公司，Boss 可以投入成本去印证自己的想法，比如一个优秀的厨师一定很喜欢品尝自己做的菜，一个优秀的程序员一定很会使用自己写的软件。所以上周就实盘做了一次交易，但是感觉用起来还是挺厉害(哈哈)。Boss说:“ 现在学点AI，如果哪天公司倒闭了，你们出去也可以找个好点的工作！” 这样的老板真的挺有意思。
+　　Calvin 提出了AI基金的创意，我想如果股票预测用一个能够自我学习的模型来做，这是一件非常 Cool 的事情。这个和文艺复兴技术公司 (Renaissance Technologies) 在1988 年创立的 对冲基金  的想法如出一辙，只不过走的路子不一样，是时候该创造一些 Magic Moments了。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/life/we-need-some-magic-moments/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -225,7 +281,15 @@
 
 
         <div class="post-content">
-            傍晚小街路面上沁出微雨后的湿润，和煦的西风吹来，抬头看看天边的晚霞。嗯，明天又是一个好天气，走到水果摊旁，挑了个敲起来浊响的青绿西瓜，一边满心期待着皮薄肉厚瓤甜的爽落感，一边愉快的想着，刚理解线性回归和梯度下降模型关联起来，遗传算法用轮盘赌的概率来决定染色体是否杂交。 感受京都 不出来走走，永远不会知道这个外面的世界有多大。 离职的时候领导让我考虑存量与增量，我选择了增量。毕竟人生苦短，了解不同的领域，多认识几个有趣的人，多体验不一样的人生。 来北京之前，有人告诉我这里空气很差，地铁很拥挤。确实，每天上……
+            <p>傍晚小街路面上沁出微雨后的湿润，和煦的西风吹来，抬头看看天边的晚霞。嗯，明天又是一个好天气，走到水果摊旁，挑了个敲起来浊响的青绿西瓜，一边满心期待着皮薄肉厚瓤甜的爽落感，一边愉快的想着，刚理解线性回归和梯度下降模型关联起来，遗传算法用轮盘赌的概率来决定染色体是否杂交。
+
+        <a data-fancybox="gallery" href="/images/beijing-dusk-in-north-garden.jpg">
+            <img class="mx-auto" alt="beijing-dusk-in-north-garden" src="/images/beijing-dusk-in-north-garden.jpg" />
+        </a>
+    </p>
+<h2 id="感受京都">感受京都</h2>
+<p>不出来走走，永远不会知道这个外面的世界有多大。 离职的时候领导让我考虑存量与增量，我选择了增量。毕竟人生苦短，了解不同的领域，多认识几个有趣的人，多体验不一样的人生。</p>
+<p>来北京之前，有人告诉我这里空气很差，地铁很拥挤。确实，每天上地铁都是被后面的人推上去的(囧)， 但是并不像人们所说的雾霾那么严重。北京这座城市有她美的一面，京都的蓝天和夜景也很美。这是我窗外风景:</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/life/%E5%B8%9D%E9%83%BD%E7%94%9F%E6%B4%BB%E9%9A%8F%E6%84%9F/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -255,7 +319,10 @@
 
 
         <div class="post-content">
-            题图：京都夜景-摄于北花园 上周六(2017-07-29) 去参加了一年一度的草原音乐节。 还傻大呵的把别人的车给擦了，还好。 1 租车时确认是否交付行车证和车钥匙。……
+            <p>题图：京都夜景-摄于北花园
+　　上周六(2017-07-29) 去参加了一年一度的草原音乐节。</p>
+<p>还傻大呵的把别人的车给擦了，还好。</p>
+<p>1 租车时确认是否交付行车证和车钥匙。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/life/%E5%BC%A0%E5%8C%97%E9%9F%B3%E4%B9%90%E8%8A%822017/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -285,7 +352,11 @@
 
 
         <div class="post-content">
-            Write out good taste code 学习编程一般有两种路子，有的人先从算法入门，写出简单优美的代码；有的人从项目开发入门，按需求学习掌握对应的算法。当然条条大路罗马，没有好与坏，只要能抓到老鼠的猫都是好猫。 算法就像是金庸小说里的内功，而具体的项目开发就像武侠秘诀里面的一招一式，如果辅以内功修炼能事半功倍。若是要达到扫地僧那等境界，就得忘记武功秘籍里的所有招式，无招胜有招。（这就是灵活运用，不拘泥于招式，随心而动)。 好了，扯了这么多虚的东西，能说点有用的吗？ 王垠，最近写了篇文章**「如何掌握所有编程语言」**，看似口气大，……
+            <h2 id="write-out-good-taste-code">Write out good taste code</h2>
+<p>　　学习编程一般有两种路子，有的人先从算法入门，写出简单优美的代码；有的人从项目开发入门，按需求学习掌握对应的算法。当然条条大路罗马，没有好与坏，只要能抓到老鼠的猫都是好猫。</p>
+<p>　　算法就像是金庸小说里的内功，而具体的项目开发就像武侠秘诀里面的一招一式，如果辅以内功修炼能事半功倍。若是要达到扫地僧那等境界，就得忘记武功秘籍里的所有招式，无招胜有招。（这就是灵活运用，不拘泥于招式，随心而动)。 好了，扯了这么多虚的东西，能说点有用的吗？</p>
+<p>　　王垠，最近写了篇文章**「如何掌握所有编程语言」**，看似口气大，但细看内容，确实很有道理。 学习编程语言我们只要关注 编程语言的特性，（大多数编程语言特性大多雷同），只要掌握了一门语言某个特性底层的实现机理， 换到另一门不熟悉的语言上，该特性十有八九是相同的，这就是所谓的触类旁通，迁移学习能力。
+　　这样的话，只要精通一门语言，只要你愿意，再花点时间，就能很快掌握所有编程语言，突然有种打通任督二脉的感觉。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/life/%E5%85%B3%E4%BA%8E%E7%BC%96%E7%A8%8B/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -315,7 +386,14 @@
 
 
         <div class="post-content">
-            前言 大学4年，基本上一直都在学习算法，大四的时候写过Android APP(校园助手)! 那算法到底有什么用呢? 面试官又经常会问，那么工作中又能用多少？下面我主要根据自己的经历和感受来说下自己的观点，抛砖引玉，不足之处还望各位看官指出 :) 。 如果你也懂算法 如果你也懂算法，用起API来就是看山不是山，写完整个程序就知道 程序的瓶颈在哪，该如何想办法去优化。 如果你也懂算法，当各大电商推出满几百减多少的活动时，你可以用背包来挑选物品，获得最大价值的商品组合。 如果你也懂算法，当房间里的东西摆放得凌乱不堪时，你可以……
+            <h2 id="前言">前言</h2>
+<p>　　大学4年，基本上一直都在学习算法，大四的时候写过Android APP(校园助手)!
+　　那算法到底有什么用呢?  面试官又经常会问，那么工作中又能用多少？下面我主要根据自己的经历和感受来说下自己的观点，抛砖引玉，不足之处还望各位看官指出 :) 。</p>
+<h2 id="如果你也懂算法">如果你也懂算法</h2>
+<p>　　如果你也懂算法，用起API来就是看山不是山，写完整个程序就知道 程序的瓶颈在哪，该如何想办法去优化。
+　　如果你也懂算法，当各大电商推出满几百减多少的活动时，你可以用背包来挑选物品，获得最大价值的商品组合。
+　　如果你也懂算法，当房间里的东西摆放得凌乱不堪时，你可以用 Huffman Coding 的思路来摆放你的物品。
+　　如果你也懂算法，你可以从<a href="https://en.wikipedia.org/wiki/Hall%27s_marriage_theorem">Hall&rsquo;s marriage theorem</a> 中理解现实中的婚姻模型，去追求一段稳定的婚姻。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/life/%E5%AD%A6%E4%BA%86%E7%AE%97%E6%B3%95%E6%9C%89%E4%BB%80%E4%B9%88%E7%94%A8/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -345,7 +423,9 @@
 
 
         <div class="post-content">
-            2017-07-23 从催添翼那十几页纸的paper中学到了很多，这在我第一份工作面试过程中，几乎起了至关重要的作用。 垠神最近的一篇博客，掌握所有程序语言，就像金庸笔下的武功高手，最后需要忘记……
+            <h2 id="2017-07-23">2017-07-23</h2>
+<p>从催添翼那十几页纸的paper中学到了很多，这在我第一份工作面试过程中，几乎起了至关重要的作用。</p>
+<p>垠神最近的一篇博客，掌握所有程序语言，就像金庸笔下的武功高手，最后需要忘记</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/life/%E5%A6%82%E4%BD%95%E6%8E%8C%E6%8F%A1%E6%89%80%E6%9C%89%E8%AF%AD%E8%A8%80/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -375,7 +455,20 @@
 
 
         <div class="post-content">
-            今天2017-02-04，来长沙和 ljd 小聚，吃个饭感觉自己已经在舒适区呆得太久！ （数据挖掘，人工智能，物联网，云计算，VR/AR） 感觉自己不足的地方： 1 保持对新事物和未知领域的好奇。 2 感觉最近一年，已经被生活和工作方式固化，安逸的温水煮青蛙。 3 缺少追根溯源的精神，知其然不知其所以然！ 4 拿的起，放得下！ 工作过程中： 在这条流水线上，领导总是想雇佣更低廉的劳动力，如果你在这个岗位上只是纯粹的在既定的框架下实现功能，可能没有相应的升值空间。 更积极一点： 你可以思考这条流水线哪些环节是可以优化的，提高生产效率……
+            <p>今天2017-02-04，来长沙和 ljd 小聚，吃个饭感觉自己已经在舒适区呆得太久！
+（数据挖掘，人工智能，物联网，云计算，VR/AR）</p>
+<p>感觉自己不足的地方：
+1 保持对新事物和未知领域的好奇。
+2 感觉最近一年，已经被生活和工作方式固化，安逸的温水煮青蛙。
+3 缺少追根溯源的精神，知其然不知其所以然！
+4 拿的起，放得下！</p>
+<hr>
+<p><strong>工作过程中</strong>：
+　　在这条流水线上，领导总是想雇佣更低廉的劳动力，如果你在这个岗位上只是纯粹的在既定的框架下实现功能，可能没有相应的升值空间。
+　　更积极一点： 你可以思考这条流水线哪些环节是可以优化的，提高生产效率，节省成本。 可能某些环节可以优化，但是管理层基于产品稳定性的考虑，还是使用原来的流程。（毕竟前人先弄出来了这个框架流程，当然如果没有对应的流程，你可以搞一个。）
+　　<strong>前期</strong>你可能会写一些提高生产力的工具，还辅助开发。
+　 但是领导层会有基于产品的发展方向来考虑（更好的大局观）。
+　　<strong>中期</strong>你可能会开始做框架设计，来考虑一个业务需求采用什么样的架构来实现（前端、中间件、后台）。这时候你可能就变成一个小的leader，带着几号人编码。</p>……
             <p class="readmore"><a href="https://forrestsu.github.io/posts/diary/%E9%98%81%E4%B8%AD%E5%B0%8F%E8%81%9Aljd/" target="_blank">阅读全文</a></p>
         </div>
     </article>
@@ -411,7 +504,7 @@
 
                     <footer id="footer">
     <div>
-        &copy; 2026 <a href="https://forrestsu.github.io">程序员的冷浪漫 By ForrestSun</a>
+        &copy; 2026 <a href="https://forrestsu.github.io/">程序员的冷浪漫 By ForrestSun</a>
         .Powered by <a rel="nofollow noreferer noopener" href="https://blog.csdn.net/sunquana" target="_blank">sunquan</a>.
         
     </div>
@@ -420,6 +513,7 @@
 
 
 <a id="rocket" href="#top"></a>
+<script type="text/javascript" src='/js/theme.js?v=0.0.1' defer></script>
 <script type="text/javascript" src='/js/totop.js?v=0.0.0' async=""></script>
 
 
@@ -435,7 +529,7 @@
         <form id="search" action='//www.google.com/search' method="get" accept-charset="utf-8" target="_blank" _lpchecked="1">
       
       <input type="text" name="q" maxlength="20" placeholder="Search">
-      <input type="hidden" name="sitesearch" value="https://forrestsu.github.io">
+      <input type="hidden" name="sitesearch" value="https://forrestsu.github.io/">
       <button type="submit" class="submit icon-search"></button>
 </form>
     </section>
@@ -565,7 +659,7 @@
     
     <a href="https://forrestsu.github.io/tags/2023/">2023(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/about/">about(1)</a>
+    <a href="https://forrestsu.github.io/tags/about/">About(1)</a>
     
     <a href="https://forrestsu.github.io/tags/ac%E8%87%AA%E5%8A%A8%E6%9C%BA/">AC自动机(1)</a>
     
@@ -573,33 +667,33 @@
     
     <a href="https://forrestsu.github.io/tags/ai%E5%88%86%E8%BA%AB/">AI分身(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/algorithm/">algorithm(3)</a>
+    <a href="https://forrestsu.github.io/tags/algorithm/">Algorithm(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/atomic/">atomic(1)</a>
+    <a href="https://forrestsu.github.io/tags/atomic/">Atomic(1)</a>
     
     <a href="https://forrestsu.github.io/tags/bigdata/">BigData(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/busy/">busy(1)</a>
+    <a href="https://forrestsu.github.io/tags/busy/">Busy(1)</a>
     
     <a href="https://forrestsu.github.io/tags/c&#43;&#43;11/">C&#43;&#43;11(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/cache/">cache(3)</a>
+    <a href="https://forrestsu.github.io/tags/cache/">Cache(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/chrome/">chrome(1)</a>
+    <a href="https://forrestsu.github.io/tags/chrome/">Chrome(1)</a>
     
     <a href="https://forrestsu.github.io/tags/circuit-breaker/">Circuit Breaker(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/cluster/">cluster(1)</a>
+    <a href="https://forrestsu.github.io/tags/cluster/">Cluster(1)</a>
     
     <a href="https://forrestsu.github.io/tags/cmake/">CMake(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/cmd/">cmd(1)</a>
+    <a href="https://forrestsu.github.io/tags/cmd/">Cmd(1)</a>
     
     <a href="https://forrestsu.github.io/tags/code-review/">Code Review(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/communication/">communication(1)</a>
+    <a href="https://forrestsu.github.io/tags/communication/">Communication(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/core/">core(1)</a>
+    <a href="https://forrestsu.github.io/tags/core/">Core(1)</a>
     
     <a href="https://forrestsu.github.io/tags/cpa/">CPA(1)</a>
     
@@ -625,19 +719,19 @@
     
     <a href="https://forrestsu.github.io/tags/dp/">DP(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/duck-type/">duck-type(1)</a>
+    <a href="https://forrestsu.github.io/tags/duck-type/">Duck-Type(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/echarts/">echarts(1)</a>
+    <a href="https://forrestsu.github.io/tags/echarts/">Echarts(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/epoll/">epoll(1)</a>
+    <a href="https://forrestsu.github.io/tags/epoll/">Epoll(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/etcd/">etcd(1)</a>
+    <a href="https://forrestsu.github.io/tags/etcd/">Etcd(1)</a>
     
     <a href="https://forrestsu.github.io/tags/eureka/">Eureka(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/event/">event(1)</a>
+    <a href="https://forrestsu.github.io/tags/event/">Event(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/eventfd/">eventfd(1)</a>
+    <a href="https://forrestsu.github.io/tags/eventfd/">Eventfd(1)</a>
     
     <a href="https://forrestsu.github.io/tags/feeling/">Feeling(1)</a>
     
@@ -645,37 +739,37 @@
     
     <a href="https://forrestsu.github.io/tags/gerrit/">Gerrit(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/git/">git(6)</a>
+    <a href="https://forrestsu.github.io/tags/git/">Git(6)</a>
     
-    <a href="https://forrestsu.github.io/tags/github/">github(1)</a>
+    <a href="https://forrestsu.github.io/tags/github/">Github(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/go/">go(3)</a>
+    <a href="https://forrestsu.github.io/tags/go/">Go(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/go-cmp/">go-cmp(1)</a>
+    <a href="https://forrestsu.github.io/tags/go-cmp/">Go-Cmp(1)</a>
     
     <a href="https://forrestsu.github.io/tags/golang/">Golang(7)</a>
     
-    <a href="https://forrestsu.github.io/tags/hardware/">hardware(1)</a>
+    <a href="https://forrestsu.github.io/tags/hardware/">Hardware(1)</a>
     
     <a href="https://forrestsu.github.io/tags/hundsun/">Hundsun(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/intersection/">intersection(1)</a>
+    <a href="https://forrestsu.github.io/tags/intersection/">Intersection(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/iphone/">iPhone(1)</a>
+    <a href="https://forrestsu.github.io/tags/iphone/">IPhone(1)</a>
     
     <a href="https://forrestsu.github.io/tags/java/">Java(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/js/">js(1)</a>
+    <a href="https://forrestsu.github.io/tags/js/">Js(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/kafka/">kafka(2)</a>
+    <a href="https://forrestsu.github.io/tags/kafka/">Kafka(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/lambda/">lambda(1)</a>
+    <a href="https://forrestsu.github.io/tags/lambda/">Lambda(1)</a>
     
     <a href="https://forrestsu.github.io/tags/languages/">Languages(2)</a>
     
     <a href="https://forrestsu.github.io/tags/leetcode/">LeetCode(4)</a>
     
-    <a href="https://forrestsu.github.io/tags/libuv/">libuv(1)</a>
+    <a href="https://forrestsu.github.io/tags/libuv/">Libuv(1)</a>
     
     <a href="https://forrestsu.github.io/tags/life/">Life(12)</a>
     
@@ -685,107 +779,107 @@
     
     <a href="https://forrestsu.github.io/tags/logreplay/">LogReplay(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/lua/">lua(3)</a>
+    <a href="https://forrestsu.github.io/tags/lua/">Lua(3)</a>
     
     <a href="https://forrestsu.github.io/tags/macos/">MacOS(1)</a>
     
     <a href="https://forrestsu.github.io/tags/mysql/">MySQL(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/mysqldump/">mysqldump(1)</a>
+    <a href="https://forrestsu.github.io/tags/mysqldump/">Mysqldump(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/narrow-cast/">narrow cast(1)</a>
+    <a href="https://forrestsu.github.io/tags/narrow-cast/">Narrow Cast(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/nullptr/">nullptr(1)</a>
+    <a href="https://forrestsu.github.io/tags/nullptr/">Nullptr(1)</a>
     
     <a href="https://forrestsu.github.io/tags/obsidian/">Obsidian(1)</a>
     
     <a href="https://forrestsu.github.io/tags/okr/">OKR(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/oneof/">oneof(1)</a>
+    <a href="https://forrestsu.github.io/tags/oneof/">Oneof(1)</a>
     
     <a href="https://forrestsu.github.io/tags/opentelemetry/">OpenTelemetry(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/owners/">owners(1)</a>
+    <a href="https://forrestsu.github.io/tags/owners/">Owners(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/pkg/">pkg(2)</a>
+    <a href="https://forrestsu.github.io/tags/pkg/">Pkg(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/plan/">plan(1)</a>
+    <a href="https://forrestsu.github.io/tags/plan/">Plan(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/plugin/">plugin(2)</a>
+    <a href="https://forrestsu.github.io/tags/plugin/">Plugin(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/plugins/">plugins(1)</a>
+    <a href="https://forrestsu.github.io/tags/plugins/">Plugins(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/poll/">poll(1)</a>
+    <a href="https://forrestsu.github.io/tags/poll/">Poll(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/postman/">postman(1)</a>
+    <a href="https://forrestsu.github.io/tags/postman/">Postman(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/promise/">promise(1)</a>
+    <a href="https://forrestsu.github.io/tags/promise/">Promise(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/proto3/">proto3(1)</a>
+    <a href="https://forrestsu.github.io/tags/proto3/">Proto3(1)</a>
     
     <a href="https://forrestsu.github.io/tags/protobuf/">Protobuf(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/raft/">raft(1)</a>
+    <a href="https://forrestsu.github.io/tags/raft/">Raft(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/rb-tree/">rb-tree(1)</a>
+    <a href="https://forrestsu.github.io/tags/rb-tree/">Rb-Tree(1)</a>
     
     <a href="https://forrestsu.github.io/tags/reactive/">Reactive(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/ready_future/">ready_future(1)</a>
+    <a href="https://forrestsu.github.io/tags/ready_future/">Ready_future(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/rebase/">rebase(1)</a>
+    <a href="https://forrestsu.github.io/tags/rebase/">Rebase(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/recommend/">recommend(2)</a>
+    <a href="https://forrestsu.github.io/tags/recommend/">Recommend(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/recursive/">recursive(2)</a>
+    <a href="https://forrestsu.github.io/tags/recursive/">Recursive(2)</a>
     
     <a href="https://forrestsu.github.io/tags/redis/">Redis(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/reflection/">reflection(3)</a>
+    <a href="https://forrestsu.github.io/tags/reflection/">Reflection(3)</a>
     
     <a href="https://forrestsu.github.io/tags/registry-center/">Registry Center(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/resume/">resume(1)</a>
+    <a href="https://forrestsu.github.io/tags/resume/">Resume(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/rpm/">rpm(1)</a>
+    <a href="https://forrestsu.github.io/tags/rpm/">Rpm(1)</a>
     
     <a href="https://forrestsu.github.io/tags/sdd/">SDD(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/seastar/">seastar(4)</a>
+    <a href="https://forrestsu.github.io/tags/seastar/">Seastar(4)</a>
     
-    <a href="https://forrestsu.github.io/tags/select/">select(2)</a>
+    <a href="https://forrestsu.github.io/tags/select/">Select(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/set/">set(1)</a>
+    <a href="https://forrestsu.github.io/tags/set/">Set(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/shared_ptr/">shared_ptr(1)</a>
+    <a href="https://forrestsu.github.io/tags/shared_ptr/">Shared_ptr(1)</a>
     
     <a href="https://forrestsu.github.io/tags/sigabrt/">SIGABRT(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/sql/">sql(2)</a>
+    <a href="https://forrestsu.github.io/tags/sql/">Sql(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/stdthread/">std::thread(1)</a>
+    <a href="https://forrestsu.github.io/tags/stdthread/">Std::thread(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/syscall/">syscall(1)</a>
+    <a href="https://forrestsu.github.io/tags/syscall/">Syscall(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/tcp/">tcp(1)</a>
+    <a href="https://forrestsu.github.io/tags/tcp/">Tcp(1)</a>
     
     <a href="https://forrestsu.github.io/tags/thinking/">Thinking(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/timeout/">timeout(1)</a>
+    <a href="https://forrestsu.github.io/tags/timeout/">Timeout(1)</a>
     
     <a href="https://forrestsu.github.io/tags/todolist/">TodoList(1)</a>
     
     <a href="https://forrestsu.github.io/tags/tools/">Tools(3)</a>
     
-    <a href="https://forrestsu.github.io/tags/tracing/">tracing(1)</a>
+    <a href="https://forrestsu.github.io/tags/tracing/">Tracing(1)</a>
     
     <a href="https://forrestsu.github.io/tags/travel/">Travel(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/unique_ptr/">unique_ptr(1)</a>
+    <a href="https://forrestsu.github.io/tags/unique_ptr/">Unique_ptr(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/unwound-stack/">unwound stack(1)</a>
+    <a href="https://forrestsu.github.io/tags/unwound-stack/">Unwound Stack(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/weak_ptr/">weak_ptr(1)</a>
+    <a href="https://forrestsu.github.io/tags/weak_ptr/">Weak_ptr(1)</a>
     
     <a href="https://forrestsu.github.io/tags/web/">Web(2)</a>
     
@@ -793,11 +887,11 @@
     
     <a href="https://forrestsu.github.io/tags/work/">Work(9)</a>
     
-    <a href="https://forrestsu.github.io/tags/zeromq/">zeromq(2)</a>
+    <a href="https://forrestsu.github.io/tags/zeromq/">Zeromq(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/zookeeper/">zookeeper(2)</a>
+    <a href="https://forrestsu.github.io/tags/zookeeper/">Zookeeper(2)</a>
     
-    <a href="https://forrestsu.github.io/tags/zsh/">zsh(1)</a>
+    <a href="https://forrestsu.github.io/tags/zsh/">Zsh(1)</a>
     
     <a href="https://forrestsu.github.io/tags/%E4%B8%AA%E4%BA%BA%E6%97%85%E6%B8%B8/">个人旅游(1)</a>
     

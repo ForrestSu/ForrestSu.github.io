@@ -1,65 +1,59 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>git on 程序员的冷浪漫</title>
-    <link>https://forrestsu.github.io/tags/git/</link>
-    <description>Recent content in git on 程序员的冷浪漫</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>zh-Hans</language>
-    <lastBuildDate>Sun, 05 Nov 2023 19:20:00 +0800</lastBuildDate><atom:link href="https://forrestsu.github.io/tags/git/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>git rebase 保留提交者原始日期?</title>
-      <link>https://forrestsu.github.io/posts/developerguide/git/git-rebase-reserve-commit-date/</link>
-      <pubDate>Sun, 05 Nov 2023 19:20:00 +0800</pubDate>
-      
-      <guid>https://forrestsu.github.io/posts/developerguide/git/git-rebase-reserve-commit-date/</guid>
-      <description>1 Preface 当使用 git cherry-pick A^..B 来 copy 一组 commits 时，会默认使用当前的系统时间； 我们想修改一组 commits 的 author和 email，但是要保留 commit-date 和 author-date， 这时候该怎么做呢？ 2 解决办法 1 git -c rebase.instructionFormat=&amp;#39;%s%nexec GIT_COMMITTER_DATE=&amp;#34;%cD&amp;#34; GIT_AUTHOR_DATE=&amp;#34;%aD&amp;#34; git commit --amend --no-edit --reset-author&amp;#39; rebase -i ${hashid} 不使用-i，改为 -f，则不显示交互会话界面，直接执行。 默认只影响 hash-id 之后的commits，如果需要从 root 开始rebase，则使用 --root to rebase all。 3 参考 1 How to update git commit author 2 更多玩法 How to preserve the committer date in git-rebase.md</description>
-    </item>
-    
-    <item>
-      <title>Git 项目仓库中的 OWNERS 文件</title>
-      <link>https://forrestsu.github.io/posts/developerguide/git/git-owners-files-in-repos/</link>
-      <pubDate>Thu, 21 May 2020 22:21:45 +0800</pubDate>
-      
-      <guid>https://forrestsu.github.io/posts/developerguide/git/git-owners-files-in-repos/</guid>
-      <description>1 Git 在开发中的常用术语 在团队开发过程中，我们经常会看到如下术语(terms)，下面记录一下： terms means 翻译 WIP Work in progress, do not merge yet. 开发中 LGTM Looks good to me. Riview 完别人的 PR，没有问题，可以合并了 PTAL Please take a look. 帮我看下，一般都是请别人 review 自己的 PR CC Carbon copy 一般代表抄送别人的意思 RFC request for comments. 我觉得这个想法很好, 我们来一起讨论下 IIRC if I recall correctly. 如果我没记错 ACK acknowledgement. 我确认了或者我接受了,我承认了 NACK/NAK negative acknowledgement. 我不同意 2 OWNERS 文件 k8s 使用 owners 文件的灵感来自于Chromium OWNERS文件 owners 文件主要是为了解决代码审查过程中的问题： 项目中代码审查的速度, 受到能够审查代码的</description>
-    </item>
-    
-    <item>
-      <title>git 源码学习</title>
-      <link>https://forrestsu.github.io/posts/developerguide/git/git-%E6%BA%90%E7%A0%81%E5%AD%A6%E4%B9%A0/</link>
-      <pubDate>Sun, 03 Jun 2018 23:57:22 +0800</pubDate>
-      
-      <guid>https://forrestsu.github.io/posts/developerguide/git/git-%E6%BA%90%E7%A0%81%E5%AD%A6%E4%B9%A0/</guid>
-      <description>Preface 最近趁上一个工作任务刚结束，新的任务还在规划中，难得清闲几天，可以抽点时间来看下 Linus 大神在2005年写的 git，为了简单，理解git 的原理，我们可以 checkout 刚开始的版本 比如hash为 79517a067。 这个版本总代码量只有1491 行。 Compile 依赖包：libssl-dev、zlib 修改编译选项：Makefile中LIBS 增加 -lcrypto 编译完之后会生成可执行文件： update-cache show-diff init-db write-tree read-tree commit-tree cat-file fsck-cache checkout-cache Analysis 1 init-db 初始化工作目录： 在当前路径下创建目录， .dircache └── objects ├── 00 ├── 01 ├── ...(255 dirs) ├── fe └── ff 2 update-cache</description>
-    </item>
-    
-    <item>
-      <title>Git原理分析</title>
-      <link>https://forrestsu.github.io/posts/developerguide/git/git%E5%8E%9F%E7%90%86%E5%88%86%E6%9E%90/</link>
-      <pubDate>Thu, 09 Mar 2017 11:24:45 +0800</pubDate>
-      
-      <guid>https://forrestsu.github.io/posts/developerguide/git/git%E5%8E%9F%E7%90%86%E5%88%86%E6%9E%90/</guid>
-      <description>Git Analysis 1 我们通过实验的方式来分析，Git是如何管理本地代码的。 我们在alpha目录下新建一个number.txt文件，echo first &amp;gt;number.txt。 git init git add number.txt 此时在.git 下会产生一个index 文本文件 查看文件： object 下会产生一个9c的文件夹，然后后面跟长度为38的字符串。（也就是40位的sha-1,前面2位作为文件夹名作为索引。） 我们用sha-1计算出</description>
-    </item>
-    
-    <item>
-      <title>git cherry-pick</title>
-      <link>https://forrestsu.github.io/posts/developerguide/git/git-cherry-pick/</link>
-      <pubDate>Mon, 12 Sep 2016 01:10:59 +0800</pubDate>
-      
-      <guid>https://forrestsu.github.io/posts/developerguide/git/git-cherry-pick/</guid>
-      <description>1 cherry-pick git cherry-pick可以选择某一个分支中的一个或几个commit(s)来进行操作。 例如，假设我们有个稳定版本的分支，叫v2.0，另外还有个开发版本的分支v3.0，我们不能直接把两个分支合并，这样会导致稳定版本混乱，但是又想增加一个v3.0中的功能到v2.0中，这里就可以使用cherry-pick了。 如下图，比如我们想将master的C5修改记录，也提交到dev-feature这个分支上，我们可以使用： git cherry-pick ee99d9a 如果没有修改文件的同一行则提交顺利。如果有冲突则需要手工解决。 2 冲突解决 如下图，我</description>
-    </item>
-    
-    <item>
-      <title>git merge 和git rebase的区别</title>
-      <link>https://forrestsu.github.io/posts/developerguide/git/git-merge-%E5%92%8Cgit-rebase%E7%9A%84%E5%8C%BA%E5%88%AB/</link>
-      <pubDate>Sun, 11 Sep 2016 23:57:14 +0800</pubDate>
-      
-      <guid>https://forrestsu.github.io/posts/developerguide/git/git-merge-%E5%92%8Cgit-rebase%E7%9A%84%E5%8C%BA%E5%88%AB/</guid>
-      <description>最近在学习git的版本控制，分支之间的同步、冲突处理，cherry-pick等有趣的功能。下面是整理的一些学习笔记。 一、git merge [branchName] 顾名思义，就是合并分支，比如你当前代码库有两个分支一个是master，另一个是dev-feature。(如下图) 我们在dev-feature 分支，想同步master的通用修改： git checkout dev-feature git merge master Git会按照修改的时间点将master分支的修改记录依次应用到dev-feature分支。 我们使用git log 可以看到修改记录依次为（从新到旧）：C7←C5←C6←C3←C4←C2←C1</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Git on 程序员的冷浪漫</title>
+		<link>https://forrestsu.github.io/tags/git/</link>
+		<description>Recent content in Git on 程序员的冷浪漫</description>
+		<generator>Hugo</generator>
+		<language>zh-Hans</language>
+		
+		
+		
+		
+			<lastBuildDate>Sun, 05 Nov 2023 19:20:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://forrestsu.github.io/tags/git/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>git rebase 保留提交者原始日期?</title>
+				<link>https://forrestsu.github.io/posts/developerguide/git/git-rebase-reserve-commit-date/</link>
+				<pubDate>Sun, 05 Nov 2023 19:20:00 +0800</pubDate>
+				<guid>https://forrestsu.github.io/posts/developerguide/git/git-rebase-reserve-commit-date/</guid>
+				<description>&lt;h2 id=&#34;1-preface&#34;&gt;1 Preface&lt;/h2&gt;&#xA;&lt;p&gt;当使用 &lt;code&gt;git cherry-pick A^..B&lt;/code&gt; 来 copy 一组 commits 时，会默认使用当前的系统时间；&lt;/p&gt;&#xA;&lt;p&gt;我们想修改一组 commits 的 &lt;code&gt;author&lt;/code&gt;和 &lt;code&gt;email&lt;/code&gt;，但是要保留 &lt;code&gt;commit-date&lt;/code&gt; 和 &lt;code&gt;author-date&lt;/code&gt;，&#xA;这时候该怎么做呢？&lt;/p&gt;&#xA;&lt;h2 id=&#34;2-解决办法&#34;&gt;2 解决办法&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&#xA;&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;&#xA;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34;&gt;1&#xA;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&#xA;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;&#xA;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git -c rebase.instructionFormat&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#39;%s%nexec GIT_COMMITTER_DATE=&amp;#34;%cD&amp;#34; GIT_AUTHOR_DATE=&amp;#34;%aD&amp;#34; git commit --amend --no-edit --reset-author&amp;#39;&lt;/span&gt; rebase -i &lt;span style=&#34;color:#e6db74&#34;&gt;${&lt;/span&gt;hashid&lt;span style=&#34;color:#e6db74&#34;&gt;}&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&#xA;&lt;/div&gt;&#xA;&lt;/div&gt;&lt;ul&gt;&#xA;&lt;li&gt;不使用&lt;code&gt;-i&lt;/code&gt;，改为 &lt;code&gt;-f&lt;/code&gt;，则不显示交互会话界面，直接执行。&lt;/li&gt;&#xA;&lt;li&gt;默认只影响 hash-id 之后的commits，如果需要从 root 开始rebase，则使用 &lt;code&gt;--root&lt;/code&gt; to rebase all。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;3-参考&#34;&gt;3 参考&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;1 &lt;a href=&#34;https://stackoverflow.com/questions/41301627/how-to-update-git-commit-author-but-keep-original-date-when-amending/73314321#73314321&#34;&gt;How to update git commit author&lt;/a&gt;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;2 更多玩法 &lt;a href=&#34;https://gist.github.com/ugultopu/0b6412674073a5b603f8227cb108441c&#34;&gt;How to preserve the committer date in git-rebase.md&lt;/a&gt;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+			</item>
+			<item>
+				<title>Git 项目仓库中的 OWNERS 文件</title>
+				<link>https://forrestsu.github.io/posts/developerguide/git/git-owners-files-in-repos/</link>
+				<pubDate>Thu, 21 May 2020 22:21:45 +0800</pubDate>
+				<guid>https://forrestsu.github.io/posts/developerguide/git/git-owners-files-in-repos/</guid>
+				<description>&lt;h2 id=&#34;1-git-在开发中的常用术语&#34;&gt;1 Git 在开发中的常用术语&lt;/h2&gt;&#xA;&lt;p&gt;在团队开发过程中，我们经常会看到如下术语(terms)，下面记录一下：&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;terms&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;means&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;翻译&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;WIP  &lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Work in progress, do not merge yet.&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;开发中&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;LGTM&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Looks good to me.&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Riview 完别人的 PR，没有问题，可以合并了&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;PTAL&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Please take a look.&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;帮我看下，一般都是请别人 review 自己的 PR&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;CC&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;Carbon copy&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;一般代表抄送别人的意思&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;RFC  &lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;request for comments.&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;我觉得这个想法很好, 我们来一起讨论下&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;IIRC&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;  if I recall correctly.&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;如果我没记错&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;ACK  &lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;acknowledgement.&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;我确认了或者我接受了,我承认了&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;NACK/NAK&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;negative acknowledgement.&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;我不同意&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;h2 id=&#34;2-owners-文件&#34;&gt;2 OWNERS 文件&lt;/h2&gt;&#xA;&lt;p&gt;k8s 使用 &lt;code&gt;owners&lt;/code&gt; 文件的灵感来自于&lt;a href=&#34;https://chromium.googlesource.com/chromium/src/&amp;#43;/master/docs/code_reviews.md&#34;&gt;Chromium OWNERS文件&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;owners 文件主要是为了解决代码审查过程中的问题：&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;项目中代码审查的速度, 受到能够审查代码的人员数量的限制；&lt;/li&gt;&#xA;&lt;li&gt;一个人的代码审查的质量受到他们对所审查代码的熟悉程度的限制。&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;h2 id=&#34;3-owners&#34;&gt;3 OWNERS&lt;/h2&gt;&#xA;&lt;p&gt;每个包含一个独立代码或内容单元的目录也可能包含一个OWNERS文件。该文件适用于目录中的所有内容，包括OWNERS文件本身，同级文件和子目录。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>git 源码学习</title>
+				<link>https://forrestsu.github.io/posts/developerguide/git/git-%E6%BA%90%E7%A0%81%E5%AD%A6%E4%B9%A0/</link>
+				<pubDate>Sun, 03 Jun 2018 23:57:22 +0800</pubDate>
+				<guid>https://forrestsu.github.io/posts/developerguide/git/git-%E6%BA%90%E7%A0%81%E5%AD%A6%E4%B9%A0/</guid>
+				<description>&lt;h3 id=&#34;preface&#34;&gt;Preface&lt;/h3&gt;&#xA;&lt;p&gt;最近趁上一个工作任务刚结束，新的任务还在规划中，难得清闲几天，可以抽点时间来看下 Linus 大神在2005年写的 git，为了简单，理解git 的原理，我们可以 checkout 刚开始的版本 比如hash为 &lt;code&gt;79517a067&lt;/code&gt;。 这个版本总代码量只有1491 行。&lt;/p&gt;&#xA;&lt;p&gt;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://forrestsu.github.io/images/git/source-79517a067.png&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;source-79517a067&#34; src=&#34;https://forrestsu.github.io/images/git/source-79517a067.png&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;&#xA;&lt;h3 id=&#34;compile&#34;&gt;Compile&lt;/h3&gt;&#xA;&lt;p&gt;依赖包：libssl-dev、zlib&#xA;修改编译选项：Makefile中LIBS 增加  -lcrypto&#xA;编译完之后会生成可执行文件：&#xA;update-cache show-diff init-db write-tree read-tree commit-tree    cat-file fsck-cache checkout-cache&lt;/p&gt;&#xA;&lt;h3 id=&#34;analysis&#34;&gt;Analysis&lt;/h3&gt;&#xA;&lt;p&gt;1 init-db  初始化工作目录： 在当前路径下创建目录，&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;.dircache&#xA;└── objects&#xA;    ├── 00&#xA;    ├── 01&#xA;    ├── ...(255 dirs)&#xA;    ├── fe&#xA;    └── ff&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;2 update-cache&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Git原理分析</title>
+				<link>https://forrestsu.github.io/posts/developerguide/git/git%E5%8E%9F%E7%90%86%E5%88%86%E6%9E%90/</link>
+				<pubDate>Thu, 09 Mar 2017 11:24:45 +0800</pubDate>
+				<guid>https://forrestsu.github.io/posts/developerguide/git/git%E5%8E%9F%E7%90%86%E5%88%86%E6%9E%90/</guid>
+				<description>&lt;h2 id=&#34;git-analysis&#34;&gt;Git Analysis&lt;/h2&gt;&#xA;&lt;p&gt;1  我们通过实验的方式来分析，Git是如何管理本地代码的。&#xA;我们在alpha目录下新建一个&lt;code&gt;number.txt&lt;/code&gt;文件，&lt;code&gt;echo first &amp;gt;number.txt&lt;/code&gt;。&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;git init&#xA;git add number.txt&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;此时在&lt;code&gt;.git&lt;/code&gt; 下会产生一个&lt;code&gt;index &lt;/code&gt;文本文件&#xA;查看文件： object 下会产生一个9c的文件夹，然后后面跟长度为38的字符串。（也就是40位的sha-1,前面2位作为文件夹名作为索引。）&#xA;我们用sha-1计算出&#xA;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://forrestsu.github.io/images/git/index-file-inner.png&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;index-file-inner&#34; src=&#34;https://forrestsu.github.io/images/git/index-file-inner.png&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>git cherry-pick</title>
+				<link>https://forrestsu.github.io/posts/developerguide/git/git-cherry-pick/</link>
+				<pubDate>Mon, 12 Sep 2016 01:10:59 +0800</pubDate>
+				<guid>https://forrestsu.github.io/posts/developerguide/git/git-cherry-pick/</guid>
+				<description>&lt;h2 id=&#34;1-cherry-pick&#34;&gt;1 cherry-pick&lt;/h2&gt;&#xA;&lt;p&gt;　　&lt;strong&gt;git cherry-pick&lt;/strong&gt;可以选择某一个分支中的一个或几个commit(s)来进行操作。&#xA;例如，假设我们有个稳定版本的分支，叫v2.0，另外还有个开发版本的分支v3.0，我们不能直接把两个分支合并，这样会导致稳定版本混乱，但是又想增加一个v3.0中的功能到v2.0中，这里就可以使用cherry-pick了。&#xA;　　如下图，比如我们想将master的C5修改记录，也提交到dev-feature这个分支上，我们可以使用：&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;git  cherry-pick  ee99d9a&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://forrestsu.github.io/images/cherry-pick.png&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;cherry-pick&#34; src=&#34;https://forrestsu.github.io/images/cherry-pick.png&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &#xA;如果没有修改文件的同一行则提交顺利。如果有冲突则需要手工解决。&lt;/p&gt;&#xA;&lt;h2 id=&#34;2-冲突解决&#34;&gt;2 冲突解决&lt;/h2&gt;&#xA;&lt;p&gt;如下图，我们进行cherry-pick发生了冲突。git 提示我们先手工修复，然后git add [patchs],最后git commit 即可。&#xA;通过git status 可以选择终止cherry-pick 或者继续。&#xA;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://forrestsu.github.io/images/git/conflict.png&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;conflict&#34; src=&#34;https://forrestsu.github.io/images/git/conflict.png&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>git merge 和git rebase的区别</title>
+				<link>https://forrestsu.github.io/posts/developerguide/git/git-merge-%E5%92%8Cgit-rebase%E7%9A%84%E5%8C%BA%E5%88%AB/</link>
+				<pubDate>Sun, 11 Sep 2016 23:57:14 +0800</pubDate>
+				<guid>https://forrestsu.github.io/posts/developerguide/git/git-merge-%E5%92%8Cgit-rebase%E7%9A%84%E5%8C%BA%E5%88%AB/</guid>
+				<description>&lt;p&gt;　　最近在学习git的版本控制，分支之间的同步、冲突处理，cherry-pick等有趣的功能。下面是整理的一些学习笔记。&lt;/p&gt;&#xA;&lt;h3 id=&#34;一git-merge-branchname&#34;&gt;一、git merge [branchName]&lt;/h3&gt;&#xA;&lt;p&gt;　　顾名思义，就是合并分支，比如你当前代码库有两个分支一个是&lt;code&gt;master&lt;/code&gt;，另一个是&lt;code&gt;dev-feature&lt;/code&gt;。(如下图)&#xA;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://forrestsu.github.io/images/git/two-branch.png&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;two-branch&#34; src=&#34;https://forrestsu.github.io/images/git/two-branch.png&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;&#xA;&lt;p&gt;我们在dev-feature 分支，想同步master的通用修改：&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;git checkout dev-feature&#xA;git merge master&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://forrestsu.github.io/images/git/two-branch-merge.png&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;two-branch-merge&#34; src=&#34;https://forrestsu.github.io/images/git/two-branch-merge.png&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;&#xA;&lt;p&gt;　　Git会按照修改的时间点将master分支的修改记录依次应用到dev-feature分支。 我们使用git log 可以看到修改记录依次为（从新到旧）：C7←C5←C6←C3←C4←C2←C1。&lt;/p&gt;&#xA;&lt;h2 id=&#34;二git-rebase-branchname&#34;&gt;二、git rebase [branchName]&lt;/h2&gt;&#xA;&lt;p&gt;　　按照字面意思立即就是变基，比如我们当前在dev-feature分支，执行**&lt;code&gt;git rebase master&lt;/code&gt;&lt;strong&gt;，Git会先找到new-feature分支和master的最近公共祖先（C2结点），然后把当前分支的&lt;/strong&gt;后续修改**依次应用于master分支。&#xA;　　Git会把C4和C6节点回收，可以用git gc查看。&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

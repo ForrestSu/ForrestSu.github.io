@@ -1,35 +1,31 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Linux on 程序员的冷浪漫</title>
-    <link>https://forrestsu.github.io/tags/linux/</link>
-    <description>Recent content in Linux on 程序员的冷浪漫</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>zh-Hans</language>
-    <lastBuildDate>Tue, 25 Dec 2018 17:33:53 +0800</lastBuildDate><atom:link href="https://forrestsu.github.io/tags/linux/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>系统调用之 restart_syscall</title>
-      <link>https://forrestsu.github.io/posts/developerguide/os-linux/restart-syscall/</link>
-      <pubDate>Tue, 25 Dec 2018 17:33:53 +0800</pubDate>
-      
-      <guid>https://forrestsu.github.io/posts/developerguide/os-linux/restart-syscall/</guid>
-      <description>&lt;p&gt;在我们使用&lt;code&gt;strace -p pid&lt;/code&gt; 的时候，经常会遇到如下情景：&lt;br&gt;
-
-        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://forrestsu.github.io/images/unix_restart_syscall.png&#34;&gt;
-            &lt;img class=&#34;mx-auto&#34; alt=&#34;restart_syscall&#34; src=&#34;https://forrestsu.github.io/images/unix_restart_syscall.png&#34; /&gt;
-        &lt;/a&gt;
-    &lt;/p&gt;
-&lt;p&gt;restart_syscall 究竟是个什么系统调用呢？什么时候会用到该系统调用呢?&lt;/p&gt;</description>
-    </item>
-    
-    <item>
-      <title>eventfd 入门</title>
-      <link>https://forrestsu.github.io/posts/developerguide/os-linux/eventfd-introduction/</link>
-      <pubDate>Sun, 12 Aug 2018 01:50:45 +0800</pubDate>
-      
-      <guid>https://forrestsu.github.io/posts/developerguide/os-linux/eventfd-introduction/</guid>
-      <description>1 eventfd 是什么 eventfd 是linux内核一个计数器，主要用于进程间或者线程间，高效的事件通知。 它也是一个系统调用，在内核空间进行计数，用于事件通知 (since linux 2.6.22)。 eventfd 也是一个fd，同样可以使用read/write进行读写操作，本质上是eventfd实现了read/write接口（里氏替换）。 更详细的可以查看 man eventfd 1 2 3 #include &amp;lt;sys/eventfd.h&amp;gt; int eventfd(unsigned int initval, int flags); eventfd() 创建一个 eventfd 对象，可以由用户空间应用程序实现事件等待/通知机制， 或由内核发送事件通知, 到用户空间的应用程序。 该对象包含了一个无符号64位整型计数器，计数器由内核维护。 此计数器，</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Linux on 程序员的冷浪漫</title>
+		<link>https://forrestsu.github.io/tags/linux/</link>
+		<description>Recent content in Linux on 程序员的冷浪漫</description>
+		<generator>Hugo</generator>
+		<language>zh-Hans</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 25 Dec 2018 17:33:53 +0800</lastBuildDate>
+		
+			<atom:link href="https://forrestsu.github.io/tags/linux/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>系统调用之 restart_syscall</title>
+				<link>https://forrestsu.github.io/posts/developerguide/os-linux/restart-syscall/</link>
+				<pubDate>Tue, 25 Dec 2018 17:33:53 +0800</pubDate>
+				<guid>https://forrestsu.github.io/posts/developerguide/os-linux/restart-syscall/</guid>
+				<description>&lt;p&gt;在我们使用&lt;code&gt;strace -p pid&lt;/code&gt; 的时候，经常会遇到如下情景：&lt;br&gt;&#xA;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://forrestsu.github.io/images/unix_restart_syscall.png&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;restart_syscall&#34; src=&#34;https://forrestsu.github.io/images/unix_restart_syscall.png&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;&#xA;&lt;p&gt;restart_syscall 究竟是个什么系统调用呢？什么时候会用到该系统调用呢?&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>eventfd 入门</title>
+				<link>https://forrestsu.github.io/posts/developerguide/os-linux/eventfd-introduction/</link>
+				<pubDate>Sun, 12 Aug 2018 01:50:45 +0800</pubDate>
+				<guid>https://forrestsu.github.io/posts/developerguide/os-linux/eventfd-introduction/</guid>
+				<description>&lt;h2 id=&#34;1-eventfd-是什么&#34;&gt;1 eventfd 是什么&lt;/h2&gt;&#xA;&lt;p&gt;eventfd 是linux内核一个计数器，主要用于进程间或者线程间，高效的事件通知。&lt;/p&gt;&#xA;&lt;p&gt;它也是一个系统调用，在内核空间进行计数，用于事件通知 (since &lt;code&gt;linux 2.6.22&lt;/code&gt;)。&lt;br&gt;&#xA;eventfd 也是一个fd，同样可以使用read/write进行读写操作，本质上是eventfd实现了read/write接口（里氏替换）。&lt;/p&gt;&#xA;&lt;p&gt;更详细的可以查看 &lt;code&gt;man eventfd&lt;/code&gt;&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&#xA;&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;&#xA;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34;&gt;1&#xA;&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34;&gt;2&#xA;&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34;&gt;3&#xA;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&#xA;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;&#xA;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-cpp&#34; data-lang=&#34;cpp&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#75715e&#34;&gt;#include&lt;/span&gt; &lt;span style=&#34;color:#75715e&#34;&gt;&amp;lt;sys/eventfd.h&amp;gt;&lt;/span&gt;&lt;span style=&#34;color:#75715e&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;int&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;eventfd&lt;/span&gt;(&lt;span style=&#34;color:#66d9ef&#34;&gt;unsigned&lt;/span&gt; &lt;span style=&#34;color:#66d9ef&#34;&gt;int&lt;/span&gt; initval, &lt;span style=&#34;color:#66d9ef&#34;&gt;int&lt;/span&gt; flags);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&#xA;&lt;/div&gt;&#xA;&lt;/div&gt;&lt;p&gt;eventfd() 创建一个 &lt;code&gt;eventfd 对象&lt;/code&gt;，可以由用户空间应用程序实现事件等待/通知机制，&#xA;或由内核发送事件通知, 到用户空间的应用程序。&lt;/p&gt;&#xA;&lt;p&gt;该对象包含了一个无符号64位整型计数器，计数器由内核维护。&#xA;此计数器，使用参数 initval 进行初始化。&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

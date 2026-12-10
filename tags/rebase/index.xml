@@ -1,20 +1,24 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>rebase on 程序员的冷浪漫</title>
-    <link>https://forrestsu.github.io/tags/rebase/</link>
-    <description>Recent content in rebase on 程序员的冷浪漫</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>zh-Hans</language>
-    <lastBuildDate>Sun, 05 Nov 2023 19:20:00 +0800</lastBuildDate><atom:link href="https://forrestsu.github.io/tags/rebase/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>git rebase 保留提交者原始日期?</title>
-      <link>https://forrestsu.github.io/posts/developerguide/git/git-rebase-reserve-commit-date/</link>
-      <pubDate>Sun, 05 Nov 2023 19:20:00 +0800</pubDate>
-      
-      <guid>https://forrestsu.github.io/posts/developerguide/git/git-rebase-reserve-commit-date/</guid>
-      <description>1 Preface 当使用 git cherry-pick A^..B 来 copy 一组 commits 时，会默认使用当前的系统时间； 我们想修改一组 commits 的 author和 email，但是要保留 commit-date 和 author-date， 这时候该怎么做呢？ 2 解决办法 1 git -c rebase.instructionFormat=&amp;#39;%s%nexec GIT_COMMITTER_DATE=&amp;#34;%cD&amp;#34; GIT_AUTHOR_DATE=&amp;#34;%aD&amp;#34; git commit --amend --no-edit --reset-author&amp;#39; rebase -i ${hashid} 不使用-i，改为 -f，则不显示交互会话界面，直接执行。 默认只影响 hash-id 之后的commits，如果需要从 root 开始rebase，则使用 --root to rebase all。 3 参考 1 How to update git commit author 2 更多玩法 How to preserve the committer date in git-rebase.md</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Rebase on 程序员的冷浪漫</title>
+		<link>https://forrestsu.github.io/tags/rebase/</link>
+		<description>Recent content in Rebase on 程序员的冷浪漫</description>
+		<generator>Hugo</generator>
+		<language>zh-Hans</language>
+		
+		
+		
+		
+			<lastBuildDate>Sun, 05 Nov 2023 19:20:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://forrestsu.github.io/tags/rebase/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>git rebase 保留提交者原始日期?</title>
+				<link>https://forrestsu.github.io/posts/developerguide/git/git-rebase-reserve-commit-date/</link>
+				<pubDate>Sun, 05 Nov 2023 19:20:00 +0800</pubDate>
+				<guid>https://forrestsu.github.io/posts/developerguide/git/git-rebase-reserve-commit-date/</guid>
+				<description>&lt;h2 id=&#34;1-preface&#34;&gt;1 Preface&lt;/h2&gt;&#xA;&lt;p&gt;当使用 &lt;code&gt;git cherry-pick A^..B&lt;/code&gt; 来 copy 一组 commits 时，会默认使用当前的系统时间；&lt;/p&gt;&#xA;&lt;p&gt;我们想修改一组 commits 的 &lt;code&gt;author&lt;/code&gt;和 &lt;code&gt;email&lt;/code&gt;，但是要保留 &lt;code&gt;commit-date&lt;/code&gt; 和 &lt;code&gt;author-date&lt;/code&gt;，&#xA;这时候该怎么做呢？&lt;/p&gt;&#xA;&lt;h2 id=&#34;2-解决办法&#34;&gt;2 解决办法&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&#xA;&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;&#xA;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34;&gt;1&#xA;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&#xA;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;&#xA;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git -c rebase.instructionFormat&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#39;%s%nexec GIT_COMMITTER_DATE=&amp;#34;%cD&amp;#34; GIT_AUTHOR_DATE=&amp;#34;%aD&amp;#34; git commit --amend --no-edit --reset-author&amp;#39;&lt;/span&gt; rebase -i &lt;span style=&#34;color:#e6db74&#34;&gt;${&lt;/span&gt;hashid&lt;span style=&#34;color:#e6db74&#34;&gt;}&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&#xA;&lt;/div&gt;&#xA;&lt;/div&gt;&lt;ul&gt;&#xA;&lt;li&gt;不使用&lt;code&gt;-i&lt;/code&gt;，改为 &lt;code&gt;-f&lt;/code&gt;，则不显示交互会话界面，直接执行。&lt;/li&gt;&#xA;&lt;li&gt;默认只影响 hash-id 之后的commits，如果需要从 root 开始rebase，则使用 &lt;code&gt;--root&lt;/code&gt; to rebase all。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;3-参考&#34;&gt;3 参考&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;1 &lt;a href=&#34;https://stackoverflow.com/questions/41301627/how-to-update-git-commit-author-but-keep-original-date-when-amending/73314321#73314321&#34;&gt;How to update git commit author&lt;/a&gt;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;2 更多玩法 &lt;a href=&#34;https://gist.github.com/ugultopu/0b6412674073a5b603f8227cb108441c&#34;&gt;How to preserve the committer date in git-rebase.md&lt;/a&gt;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+			</item>
+	</channel>
 </rss>

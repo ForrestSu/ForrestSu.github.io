@@ -1,20 +1,24 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>zsh on 程序员的冷浪漫</title>
-    <link>https://forrestsu.github.io/tags/zsh/</link>
-    <description>Recent content in zsh on 程序员的冷浪漫</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>zh-Hans</language>
-    <lastBuildDate>Sun, 20 Aug 2023 09:40:28 +0800</lastBuildDate><atom:link href="https://forrestsu.github.io/tags/zsh/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>zsh 插件推荐</title>
-      <link>https://forrestsu.github.io/posts/tools/macos/zsh-plugins/</link>
-      <pubDate>Sun, 20 Aug 2023 09:40:28 +0800</pubDate>
-      
-      <guid>https://forrestsu.github.io/posts/tools/macos/zsh-plugins/</guid>
-      <description>1 准备工作 先安装 oh-my-zsh 配置管理工具 2 zsh常用插件 命名补全：zsh-completions brew install zsh-completions 如果自动补全不生效，将以下2个目录，追加到FPATH路径中即可。 在.zshrc 文件中，添加如下内容： 1 2 3 4 5 6 if type brew &amp;amp;&amp;gt;/dev/null; then FPATH=$(brew --prefix)/share/zsh-completions:$(brew --prefix)/share/zsh/site-functions:$FPATH autoload -Uz compinit compinit fi 3 扩展 其他第三方工具，自动补全脚本（比如goup）保存在如下路径即可。 goup completion zsh &amp;gt; $(brew &amp;ndash;prefix)/share/zsh/site-functions/_goup</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Zsh on 程序员的冷浪漫</title>
+		<link>https://forrestsu.github.io/tags/zsh/</link>
+		<description>Recent content in Zsh on 程序员的冷浪漫</description>
+		<generator>Hugo</generator>
+		<language>zh-Hans</language>
+		
+		
+		
+		
+			<lastBuildDate>Sun, 20 Aug 2023 09:40:28 +0800</lastBuildDate>
+		
+			<atom:link href="https://forrestsu.github.io/tags/zsh/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>zsh 插件推荐</title>
+				<link>https://forrestsu.github.io/posts/tools/macos/zsh-plugins/</link>
+				<pubDate>Sun, 20 Aug 2023 09:40:28 +0800</pubDate>
+				<guid>https://forrestsu.github.io/posts/tools/macos/zsh-plugins/</guid>
+				<description>&lt;h2 id=&#34;1-准备工作&#34;&gt;1 准备工作&lt;/h2&gt;&#xA;&lt;p&gt;先安装 &lt;code&gt;oh-my-zsh&lt;/code&gt; 配置管理工具&lt;/p&gt;&#xA;&lt;h2 id=&#34;2-zsh常用插件&#34;&gt;2 zsh常用插件&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;命名补全：zsh-completions&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;brew install zsh-completions&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;如果自动补全不生效，将以下2个目录，追加到&lt;code&gt;FPATH&lt;/code&gt;路径中即可。&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;在&lt;code&gt;.zshrc&lt;/code&gt; 文件中，添加如下内容：&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&#xA;&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;&#xA;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34;&gt;1&#xA;&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34;&gt;2&#xA;&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34;&gt;3&#xA;&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34;&gt;4&#xA;&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34;&gt;5&#xA;&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34;&gt;6&#xA;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&#xA;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;&#xA;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;if&lt;/span&gt; type brew &amp;amp;&amp;gt;/dev/null; &lt;span style=&#34;color:#66d9ef&#34;&gt;then&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  FPATH&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;$(&lt;/span&gt;brew --prefix&lt;span style=&#34;color:#66d9ef&#34;&gt;)&lt;/span&gt;/share/zsh-completions:&lt;span style=&#34;color:#66d9ef&#34;&gt;$(&lt;/span&gt;brew --prefix&lt;span style=&#34;color:#66d9ef&#34;&gt;)&lt;/span&gt;/share/zsh/site-functions:$FPATH&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  autoload -Uz compinit&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  compinit&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;fi&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&#xA;&lt;/div&gt;&#xA;&lt;/div&gt;&lt;h2 id=&#34;3-扩展&#34;&gt;3 扩展&lt;/h2&gt;&#xA;&lt;p&gt;其他第三方工具，自动补全脚本（比如&lt;code&gt;goup&lt;/code&gt;）保存在如下路径即可。&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;goup completion zsh &amp;gt; $(brew &amp;ndash;prefix)/share/zsh/site-functions/_goup&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+			</item>
+	</channel>
 </rss>

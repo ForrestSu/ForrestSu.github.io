@@ -1,20 +1,24 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Reactive on 程序员的冷浪漫</title>
-    <link>https://forrestsu.github.io/tags/reactive/</link>
-    <description>Recent content in Reactive on 程序员的冷浪漫</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>zh-Hans</language>
-    <lastBuildDate>Thu, 26 Mar 2020 23:11:26 +0800</lastBuildDate><atom:link href="https://forrestsu.github.io/tags/reactive/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Seastar 之 future/promise 原理(1)</title>
-      <link>https://forrestsu.github.io/posts/developerguide/architecture/archi-seastar/seastar-future-promise/</link>
-      <pubDate>Thu, 26 Mar 2020 23:11:26 +0800</pubDate>
-      
-      <guid>https://forrestsu.github.io/posts/developerguide/architecture/archi-seastar/seastar-future-promise/</guid>
-      <description>The future is the value, the promise is the function that sets the value – essentially the return value (future) of an asynchronous function (promise). Setting the value of a future is also called resolving, fulfilling, or binding it. —— from Wikipedia 1 Preface Seastar (f-p-c) 属于Reactive编程的一个子集。 Seastar的性能源自 sharded，cooperative，non-blocking的微任务调度设计， 而 f-p-c 是将 task 送入调度程序的一种更友好的方式。 Seastar 引入了 future/promise, 把面向 callback 编程变成了面向future/promise编程， 将以前的回调代码包装在 lambda_task 中，然后交给future调度。 future 是一个 value ； promise 是一个函数，本质是返回 value 的异步函数; promise 写入 value 的过程又称为解决、履行或绑定它。 具体来说，当</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Reactive on 程序员的冷浪漫</title>
+		<link>https://forrestsu.github.io/tags/reactive/</link>
+		<description>Recent content in Reactive on 程序员的冷浪漫</description>
+		<generator>Hugo</generator>
+		<language>zh-Hans</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 26 Mar 2020 23:11:26 +0800</lastBuildDate>
+		
+			<atom:link href="https://forrestsu.github.io/tags/reactive/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Seastar 之 future/promise 原理(1)</title>
+				<link>https://forrestsu.github.io/posts/developerguide/architecture/archi-seastar/seastar-future-promise/</link>
+				<pubDate>Thu, 26 Mar 2020 23:11:26 +0800</pubDate>
+				<guid>https://forrestsu.github.io/posts/developerguide/architecture/archi-seastar/seastar-future-promise/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;The future is the value, the promise is the function that sets the value – essentially the return value (future) of an asynchronous function (promise). Setting the value of a future is also called resolving, fulfilling, or binding it.     —— from Wikipedia&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;1-preface&#34;&gt;1 Preface&lt;/h2&gt;&#xA;&lt;p&gt;Seastar (f-p-c) 属于Reactive编程的一个子集。&lt;br&gt;&#xA;Seastar的性能源自 sharded，cooperative，non-blocking的微任务调度设计，&#xA;而 f-p-c 是将 task 送入调度程序的一种更友好的方式。&lt;/p&gt;&#xA;&lt;p&gt;Seastar 引入了 &lt;a href=&#34;https://en.wikipedia.org/wiki/Futures_and_promises&#34;&gt;future/promise&lt;/a&gt;, 把面向 callback 编程变成了面向future/promise编程，&#xA;将以前的回调代码包装在 lambda_task 中，然后交给future调度。&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;future 是一个 value ；&lt;/li&gt;&#xA;&lt;li&gt;promise 是一个函数，本质是返回 value 的异步函数;&lt;/li&gt;&#xA;&lt;li&gt;promise 写入 value 的过程又称为&lt;em&gt;解决、履行或绑定它&lt;/em&gt;。&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;具体来说，当区分用法时，future 是变量的只读占位符视图，而 promise 是可写的单一赋值设置未来 value 的容器。&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

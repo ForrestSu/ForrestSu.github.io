@@ -1,29 +1,31 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>kafka on 程序员的冷浪漫</title>
-    <link>https://forrestsu.github.io/tags/kafka/</link>
-    <description>Recent content in kafka on 程序员的冷浪漫</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>zh-Hans</language>
-    <lastBuildDate>Tue, 30 Oct 2018 19:50:19 +0800</lastBuildDate><atom:link href="https://forrestsu.github.io/tags/kafka/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Zookeeper&#43;Kafka集群搭建方案</title>
-      <link>https://forrestsu.github.io/posts/developerguide/architecture/highavailable/zookeeper-kafka-cluster-deployment-plan/</link>
-      <pubDate>Tue, 30 Oct 2018 19:50:19 +0800</pubDate>
-      
-      <guid>https://forrestsu.github.io/posts/developerguide/architecture/highavailable/zookeeper-kafka-cluster-deployment-plan/</guid>
-      <description>Preface Zookeeper是一个高性能分布式应用协调服务 Naming Service 配置管理 Leader Election 服务发现 同步 Group Service Barrier 分布式队列(其实zookeeper并不适合作为分布式队列，性能不高只不过在特定场合可以) 两阶段提交 Zookeeper工作方式 Zookeeper集群包含一个1个Leader，多个Follower 所有的Follower都可提供读服务 所有的写操作都会被forward到Leader Client与Server通过NIO通信 全局串行化所有的写操作 保证同一客户端的指令被FIFO执行 保证消息通知的FIFO 与Kafka读写操作不一</description>
-    </item>
-    
-    <item>
-      <title>kafka安装</title>
-      <link>https://forrestsu.github.io/posts/developerguide/library/kafka%E5%AE%89%E8%A3%85/</link>
-      <pubDate>Tue, 31 Jul 2018 10:34:54 +0800</pubDate>
-      
-      <guid>https://forrestsu.github.io/posts/developerguide/library/kafka%E5%AE%89%E8%A3%85/</guid>
-      <description>Install zookeeper cp conf/zoo-sample.cfg conf/zoo.cfg vi conf/zoo.cfg 主要修改配置文件中，数据目录的位置。 启动zookeeper服务 bin/zkServer.sh start kafka 2.12 修改配置文件: config/zookeeper.properties 修改数据目录： dataDir=/home/hadoop/zk #因为zookeeper变更为zk,所以需要在这里修改一下 启动zookeeper bin/zookeeper-server-start.sh config/zk.properties 启动kafka服务器（broker） 启动kafka服务器（broker）</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Kafka on 程序员的冷浪漫</title>
+		<link>https://forrestsu.github.io/tags/kafka/</link>
+		<description>Recent content in Kafka on 程序员的冷浪漫</description>
+		<generator>Hugo</generator>
+		<language>zh-Hans</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 30 Oct 2018 19:50:19 +0800</lastBuildDate>
+		
+			<atom:link href="https://forrestsu.github.io/tags/kafka/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Zookeeper&#43;Kafka集群搭建方案</title>
+				<link>https://forrestsu.github.io/posts/developerguide/architecture/highavailable/zookeeper-kafka-cluster-deployment-plan/</link>
+				<pubDate>Tue, 30 Oct 2018 19:50:19 +0800</pubDate>
+				<guid>https://forrestsu.github.io/posts/developerguide/architecture/highavailable/zookeeper-kafka-cluster-deployment-plan/</guid>
+				<description>&lt;h2 id=&#34;preface&#34;&gt;Preface&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;Zookeeper是一个高性能分布式应用协调服务&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Naming Service&lt;/li&gt;&#xA;&lt;li&gt;配置管理&lt;/li&gt;&#xA;&lt;li&gt;Leader Election&lt;/li&gt;&#xA;&lt;li&gt;服务发现&lt;/li&gt;&#xA;&lt;li&gt;同步&lt;/li&gt;&#xA;&lt;li&gt;Group Service&lt;/li&gt;&#xA;&lt;li&gt;Barrier&lt;/li&gt;&#xA;&lt;li&gt;分布式队列(其实zookeeper并不适合作为分布式队列，性能不高只不过在特定场合可以)&lt;/li&gt;&#xA;&lt;li&gt;两阶段提交&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Zookeeper工作方式&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Zookeeper集群包含一个1个Leader，多个Follower&lt;/li&gt;&#xA;&lt;li&gt;所有的Follower都可提供读服务&lt;/li&gt;&#xA;&lt;li&gt;所有的写操作都会被forward到Leader&lt;/li&gt;&#xA;&lt;li&gt;Client与Server通过NIO通信&lt;/li&gt;&#xA;&lt;li&gt;全局串行化所有的写操作&lt;/li&gt;&#xA;&lt;li&gt;保证同一客户端的指令被FIFO执行&lt;/li&gt;&#xA;&lt;li&gt;保证消息通知的FIFO&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://forrestsu.github.io/images/kafka-zookeeper-cluster.png&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;kafka-zookeeper-cluster&#34; src=&#34;https://forrestsu.github.io/images/kafka-zookeeper-cluster.png&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;&#xA;&lt;p&gt;与Kafka读写操作不一样，Kafka只有Leader提供读写操作。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>kafka安装</title>
+				<link>https://forrestsu.github.io/posts/developerguide/library/kafka%E5%AE%89%E8%A3%85/</link>
+				<pubDate>Tue, 31 Jul 2018 10:34:54 +0800</pubDate>
+				<guid>https://forrestsu.github.io/posts/developerguide/library/kafka%E5%AE%89%E8%A3%85/</guid>
+				<description>&lt;h3 id=&#34;install-zookeeper&#34;&gt;Install zookeeper&lt;/h3&gt;&#xA;&lt;p&gt;cp conf/zoo-sample.cfg  conf/zoo.cfg&#xA;vi conf/zoo.cfg&#xA;主要修改配置文件中，数据目录的位置。&lt;/p&gt;&#xA;&lt;p&gt;启动zookeeper服务&#xA;bin/zkServer.sh start&lt;/p&gt;&#xA;&lt;h3 id=&#34;kafka-212&#34;&gt;kafka 2.12&lt;/h3&gt;&#xA;&lt;p&gt;修改配置文件: config/zookeeper.properties&#xA;修改数据目录：&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;dataDir=/home/hadoop/zk  #因为zookeeper变更为zk,所以需要在这里修改一下&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;启动zookeeper&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;bin/zookeeper-server-start.sh config/zk.properties&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;启动kafka服务器（broker）&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;启动kafka服务器（broker）&#xA;&lt;/code&gt;&lt;/pre&gt;</description>
+			</item>
+	</channel>
 </rss>

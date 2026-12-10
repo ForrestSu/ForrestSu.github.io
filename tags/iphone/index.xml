@@ -1,20 +1,24 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>iPhone on 程序员的冷浪漫</title>
-    <link>https://forrestsu.github.io/tags/iphone/</link>
-    <description>Recent content in iPhone on 程序员的冷浪漫</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>zh-Hans</language>
-    <lastBuildDate>Wed, 26 Mar 2025 16:22:28 +0800</lastBuildDate><atom:link href="https://forrestsu.github.io/tags/iphone/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>iPhone上使用 Obsidian &#43; Git仓库</title>
-      <link>https://forrestsu.github.io/posts/tools/iphone-obsidian-with-github/</link>
-      <pubDate>Wed, 26 Mar 2025 16:22:28 +0800</pubDate>
-      
-      <guid>https://forrestsu.github.io/posts/tools/iphone-obsidian-with-github/</guid>
-      <description>笔记托管在 GitHub，电脑端用 Git 同步没问题；iPhone 上则借助 Obsidian Git 插件完成 pull / commit / push。 1 申请 Personal Access Token GitHub → Settings → Personal access tokens，创建 Fine-grained token。 个人笔记仓库多为私有项目，建议只对该 repo 授权 Contents: Read and write。Token 创建后保存好，后面配置插件要用。 2 电脑上 clone 仓库 iPhone 不支持 SSH，建议用 HTTPS： 1 git clone https://github.com/&amp;lt;your-username&amp;gt;/&amp;lt;your-notes-repo&amp;gt;.git 3 拷贝到 iPhone 把整个仓库压缩成 zip 包 ，传到手机后解压，移动到 On My iPhone → Obsidian，用 Obsidian 打开即可。 4 配置 Obsidian Git 安装并启用 Obsidian Git，在插件设置里填入 GitHub 用户名和上面的 PAT，然后 Pull / Commit / Push 验证一下就行</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>IPhone on 程序员的冷浪漫</title>
+		<link>https://forrestsu.github.io/tags/iphone/</link>
+		<description>Recent content in IPhone on 程序员的冷浪漫</description>
+		<generator>Hugo</generator>
+		<language>zh-Hans</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 26 Mar 2025 16:22:28 +0800</lastBuildDate>
+		
+			<atom:link href="https://forrestsu.github.io/tags/iphone/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>iPhone上使用 Obsidian &#43; Git仓库</title>
+				<link>https://forrestsu.github.io/posts/tools/iphone-obsidian-with-github/</link>
+				<pubDate>Wed, 26 Mar 2025 16:22:28 +0800</pubDate>
+				<guid>https://forrestsu.github.io/posts/tools/iphone-obsidian-with-github/</guid>
+				<description>&lt;p&gt;笔记托管在 GitHub，电脑端用 Git 同步没问题；iPhone 上则借助 &lt;a href=&#34;https://github.com/Vinzent03/obsidian-git&#34;&gt;Obsidian Git&lt;/a&gt; 插件完成 pull / commit / push。&lt;/p&gt;&#xA;&lt;h2 id=&#34;1-申请-personal-access-token&#34;&gt;1 申请 Personal Access Token&lt;/h2&gt;&#xA;&lt;p&gt;GitHub → &lt;strong&gt;Settings&lt;/strong&gt; → &lt;strong&gt;Personal access tokens&lt;/strong&gt;，创建 Fine-grained token。&lt;/p&gt;&#xA;&lt;p&gt;个人笔记仓库多为私有项目，建议只对该 repo 授权 &lt;strong&gt;Contents: Read and write&lt;/strong&gt;。Token 创建后保存好，后面配置插件要用。&lt;/p&gt;&#xA;&lt;h2 id=&#34;2-电脑上-clone-仓库&#34;&gt;2 电脑上 clone 仓库&lt;/h2&gt;&#xA;&lt;p&gt;iPhone 不支持 SSH，建议用 HTTPS：&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&#xA;&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;&#xA;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34;&gt;1&#xA;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&#xA;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;&#xA;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git clone https://github.com/&amp;lt;your-username&amp;gt;/&amp;lt;your-notes-repo&amp;gt;.git&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&#xA;&lt;/div&gt;&#xA;&lt;/div&gt;&lt;h2 id=&#34;3-拷贝到-iphone&#34;&gt;3 拷贝到 iPhone&lt;/h2&gt;&#xA;&lt;p&gt;把整个仓库压缩成 zip 包 ，传到手机后解压，移动到 &lt;strong&gt;On My iPhone → Obsidian&lt;/strong&gt;，用 Obsidian 打开即可。&lt;/p&gt;&#xA;&lt;h2 id=&#34;4-配置-obsidian-git&#34;&gt;4 配置 Obsidian Git&lt;/h2&gt;&#xA;&lt;p&gt;安装并启用 &lt;strong&gt;Obsidian Git&lt;/strong&gt;，在插件设置里填入 GitHub 用户名和上面的 PAT，然后 Pull / Commit / Push 验证一下就行。&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

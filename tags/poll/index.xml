@@ -1,20 +1,24 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>poll on 程序员的冷浪漫</title>
-    <link>https://forrestsu.github.io/tags/poll/</link>
-    <description>Recent content in poll on 程序员的冷浪漫</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>zh-Hans</language>
-    <lastBuildDate>Mon, 11 Mar 2019 17:41:47 +0800</lastBuildDate><atom:link href="https://forrestsu.github.io/tags/poll/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>五种 IO 模型</title>
-      <link>https://forrestsu.github.io/posts/cs/io-model/</link>
-      <pubDate>Mon, 11 Mar 2019 17:41:47 +0800</pubDate>
-      
-      <guid>https://forrestsu.github.io/posts/cs/io-model/</guid>
-      <description>1 Preface 同步 (synchronous IO) 和异步 (asynchronous) IO，阻塞 (blocking) IO和非阻塞(non-blocking) IO分别是什么，到底有什么区别？ 这个问题不同的人给出的答案可能不同。为不同的人的知识背景不同，并且在讨论这个问题的时候上下文(context)也不相同。 我们这里讨论的背景是Linux环境下的network IO， 本文参考 Richard Stevens 2003 年的传世之作 1 ，如果英文够好的话，推荐直接阅读。Stevens的文风是有名的深入浅出，所以不用担心看不懂。 2 五种 I/O 模型 blocking I/O nonblocking I/O I/O multiplexing (select and poll) signal driven I/O (SIGIO) asynchronous I/O (the POSIX aio_functions) 再说一下IO发生时涉及的对象和步骤。 对于一个net</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Poll on 程序员的冷浪漫</title>
+		<link>https://forrestsu.github.io/tags/poll/</link>
+		<description>Recent content in Poll on 程序员的冷浪漫</description>
+		<generator>Hugo</generator>
+		<language>zh-Hans</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 11 Mar 2019 17:41:47 +0800</lastBuildDate>
+		
+			<atom:link href="https://forrestsu.github.io/tags/poll/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>五种 IO 模型</title>
+				<link>https://forrestsu.github.io/posts/cs/io-model/</link>
+				<pubDate>Mon, 11 Mar 2019 17:41:47 +0800</pubDate>
+				<guid>https://forrestsu.github.io/posts/cs/io-model/</guid>
+				<description>&lt;h2 id=&#34;1--preface&#34;&gt;1  Preface&lt;/h2&gt;&#xA;&lt;p&gt;同步 (synchronous IO) 和异步 (asynchronous) IO，阻塞 (blocking) IO和非阻塞(non-blocking) IO分别是什么，到底有什么区别？&#xA;这个问题不同的人给出的答案可能不同。为不同的人的知识背景不同，并且在讨论这个问题的时候上下文(context)也不相同。&lt;/p&gt;&#xA;&lt;p&gt;我们这里讨论的背景是Linux环境下的network IO，&#xA;本文参考 &lt;code&gt;Richard Stevens&lt;/code&gt; 2003 年的传世之作 &lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; ，如果英文够好的话，推荐直接阅读。Stevens的文风是有名的深入浅出，所以不用担心看不懂。&lt;/p&gt;&#xA;&lt;h2 id=&#34;2-五种-io-模型&#34;&gt;2 五种 I/O 模型&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;blocking I/O&lt;/li&gt;&#xA;&lt;li&gt;nonblocking I/O&lt;/li&gt;&#xA;&lt;li&gt;I/O multiplexing (select and poll)&lt;/li&gt;&#xA;&lt;li&gt;signal driven I/O (SIGIO)&lt;/li&gt;&#xA;&lt;li&gt;asynchronous I/O (the POSIX aio_functions)&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;再说一下IO发生时涉及的对象和步骤。&lt;/p&gt;&#xA;&lt;p&gt;对于一个network IO (这里我们以read举例)，它会涉及到两个系统对象，一个是调用这个IO的process (or thread)，另一个就是系统内核(kernel)。当一个read操作发生时，它会经历两个阶段：&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>
