@@ -76,6 +76,70 @@
     <article class="post">
         <header>
             <h1 class="post-title">
+                <a href="https://forrestsu.github.io/posts/developerguide/algorithm/red-black-tree-01/" title="Red Black Tree (01)" target="_blank">Red Black Tree (01)</a>
+            </h1>
+        </header>
+        
+  <time datetime="2018-11-19T07:00:28Z" class="post-meta meta-date dt-published">
+    2018年11月19日
+  </time>
+
+<div class="post-meta">
+  <span>| 字数 </span>
+  2039
+</div>
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/algorithm' target="_blank">Algorithm</a>
+  
+</div>
+
+
+        <div class="post-content">
+            1 BST BST (Binary Search Tree) 二叉搜索树, 在key 恰好有序的时候，会退化成链表。 Conclusion BST 的查询复杂度取决于树的高度, 树的高度即最大比较次数。 一棵具有 N 个 node 的 BST 树高(height)取值范围为：logN ≤ height ≤ N 因此，BST越平衡，在树中查找的时间就越短，连带地插入，删除也会变得效率更高。 红黑树的特征 红黑树（RBT）是节点涂了「颜色」的二分搜索树（BST），借助颜色控制，能够保证在 RBT 中，最长路径(path)不会超过最短路径的2倍（若最短的路径是5，最长的路径至多只能是10），如此，RBT便能够近似地视为平衡，如下图： 上图：……
+        </div>
+        <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/algorithm/red-black-tree-01/" target="_blank">阅读全文</a></p>
+    </article>
+    
+    
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https://forrestsu.github.io/posts/developerguide/cpp/multithreading-with-zeromq/" title="Multithreading-with-ZeroMQ" target="_blank">Multithreading-with-ZeroMQ</a>
+            </h1>
+        </header>
+        
+  <time datetime="2018-10-30T11:50:51Z" class="post-meta meta-date dt-published">
+    2018年10月30日
+  </time>
+
+<div class="post-meta">
+  <span>| 字数 </span>
+  2298
+</div>
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/%E5%BC%80%E5%8F%91%E8%80%85%E6%89%8B%E5%86%8C' target="_blank">开发者手册</a>
+  
+</div>
+
+
+        <div class="post-content">
+            本文翻译自ZeroMQ文档的一小部分内容, 该段落提供了解决多线程问题的一个绝佳方式。 这是前辈30多年的并发编程经验之谈！ 点击阅读原文：Multithreading-with-ZeroMQ Preface ZeroMQ(又称为ØMQ,0MQ,或zmq)看起来像一个可嵌入的网络编程库, 但用起来更像是一个并发框架。 它为你提供的套接字(sockets), 能以进程间, 进程内, TCP 和多播等多种方式传输原子消息。 你可以用fan-out, pub-sub, 任务分发, 和 req-rep 等多种模式, 给套接字建立多对多的连接。 它速度之快足以构建集群产品。 它的异步I……
+        </div>
+        <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/cpp/multithreading-with-zeromq/" target="_blank">阅读全文</a></p>
+    </article>
+    
+    
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">
                 <a href="https://forrestsu.github.io/posts/developerguide/architecture/highavailable/zookeeper-kafka-cluster-deployment-plan/" title="Zookeeper&#43;Kafka集群搭建方案" target="_blank">Zookeeper&#43;Kafka集群搭建方案</a>
             </h1>
         </header>
@@ -329,70 +393,6 @@
     
     
     
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://forrestsu.github.io/posts/developerguide/architecture/raft/raft%E5%8D%8F%E8%AE%AE%E6%80%8E%E4%B9%88%E7%90%86%E8%A7%A3/" title="raft协议怎么理解？" target="_blank">raft协议怎么理解？</a>
-            </h1>
-        </header>
-        
-  <time datetime="2018-04-20T14:44:50Z" class="post-meta meta-date dt-published">
-    2018年4月20日
-  </time>
-
-<div class="post-meta">
-  <span>| 字数 </span>
-  2469
-</div>
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/architecture' target="_blank">Architecture</a>
-  
-</div>
-
-
-        <div class="post-content">
-            Raft 协议是一种为了提高易理解性（Understandability）和易实现性而设计的分布式共识算法（Consensus Algorithm）。 在分布式系统中，为了保证“数据不丢、服务不挂”，通常会将数据复制到多台服务器上。但如果某台机器宕机或网络发生抖动，如何让所有机器对某个数据更改“达成一致”？这就是分布式共识要解决的问题。著名的 Paxos 协议虽然严谨，但极其晦涩且难以工程落地；Raft 就是为了替代 Paxos 而诞生的。 理解 Raft 协议，核心只需要抓住 “1 个目标、3 种角色、2 个核心机制”。 一、 核心思想：强 Leader 模型 Raft 采用了……
-        </div>
-        <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/architecture/raft/raft%E5%8D%8F%E8%AE%AE%E6%80%8E%E4%B9%88%E7%90%86%E8%A7%A3/" target="_blank">阅读全文</a></p>
-    </article>
-    
-    
-    
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://forrestsu.github.io/posts/developerguide/cpp/raii-in-cpp/" title="C&#43;&#43; RAII" target="_blank">C&#43;&#43; RAII</a>
-            </h1>
-        </header>
-        
-  <time datetime="2018-04-10T03:01:51Z" class="post-meta meta-date dt-published">
-    2018年4月10日
-  </time>
-
-<div class="post-meta">
-  <span>| 字数 </span>
-  186
-</div>
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/%E5%BC%80%E5%8F%91%E8%80%85%E6%89%8B%E5%86%8C' target="_blank">开发者手册</a>
-  
-</div>
-
-
-        <div class="post-content">
-            什么是RAII ? RAII即“Resource Acquisition Is Initialization”，也称为“资源获取即初始化”。是C++语言的一种管理资源、避免泄漏的惯用法。利用的就是C++构造的对象最终会被销毁的原则。 RAII的做法是使用一个对象，在其构造时获取对应的资源，在对象生命期内控制对资源的访问，使之始终保持有效，最后在对象析构的时候，释放构造时获取的资源。……
-        </div>
-        <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/cpp/raii-in-cpp/" target="_blank">阅读全文</a></p>
-    </article>
-    
-    
-    
 
 
 
@@ -469,7 +469,7 @@
         
         
         <li >
-            <a href="https://forrestsu.github.io/posts/page/14/">14</a>
+            <a href="https://forrestsu.github.io/posts/page/15/">15</a>
         </li>
         
     
@@ -524,6 +524,14 @@
 <ul class="widget-list">
     
     <li>
+        <a href="https://forrestsu.github.io/posts/ai/ai-%E6%97%B6%E4%BB%A3%E7%9A%84%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/" title="AI 时代的学习路线" target="_blank">AI 时代的学习路线</a>
+    </li>
+    
+    <li>
+        <a href="https://forrestsu.github.io/posts/ai/ai-%E6%97%B6%E4%BB%A3%E7%9A%84%E6%80%9D%E8%80%83/" title="AI 时代的思考" target="_blank">AI 时代的思考</a>
+    </li>
+    
+    <li>
         <a href="https://forrestsu.github.io/posts/developerguide/trpc-go/polaris-circuitbreaker-analysis/" title="tRPC-Go 故障熔断分析" target="_blank">tRPC-Go 故障熔断分析</a>
     </li>
     
@@ -555,14 +563,6 @@
         <a href="https://forrestsu.github.io/posts/developerguide/git/git-rebase-reserve-commit-date/" title="git rebase 保留提交者原始日期?" target="_blank">git rebase 保留提交者原始日期?</a>
     </li>
     
-    <li>
-        <a href="https://forrestsu.github.io/posts/life/health/%E8%BF%87%E6%95%8F%E6%80%A7%E9%BC%BB%E7%82%8E-%E5%A4%87%E5%BF%98%E5%BD%95/" title="过敏性鼻炎用药-备忘录" target="_blank">过敏性鼻炎用药-备忘录</a>
-    </li>
-    
-    <li>
-        <a href="https://forrestsu.github.io/posts/tools/macos/zsh-plugins/" title="zsh 插件推荐" target="_blank">zsh 插件推荐</a>
-    </li>
-    
 </ul>
     </section>
 
@@ -572,7 +572,7 @@
         <h3 class="widget-title"><a href='/categories/'>分类</a></h3>
 <ul class="widget-list">
     
-    <li><a href="https://forrestsu.github.io/categories/ai/">AI (1)</a></li>
+    <li><a href="https://forrestsu.github.io/categories/ai/">AI (3)</a></li>
     
     <li><a href="https://forrestsu.github.io/categories/algorithm/">Algorithm (10)</a></li>
     
@@ -648,7 +648,9 @@
     
     <a href="https://forrestsu.github.io/tags/ac%E8%87%AA%E5%8A%A8%E6%9C%BA/">AC自动机(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/ai/">AI(1)</a>
+    <a href="https://forrestsu.github.io/tags/ai/">AI(3)</a>
+    
+    <a href="https://forrestsu.github.io/tags/ai%E5%88%86%E8%BA%AB/">AI分身(1)</a>
     
     <a href="https://forrestsu.github.io/tags/algorithm/">algorithm(3)</a>
     
@@ -718,7 +720,7 @@
     
     <a href="https://forrestsu.github.io/tags/feeling/">Feeling(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/future/">future(2)</a>
+    <a href="https://forrestsu.github.io/tags/future/">Future(3)</a>
     
     <a href="https://forrestsu.github.io/tags/gerrit/">Gerrit(1)</a>
     
@@ -846,6 +848,8 @@
     
     <a href="https://forrestsu.github.io/tags/tcp/">tcp(1)</a>
     
+    <a href="https://forrestsu.github.io/tags/thinking/">Thinking(1)</a>
+    
     <a href="https://forrestsu.github.io/tags/timeout/">timeout(1)</a>
     
     <a href="https://forrestsu.github.io/tags/todolist/">TodoList(1)</a>
@@ -887,6 +891,8 @@
     <a href="https://forrestsu.github.io/tags/%E5%9C%A8%E7%BA%BF%E5%B9%BF%E5%91%8A/">在线广告(1)</a>
     
     <a href="https://forrestsu.github.io/tags/%E5%A4%9A%E6%A8%A1%E5%8C%B9%E9%85%8D/">多模匹配(1)</a>
+    
+    <a href="https://forrestsu.github.io/tags/%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/">学习路线(1)</a>
     
     <a href="https://forrestsu.github.io/tags/%E5%B7%A5%E4%BD%9C%E6%80%BB%E7%BB%93/">工作总结(1)</a>
     

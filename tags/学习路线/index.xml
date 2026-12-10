@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>学习路线 on 程序员的冷浪漫</title>
+    <link>https://forrestsu.github.io/tags/%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/</link>
+    <description>Recent content in 学习路线 on 程序员的冷浪漫</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-Hans</language>
+    <lastBuildDate>Thu, 10 Dec 2026 20:22:00 +0800</lastBuildDate><atom:link href="https://forrestsu.github.io/tags/%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI 时代的学习路线</title>
+      <link>https://forrestsu.github.io/posts/ai/ai-%E6%97%B6%E4%BB%A3%E7%9A%84%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/</link>
+      <pubDate>Thu, 10 Dec 2026 20:22:00 +0800</pubDate>
+      
+      <guid>https://forrestsu.github.io/posts/ai/ai-%E6%97%B6%E4%BB%A3%E7%9A%84%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/</guid>
+      <description>承接《AI 时代的思考》：先搭建 AI分身 接手自己的高频工作，再打造对外的 AI数字人。要逐步达成这个目标，需要补的知识可以归成三类：一套底层能力（上下文工程 + 评估）、五个模块各自的专项知识，以及问题定义、决策、组织设计这类非技术能力。 一、底层能力（先学，后面每个模块都会用到） 大模型的基本特性：token 与上下文窗口、模型为什么会编造内容（幻觉）、不同模型在能力 / 速度 / 成本上的取舍。不需要懂训练原理，但要清楚模型擅长什么、不擅长什么。 上下文工程（Context Engineering）：比提示词技巧更重</description>
+    </item>
+    
+  </channel>
+</rss>

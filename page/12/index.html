@@ -75,6 +75,70 @@
     <article class="post">
         <header>
             <h1 class="post-title">
+                <a href="https://forrestsu.github.io/posts/developerguide/library/redis-%E5%85%A5%E9%97%A8/" title="Redis 入门" target="_blank">Redis 入门</a>
+            </h1>
+        </header>
+        
+  <time datetime="2017-05-16T07:19:29Z" class="post-meta meta-date dt-published">
+    2017年5月16日
+  </time>
+
+<div class="post-meta">
+  <span>| 字数 </span>
+  254
+</div>
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/%E5%BC%80%E5%8F%91%E8%80%85%E6%89%8B%E5%86%8C' target="_blank">开发者手册</a>
+  
+</div>
+
+
+        <div class="post-content">
+            1 登陆 redis-cli 远程访问： $ redis-cli -h host -p port -a password 2 常用命令 redis 127.0.0.1:6379&gt; COMMAND KEY_NAME (1) 查找key的类型 type key 查找 keys *oob* 列出所有包含oob的key hash 集合 HMSET sqkey name &ldquo;redis tutorial&rdquo; description &ldquo;redis basic commands for caching&rdquo; likes 20 visitors 23000……
+        </div>
+        <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/library/redis-%E5%85%A5%E9%97%A8/" target="_blank">阅读全文</a></p>
+    </article>
+    
+    
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https://forrestsu.github.io/posts/life/talk-with-yuanyuan/" title="talk with Yuanyuan" target="_blank">talk with Yuanyuan</a>
+            </h1>
+        </header>
+        
+  <time datetime="2017-05-09T12:28:51Z" class="post-meta meta-date dt-published">
+    2017年5月9日
+  </time>
+
+<div class="post-meta">
+  <span>| 字数 </span>
+  44
+</div>
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/life' target="_blank">Life</a>
+  
+</div>
+
+
+        <div class="post-content">
+            1 来北京怎么样？ 还习惯吗? 2 老家哪的？ 3 和杭州相比怎么样？ 4 工作还习惯吗？ 5 还说家乡话？……
+        </div>
+        <p class="readmore"><a href="https://forrestsu.github.io/posts/life/talk-with-yuanyuan/" target="_blank">阅读全文</a></p>
+    </article>
+    
+    
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">
                 <a href="https://forrestsu.github.io/posts/developerguide/library/libuv%E5%85%A5%E9%97%A8/" title="libuv入门" target="_blank">libuv入门</a>
             </h1>
         </header>
@@ -328,70 +392,6 @@
     
     
     
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://forrestsu.github.io/posts/developerguide/cpp/posix-process-vs-thread/" title="posix 进程 vs. 线程 " target="_blank">posix 进程 vs. 线程 </a>
-            </h1>
-        </header>
-        
-  <time datetime="2017-03-22T09:48:27Z" class="post-meta meta-date dt-published">
-    2017年3月22日
-  </time>
-
-<div class="post-meta">
-  <span>| 字数 </span>
-  296
-</div>
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/%E5%BC%80%E5%8F%91%E8%80%85%E6%89%8B%E5%86%8C' target="_blank">开发者手册</a>
-  
-</div>
-
-
-        <div class="post-content">
-            进程和线程api对比 进程 线程 pid_t thread_t fork pthread_create waitpid pthread_jion exit pthread_exit 在main函数中调用return 在线程函数中调用return 僵进程 僵线程 wait_pid pthread_jion pthread_detach kill pthread_cancel 知识点 1 使用pthread_detach 方法脱离一个线程就不会产生僵线程。 2 获取当前县城id 3 pthread_cancel可以杀死一个执行中的线程。 线程结束 自杀： pthread_exit ,在线程入口函数中调用return. 他杀： pthread_cancel……
-        </div>
-        <p class="readmore"><a href="https://forrestsu.github.io/posts/developerguide/cpp/posix-process-vs-thread/" target="_blank">阅读全文</a></p>
-    </article>
-    
-    
-    
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://forrestsu.github.io/posts/work/hundsun2015/qdii%E8%BD%AC%E6%8D%A2%E6%9C%BA%E5%B7%A5%E4%BD%9C%E6%B1%87%E6%80%BB/" title="QDII转换机工作汇总" target="_blank">QDII转换机工作汇总</a>
-            </h1>
-        </header>
-        
-  <time datetime="2017-03-21T09:35:12Z" class="post-meta meta-date dt-published">
-    2017年3月21日
-  </time>
-
-<div class="post-meta">
-  <span>| 字数 </span>
-  4816
-</div>
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/work' target="_blank">Work</a>
-  
-</div>
-
-
-        <div class="post-content">
-            1 概述 目前，我主要负责QDII的报盘，涉及证券代码的资讯、行情、交易报盘等任务。 操作手册《QDII操作手册－转换机部分.docx》 1 、设计文档 2。清单如下: qdii_archivehq (境外行情归档，境外业务日期自动切换) qdii_baseinfo (一系列彭博行情文件转换任务) qdii_fix (FIX转换任务) qdii_futhsfix (境外FIX期货报盘) qdii_hsfix (恒生FIX转换任务) qdii_realhq (彭博实时行情任务，聚源行情转换任务) qdii_reuterhq (路透Xtra3000行情转换) qdii_spfut (境外统一期货委托、 境外统一期货成交 、 境外统一期货行情) 下面有 √ 的任务需要代码走读。 2 转换任务逻辑 境外行情归档/ 境外业务日期自动……
-        </div>
-        <p class="readmore"><a href="https://forrestsu.github.io/posts/work/hundsun2015/qdii%E8%BD%AC%E6%8D%A2%E6%9C%BA%E5%B7%A5%E4%BD%9C%E6%B1%87%E6%80%BB/" target="_blank">阅读全文</a></p>
-    </article>
-    
-    
-    
 
 
 
@@ -459,6 +459,19 @@
         </li>
         
     
+        
+        <li>
+            <span>...</span>
+        </li>
+        
+    
+        
+        
+        <li >
+            <a href="https://forrestsu.github.io/page/15/">15</a>
+        </li>
+        
+    
 
     
 
@@ -510,6 +523,14 @@
 <ul class="widget-list">
     
     <li>
+        <a href="https://forrestsu.github.io/posts/ai/ai-%E6%97%B6%E4%BB%A3%E7%9A%84%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/" title="AI 时代的学习路线" target="_blank">AI 时代的学习路线</a>
+    </li>
+    
+    <li>
+        <a href="https://forrestsu.github.io/posts/ai/ai-%E6%97%B6%E4%BB%A3%E7%9A%84%E6%80%9D%E8%80%83/" title="AI 时代的思考" target="_blank">AI 时代的思考</a>
+    </li>
+    
+    <li>
         <a href="https://forrestsu.github.io/posts/developerguide/trpc-go/polaris-circuitbreaker-analysis/" title="tRPC-Go 故障熔断分析" target="_blank">tRPC-Go 故障熔断分析</a>
     </li>
     
@@ -541,14 +562,6 @@
         <a href="https://forrestsu.github.io/posts/developerguide/git/git-rebase-reserve-commit-date/" title="git rebase 保留提交者原始日期?" target="_blank">git rebase 保留提交者原始日期?</a>
     </li>
     
-    <li>
-        <a href="https://forrestsu.github.io/posts/life/health/%E8%BF%87%E6%95%8F%E6%80%A7%E9%BC%BB%E7%82%8E-%E5%A4%87%E5%BF%98%E5%BD%95/" title="过敏性鼻炎用药-备忘录" target="_blank">过敏性鼻炎用药-备忘录</a>
-    </li>
-    
-    <li>
-        <a href="https://forrestsu.github.io/posts/tools/macos/zsh-plugins/" title="zsh 插件推荐" target="_blank">zsh 插件推荐</a>
-    </li>
-    
 </ul>
     </section>
 
@@ -558,7 +571,7 @@
         <h3 class="widget-title"><a href='/categories/'>分类</a></h3>
 <ul class="widget-list">
     
-    <li><a href="https://forrestsu.github.io/categories/ai/">AI (1)</a></li>
+    <li><a href="https://forrestsu.github.io/categories/ai/">AI (3)</a></li>
     
     <li><a href="https://forrestsu.github.io/categories/algorithm/">Algorithm (10)</a></li>
     
@@ -634,7 +647,9 @@
     
     <a href="https://forrestsu.github.io/tags/ac%E8%87%AA%E5%8A%A8%E6%9C%BA/">AC自动机(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/ai/">AI(1)</a>
+    <a href="https://forrestsu.github.io/tags/ai/">AI(3)</a>
+    
+    <a href="https://forrestsu.github.io/tags/ai%E5%88%86%E8%BA%AB/">AI分身(1)</a>
     
     <a href="https://forrestsu.github.io/tags/algorithm/">algorithm(3)</a>
     
@@ -704,7 +719,7 @@
     
     <a href="https://forrestsu.github.io/tags/feeling/">Feeling(1)</a>
     
-    <a href="https://forrestsu.github.io/tags/future/">future(2)</a>
+    <a href="https://forrestsu.github.io/tags/future/">Future(3)</a>
     
     <a href="https://forrestsu.github.io/tags/gerrit/">Gerrit(1)</a>
     
@@ -832,6 +847,8 @@
     
     <a href="https://forrestsu.github.io/tags/tcp/">tcp(1)</a>
     
+    <a href="https://forrestsu.github.io/tags/thinking/">Thinking(1)</a>
+    
     <a href="https://forrestsu.github.io/tags/timeout/">timeout(1)</a>
     
     <a href="https://forrestsu.github.io/tags/todolist/">TodoList(1)</a>
@@ -873,6 +890,8 @@
     <a href="https://forrestsu.github.io/tags/%E5%9C%A8%E7%BA%BF%E5%B9%BF%E5%91%8A/">在线广告(1)</a>
     
     <a href="https://forrestsu.github.io/tags/%E5%A4%9A%E6%A8%A1%E5%8C%B9%E9%85%8D/">多模匹配(1)</a>
+    
+    <a href="https://forrestsu.github.io/tags/%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/">学习路线(1)</a>
     
     <a href="https://forrestsu.github.io/tags/%E5%B7%A5%E4%BD%9C%E6%80%BB%E7%BB%93/">工作总结(1)</a>
     

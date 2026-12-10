@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Thinking on 程序员的冷浪漫</title>
+    <link>https://forrestsu.github.io/tags/thinking/</link>
+    <description>Recent content in Thinking on 程序员的冷浪漫</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-Hans</language>
+    <lastBuildDate>Thu, 10 Dec 2026 20:00:00 +0800</lastBuildDate><atom:link href="https://forrestsu.github.io/tags/thinking/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI 时代的思考</title>
+      <link>https://forrestsu.github.io/posts/ai/ai-%E6%97%B6%E4%BB%A3%E7%9A%84%E6%80%9D%E8%80%83/</link>
+      <pubDate>Thu, 10 Dec 2026 20:00:00 +0800</pubDate>
+      
+      <guid>https://forrestsu.github.io/posts/ai/ai-%E6%97%B6%E4%BB%A3%E7%9A%84%E6%80%9D%E8%80%83/</guid>
+      <description>AI 时代的思考 AI时代，人关注产品、架构的设计与决策；过去大量的low-level的工作（编码、配置、问题定位等），逐步由 AI 接管。 当下关键的事 搭建个人AI分身, 将自己日常高频的事委托给 AI, 逐步释放自己的时间。 关于AI分身的搭建： 1 知识库： 基于团队知识库 2 技能市场：打通内部各个系统（比如 mcp 方式） 3 日常运营：支持问题排查、SQL跑数分析 4 汇报看板： 观测大盘指标，系统的自优化 5 全局视角：跟进掌握团队成员，每周完成的事 AI数字人 （更进一步） 第一步我们打造了 AI分身，更近一步，打造AI数字人。 AI数字人： 1 阅</description>
+    </item>
+    
+  </channel>
+</rss>
